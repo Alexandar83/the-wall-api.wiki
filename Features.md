@@ -59,11 +59,11 @@ The **Wall API** offers a versatile set of functionalities designed to simulate 
   - **Rate Limits**:  
   *For authenticated and unauthenticated users.*
   - **Scoped limits**:  
-  *For specific functionalities like user and file management.*  
-<br>
+  *For specific functionalities like user and file management.*
+
+---
 
 ### Navigation
 
 - Return to the [**Home Page**](Home).
-- Explore the full list of [**Features**](Features).
 - Check out the [**Quick Start Guide**](Quick-Start) to begin using the API.

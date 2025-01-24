@@ -61,7 +61,4 @@ The **Wall API** offers a versatile set of functionalities designed to simulate 
 
 ---
 
-### Navigation
-
-- Return to the [**Home Page**](Home).
-- Check out the [**Quick Start Guide**](Quick-Start) to begin using the API.
+[**Return to Top**](#)

@@ -59,7 +59,8 @@ The **Wall API** offers a versatile set of functionalities designed to simulate 
   - **Scoped limits**:  
   *For specific functionalities like user and file management.*  
 
+---
+
 [**Return to Top**](#)  
-<br>
 
 ---

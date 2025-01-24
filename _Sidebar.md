@@ -15,4 +15,3 @@
   - [General Workflow](General-Workflow)
   - [Key Functionalities](Key-Functionalities)
   - [Operational Limitations](Operational-Limitations)
-- [Quick Links and Author](Quick-Links-and-Author)

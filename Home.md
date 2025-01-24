@@ -39,14 +39,4 @@ The Wall API is a Django REST Framework application designed to demonstrate thre
 > "And when they wake up... what?"  
 > "I hope the Wall is high enough."
 
-*Inspired by the fictional ***Game of Thrones*** universe, this project weaves thematic storytelling with technical prowess, simulating a massive construction process with realistic cost and resource tracking.*  
-<br>
-
-## Quick Links and Author
-
-- **Repository**:
-  - **[The Wall API](https://github.com/Alexandar83/the-wall-api)**
-
-- **Author**:
-  - **[Aleksandar Dimitrov - Linkedin](https://www.linkedin.com/in/aleksandar-dimitrov-412833316)**  
-  - **[sasho_1983@yahoo.com](mailto:sasho_1983@yahoo.com)**
+*Inspired by the fictional ***Game of Thrones*** universe, this project weaves thematic storytelling with technical prowess, simulating a massive construction process with realistic cost and resource tracking.*

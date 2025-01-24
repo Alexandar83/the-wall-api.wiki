@@ -63,3 +63,5 @@ The **Wall API** offers a versatile set of functionalities designed to simulate 
 
 [**Return to Top**](#)  
 <br>
+
+---

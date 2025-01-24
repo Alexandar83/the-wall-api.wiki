@@ -1,5 +1,3 @@
-## Quick Links and Author
-
 - **Repository**:
   - **[The Wall API](https://github.com/Alexandar83/the-wall-api)**
 

@@ -60,7 +60,7 @@ The **Wall API** offers a versatile set of functionalities designed to simulate 
   *For specific functionalities like user and file management.*  
 
 ---
-
+#### *=Navigation=*
 [**Return to Top**](#)  
 
 ---

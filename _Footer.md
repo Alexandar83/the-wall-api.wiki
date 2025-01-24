@@ -1,7 +1,8 @@
-## From Ancient Frost to Cutting-Edge Design
+## Quick Links and Author
 
-> "The White Walkers sleep beneath the ice for thousands of years. And when they wake up..."  
-> "And when they wake up... what?"  
-> "I hope the Wall is high enough."
+- **Repository**:
+  - **[The Wall API](https://github.com/Alexandar83/the-wall-api)**
 
-*Inspired by the fictional ***Game of Thrones*** universe, this project weaves thematic storytelling with technical prowess, simulating a massive construction process with realistic cost and resource tracking.*
+- **Author**:
+  - **[Aleksandar Dimitrov - Linkedin](https://www.linkedin.com/in/aleksandar-dimitrov-412833316)**  
+  - **[sasho_1983@yahoo.com](mailto:sasho_1983@yahoo.com)**

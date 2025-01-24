@@ -1,6 +1,6 @@
 # Welcome to the Project Wiki
 
-The Wiki provides comprehensive documentation for **The Wall API**, a containerized Django REST framework project that simulates the construction of a massive ice wall inspired by fictional themes. It is designed to assist with project setup, API usage, and technical exploration, serving as your go-to resource.    
+The Wiki provides comprehensive documentation for **The Wall API**, a containerized Django REST framework project that simulates the construction of a massive ice wall inspired by fictional themes. It is designed to assist with project setup, API usage, and technical exploration, serving as your go-to resource.  
 <br>
 
 ## 📚 **Table of Contents**
@@ -12,15 +12,13 @@ The Wiki provides comprehensive documentation for **The Wall API**, a containeri
 5. [Installation Guide](Installation-Guide)
    - [Windows Setup](Windows-Setup)
    - [Linux Setup](Linux-Setup)
-   - [Production Deployment](Production-Deployment)
 6. [API Documentation](API-Documentation)
    - [Endpoints](Endpoints)
    - [Rate Limits](Rate-Limits)
 7. [Functional Overview](Functional-Overview)
    - [General Workflow](General-Workflow)
    - [Key Functionalities](Key-Functionalities)
-   - [Operational Limitations](Operational-Limitations)
-8. [Author](Author)  
+   - [Operational Limitations](Operational-Limitations)  
 <br>
 
 ## About This Project
@@ -41,10 +39,14 @@ The Wall API is a Django REST Framework application designed to demonstrate thre
 > "And when they wake up... what?"  
 > "I hope the Wall is high enough."
 
-🗒️ *Inspired by the fictional *Game of Thrones* universe, this project weaves thematic storytelling with technical prowess, simulating a massive construction process with realistic cost and resource tracking.*  
+*Inspired by the fictional ***Game of Thrones*** universe, this project weaves thematic storytelling with technical prowess, simulating a massive construction process with realistic cost and resource tracking.*  
 <br>
 
-## Quick Links
-- **[Repository](https://github.com/your-repo-link)**
+## Quick Links and Author
 
-Explore the sections above for detailed guides and insights. 🚀
+- **Repository**:
+  - **[The Wall API](https://github.com/Alexandar83/the-wall-api)**
+
+- **Author**:
+  - **[Aleksandar Dimitrov - Linkedin](https://www.linkedin.com/in/aleksandar-dimitrov-412833316)**  
+  - **[sasho_1983@yahoo.com](mailto:sasho_1983@yahoo.com)**

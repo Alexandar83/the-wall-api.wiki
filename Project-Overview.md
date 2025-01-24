@@ -23,3 +23,4 @@ The primary objective of **The Wall API** is to:
 - Provide a robust, RESTful interface for managing complex simulations programmatically.  
 <br>
 
+---

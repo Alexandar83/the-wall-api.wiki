@@ -1,6 +1,6 @@
 # Welcome to the Project Wiki
 
-This documentation provides comprehensive information for **The Wall API**, a containerized Django REST framework project that simulates the construction of a massive ice wall inspired by fictional themes. It is designed to assist with project setup, API usage, and technical exploration, serving as your go-to resource.  
+This documentation offers a comprehensive guide to **The Wall API**, a containerized Django REST framework project simulating the construction of a massive ice wall inspired by fictional themes. It is tailored for **developers** and **architects** with expertise in containerized workflows and API-based system designs, serving as a detailed resource for project setup, API usage, and technical exploration.  
 <br>
 
 ## 📚 **Table of Contents**

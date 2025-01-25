@@ -1,4 +1,4 @@
-## Detailed Script Information
+## Script Breakdown
 
 **1.** *Encapsulates the core multiprocessing logic of the simulation, independent of the broader application context.*  
 

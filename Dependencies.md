@@ -51,5 +51,6 @@ The **Wall API** relies on a carefully chosen set of dependencies to ensure robu
 ---
 #### *=Navigation=*
 [**Return to Top**](#)  
+[**Home Page**](Home)  
 
 ---

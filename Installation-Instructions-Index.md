@@ -1,5 +1,7 @@
 This page serves as a navigation hub for setting up **The Wall API**. Select the appropriate guide based on your platform and setup type.
 
+---
+
 ### Windows + Docker Desktop  
 
 💻 **Prerequisites**  
@@ -10,7 +12,7 @@ This page serves as a navigation hub for setting up **The Wall API**. Select the
 &emsp;⚙️ ***Git***  
 
 <details>
-<summary><b>🛠️ Installation Types</b></summary>
+<summary><b>🛠️ Deployment Options</b></summary>
 
 1. ***Quick Start - Fast-Track Demo Setup***  
    - [Quick App Setup (Cross-Platform)](Quick-App-Setup)  
@@ -24,7 +26,7 @@ This page serves as a navigation hub for setting up **The Wall API**. Select the
    - [Production Setup (v2, Windows-Specific)](Windows-Production-Setup-v2)  
 <br>
 
-</details><!--/Installation Types-->
+</details><!--/Deployment Options (Windows)-->
 
 ---
 
@@ -38,7 +40,7 @@ This page serves as a navigation hub for setting up **The Wall API**. Select the
 &emsp;⚙️ ***Git***  
 
 <details>
-<summary><b>🛠️ Installation Types</b></summary>
+<summary><b>🛠️ Deployment Options</b></summary>
 
 1. ***Quick Start - Fast-Track Demo Setup***  
    - [Quick App Setup (Cross-Platform)](Quick-App-Setup)  
@@ -51,7 +53,7 @@ This page serves as a navigation hub for setting up **The Wall API**. Select the
    - [Production Setup (v1, Cross-Platform)](Production-Setup-v1)  
    - [Production Setup (v2, Linux-Specific)](Linux-Production-Setup-v2)  
 
-</details><!--/Installation Types-->
+</details><!--/Deployment Options (Linux)-->
 
 ---
 

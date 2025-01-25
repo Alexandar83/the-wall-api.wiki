@@ -47,8 +47,7 @@ The **Wall API** relies on a carefully chosen set of dependencies to ensure robu
   Used on Linux for managing containerized services and orchestrating multi-container setups with Compose files.<br>(Docker Engine: `27.4.1`, Compose: `2.32.1`)
 
 ---
-#### *=Navigation=*
-[***Return to Top***](#)  
-[***Home Page***](Home)  
+[*Return to Top*](#)  
+[*Home Page*](Home)  
 
 ---

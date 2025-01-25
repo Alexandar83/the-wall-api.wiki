@@ -1,5 +1,7 @@
 This page provides an overview of all scripts used in **The Wall API** and their purposes.
 
+## Scripts Overview
+
 #### [`poetry_shell.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/common/poetry_shell.sh)  
 *In Poetry 2.0+, the `poetry shell` command was removed. This script restores the convenience of activating the Poetry virtual environment directly in your current shell session, with a cross-platform command.*
 

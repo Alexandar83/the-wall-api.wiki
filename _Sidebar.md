@@ -4,7 +4,6 @@
 - [Project Overview](Project-Overview)
 - [Features](Features)
 - [Dependencies](Dependencies)
-- [Quick Start](Quick-Start)
 - [Installation Instructions Index](Installation-Instructions-Index)
 - API Documentation
   - [Endpoints](Endpoints)

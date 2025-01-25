@@ -36,7 +36,7 @@ poetry install
 <br>
 
 **5.** Workflow to start and manage the application:  
-- **5.1** Start a virtual environment:  
+- ***5.1*** Start a virtual environment:  
 
   ```bash
   source config/scripts/common/poetry_shell.sh
@@ -46,7 +46,7 @@ poetry install
   ###### ℹ️ [*(Script information)*](Scripts-Index#poetry_shellsh)  
   <br>
     
-- **5.2** Start all dockerized services:  
+- ***5.2*** Start all dockerized services:  
 
   ```bash
   config/scripts/docker/docker-compose-dev+migrations.sh
@@ -56,51 +56,41 @@ poetry install
   ###### ℹ️ [*(Script information)*](Docker-Compose-Dev-Migrations-Script-Information)
   <br>
 
-    ℹ️ ***`docker-compose-dev+migrations.sh`** script information:*  
-    
-    - *Pulls the required Redis and PostgreSQL images.*
-    - *Ensures Redis and PostgreSQL services are started before proceeding.*  
-    - *Waits until PostgreSQL is fully operational before applying Django migrations.*  
-    - *Creates the logs folder for application logging.*  
-    - *Initiates Docker image builds for the application.*  
-    - *Starts Celery services only after the required image is successfully built.*  
-    <br>
-
-  *3.* Start a local Django development server:
+- ***5.3*** Start a local Django development server:
   
-    ```bash
-    python manage.py runserver
+  ```bash
+  python manage.py runserver
 
-    ```
+   ```
+  <br>
 
-  *4.* Send requests to the API endpoints:
-  
-    - *http://localhost:8000/api/v2/*
-    - *http://localhost:8000/api/v2/swagger-ui/*
+- **5.4** Send requests to the API endpoints:
+  - *http://localhost:8000/api/v2/*
+  - *http://localhost:8000/api/v2/swagger-ui/*
+  <br>
 
-  *5.* Create a super user:
+- ***5.5*** Create a super user:
 
-    ```bash
-    python manage.py createsuperuser
+  ```bash
+  python manage.py createsuperuser
 
-    ``` 
+  ``` 
+  <br>
 
-  *6.* Access the built-in Django admin panel:
+- ***5.6*** Access the built-in Django admin panel:
+  - *http://localhost:8000/admin/*  
 
-    - *http://localhost:8000/admin/*  
-    
-      💡 *The local Django development server must be running.*  
-    <br>
+  💡 *The local Django development server must be running.*  
+  <br>
 
-  *7.* To stop the app:
+- ***5.7*** To stop the app:
 
-    ```bash
-    docker compose -p the-wall-api-dev -f config/docker/docker-compose-dev.yml down
+  ```bash
+  docker compose -p the-wall-api-dev -f config/docker/docker-compose-dev.yml down
 
-    ```
-<br>
+  ```
 
-📌 ***Action required:** To use the other setups, remove all images and volumes, related to the app and the Celery services:*
+  📌 ***Action required:** To use the other setups, remove all images and volumes, related to the app and the Celery services:*
 
   ```bash
   docker volume rm the_wall_api_redis_data_dev
@@ -110,12 +100,11 @@ poetry install
   docker rmi ghcr.io/alexandar83/celery-lightweight
 
   ```
-<br>
 
-🗒️ ***Note:*** *The images for the **Redis**, **PostgreSQL**, and **Busybox** services may be reused in all setups.*  
-<br>
+  🗒️ ***Note:*** *The images for the **Redis**, **PostgreSQL**, and **Busybox** services may be reused in all setups.*  
+  <br>
 
-💡 *Verify that the volumes and images are removed:*
+  💡 *Verify that the volumes and images are removed:*
 
   ```bash
   docker volume ls
@@ -123,9 +112,15 @@ poetry install
 
   ```
 
-💡 *If either of the images becomes untagged, it has to be removed by its image id:* 
+  💡 *If either of the images becomes untagged, it has to be removed by its image id:* 
 
   ```bash
   docker rmi <image_id>
   ```
-<br>
+
+---
+[*Return to Top*](#)  
+[*Installation Instructions Index*](Installation-Instructions-Index)  
+[*Home Page*](Home)  
+
+---

@@ -5,18 +5,18 @@ The **Wall API** relies on a carefully chosen set of dependencies to ensure robu
 
 ## Quick Reference Table
 
-| Dependency                          | Description                                                    | Version *(Docker image version)* |
-| :---------------------------------- | :------------------------------------------------------------- | :------------------------------: |
-| **Python**                          | Main programming language                                      |               3.11               |
-| **Django**                          | Web framework                                                  |              5.1.2               |
-| **Django Rest Framework**           | API framework                                                  |              3.15.2              |
-| **Djoser**                          | User authentication                                            |              2.3.1               |
-| **DRF Spectacular**                 | API schema & docs generation                                   |              0.27.2              |
-| **PostgreSQL**<br>*psycopg2*        | Database engine                                                |    *(Docker: 15.3)*<br>2.9.10    |
-| **Redis**                           | In-memory cache & Celery broker                                |     5.2.0 *(Docker: 7.4.1)*      |
-| **Celery**                          | Asynchronous task processing, with support for task scheduling |              5.4.0               |
-| **Poetry**                          | Dependency management and virtualization                       |              2.0.1               |
-| **Docker**<br>*Engine*<br>*Compose* | Containerization tools                                         |    4.37.1<br>27.4.1<br>2.32.1    |  
+| Dependency                                    | Description                                                    | Version *(Docker image version)* |
+| :-------------------------------------------- | :------------------------------------------------------------- | :------------------------------: |
+| [**Python**](https://www.python.org/)         | Main programming language                                      |               3.11               |
+| [**Django**](https://www.djangoproject.com/)  | Web framework                                                  |              5.1.2               |
+| [**Django Rest Framework**](https://www.django-rest-framework.org/) | API framework                            |              3.15.2              |
+| [**Djoser**](https://djoser.readthedocs.io/)  | User authentication                                            |              2.3.1               |
+| [**DRF Spectacular**](https://drf-spectacular.readthedocs.io/) | API schema & docs generation                  |              0.27.2              |
+| [**PostgreSQL**](https://www.postgresql.org/)<br>*psycopg2*    | Database engine                               |    *(Docker: 15.3)*<br>2.9.10    |
+| [**Redis**](https://redis.io/)                | In-memory cache & Celery broker                                |     5.2.0 *(Docker: 7.4.1)*      |
+| [**Celery**](https://docs.celeryproject.org/) | Asynchronous task processing, with support for task scheduling |              5.4.0               |
+| [**Poetry**](https://python-poetry.org/)      | Dependency management and virtualization                       |              2.0.1               |
+| [**Docker**](https://www.docker.com/)<br>*Engine*<br>*Compose* | Containerization tools                        |    4.37.1<br>27.4.1<br>2.32.1    |  
 <br>
 
 ## Key Dependency Categories
@@ -32,25 +32,24 @@ The **Wall API** relies on a carefully chosen set of dependencies to ensure robu
 
 ### Database and Caching
 - **PostgreSQL**: Relational database engine for storing project data. (Version: `15.3` for Docker, `2.9.10` for psycopg2)
-- **Redis**: In-memory cache and message broker for task queuing. (Version: `7.4.1` for Docker, `5.2.0` for library)
+- **Redis**: In-memory cache and message broker for task queuing. (Version: `7.4.1` for Docker, `5.2.0` for Python library)
 
 ### Task Management
 - **Celery**:  Handles asynchronous task processing and supports task scheduling for automating routine jobs,<br>such as data archiving and cleanup. (Version: `5.4.0`)
 
 ### Dependency Management
-- **Poetry**: Manages Python dependencies, virtual environments, and package builds, ensuring consistency<br>across development and deployment. (Version: 2.0.1)
+- **Poetry**: Manages Python dependencies, virtual environments, and package builds, ensuring consistency<br>across development and deployment. (Version: `2.0.1`)
 
 ### Containerization Tools
 
 - **Docker Desktop**:  
-  Provides a complete containerization environment for Windows, including Docker Engine and Docker Compose, to simplify development workflows. (Version: `4.37.1`)
+  Provides a complete containerization environment for Windows, including Docker Engine and Docker Compose,<br>to simplify development workflows. (Version: `4.37.1`)
 
 - **Docker + Docker Compose**:  
-  Used on Linux for managing containerized services and orchestrating multi-container setups with Compose files. (Docker Engine: `27.4.1`, Compose: `2.32.1`)
-<br>
+  Used on Linux for managing containerized services and orchestrating multi-container setups with Compose files.<br>(Docker Engine: `27.4.1`, Compose: `2.32.1`)
 
-## Notes
-- For installation instructions, refer to the [**Installation Guide**](Installation-Guide).
-- Detailed documentation for dependencies can be found on their respective websites:
-  - [Django Documentation](https://docs.djangoproject.com/en/5.1/)
-  - [Redis Documentation](https://redis.io/docs/)
+---
+#### *=Navigation=*
+[**Return to Top**](#)  
+
+---

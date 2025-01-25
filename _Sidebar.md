@@ -5,9 +5,7 @@
 - [Features](Features)
 - [Dependencies](Dependencies)
 - [Quick Start](Quick-Start)
-- Installation Guide
-  - [Windows Setup](Windows-Setup)
-  - [Linux Setup](Linux-Setup)
+- [Installation Instructions Index](Installation-Instructions-Index)
 - API Documentation
   - [Endpoints](Endpoints)
   - [Rate Limits](Rate-Limits)

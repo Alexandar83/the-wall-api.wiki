@@ -8,7 +8,7 @@ This documentation provides comprehensive information for **The Wall API**, a co
 1. [Project Overview](Project-Overview)
 2. [Features](Features)
 3. [Dependencies](Dependencies)
-4. [Installation Instructions: Windows & Linux](Installation-Instructions)
+4. [Installation Instructions Index](Installation-Instructions-Index)
 5. [API Documentation](API-Documentation)
    - [Endpoints](Endpoints)
    - [Rate Limits](Rate-Limits)

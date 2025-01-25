@@ -25,7 +25,7 @@ The primary objective of **The Wall API** is to:
 
 ---
 #### *=Navigation=*
-[**Return to Top**](#)  
-[**Home Page**](Home)  
+[***Return to Top***](#)  
+[***Home Page***](Home)  
 
 ---

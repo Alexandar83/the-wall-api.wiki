@@ -5,6 +5,7 @@
 - [Features](Features)
 - [Dependencies](Dependencies)
 - [Installation Instructions Index](Installation-Instructions-Index)
+  - [Scripts Index](Scripts-Index)
 - API Documentation
   - [Endpoints](Endpoints)
   - [Rate Limits](Rate-Limits)

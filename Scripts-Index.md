@@ -1,9 +1,9 @@
 This page provides an overview of all scripts used in **The Wall API** and their purposes.
 
-#### 1. [`poetry_shell.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/common/poetry_shell.sh)  
+#### [`poetry_shell.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/common/poetry_shell.sh)  
 *In Poetry 2.0+, the `poetry shell` command was removed. This script restores the convenience of activating the Poetry virtual environment directly in your current shell session, with a cross-platform command.*
 
-#### 2. [`proxy_wall_creation.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/proxy_wall_creation.py)  
+#### [`proxy_wall_creation.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/proxy_wall_creation.py)  
 *Encapsulates the core multiprocessing logic for wall construction simulation.*  
 ℹ️ [*View full details.*](Proxy-Wall-Creation-Script-Information)  
 

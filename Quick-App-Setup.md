@@ -1,0 +1,64 @@
+**1.** Download ***`docker-compose-demo.yml`***, located in the ***`config/docker/`*** folder of the repository.  
+<br>
+
+**2.** Pull the app and directly start it with all of its services:  
+
+```bash
+docker compose -p the-wall-api-demo -f docker-compose-demo.yml up -d
+
+```
+
+💡 *The command must be executed from the folder, where the **`docker-compose-demo.yml`** file is located.*  
+<br>
+
+**3.** Send requests to the API endpoints:
+- *http://localhost:8000/api/v2/*
+- *http://localhost:8000/api/v2/swagger-ui/*
+<br>
+
+**4.** To stop the app:
+
+```bash
+docker compose -p the-wall-api-demo -f docker-compose-demo.yml down
+
+```  
+  
+📌 ***Action required:** To use the other setups, remove all images and volumes, related to the app and the Celery services:*  
+
+```bash
+docker volume rm the_wall_api_redis_data_demo
+docker volume rm the_wall_api_postgres_data_demo
+docker volume rm the_wall_api_celery_beat_schedule_demo
+docker volume rm the_wall_api_shared_sim_logs_demo
+docker rmi ghcr.io/alexandar83/the-wall-api-demo
+docker rmi ghcr.io/alexandar83/celery-lightweight-demo
+
+```  
+
+🗒️ ***Note:*** *The images for the **Redis**, **PostgreSQL**, and **Busybox** services may be reused in all setups.*  
+<br>
+
+💡 *Verify that the volumes and images are removed:*
+
+```bash
+docker volume ls
+docker images
+
+```  
+
+💡 *If either of the images becomes untagged, it has to be removed by its image id:* 
+
+```bash
+docker rmi <image_id>
+```
+<br>
+
+⚠️ ***Disclaimer**: The demo image and **`docker-compose-demo.yml`** are designed for quick setup and portability, intentionally omitting security and sensitive data considerations to streamline demonstration purposes. Please note, the application retains its full feature set.*  
+<br>
+
+---
+[*Return to Top*](#)  
+[*Installation Instructions Index*](Installation-Instructions-Index)  
+[*Home Page*](Home)  
+
+---

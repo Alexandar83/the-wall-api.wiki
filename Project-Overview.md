@@ -1,5 +1,3 @@
-# Project Overview
-
 **The Wall API** is a containerized Django REST framework project inspired by the concept of constructing a massive wall. It draws thematic inspiration from fiction to simulate a process where crews of builders construct the wall segment by segment.
 
 The API allows for both sequential and concurrent simulations of the building process, with detailed tracking of costs and materials. Additionally, it provides operational limitations to guide the process and ensure structured simulations.

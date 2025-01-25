@@ -64,7 +64,7 @@ poetry install
    ```
   <br>
 
-- **5.4** Send requests to the API endpoints:
+- ***5.4*** Send requests to the API endpoints:
   - *http://localhost:8000/api/v2/*
   - *http://localhost:8000/api/v2/swagger-ui/*
   <br>

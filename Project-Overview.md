@@ -20,7 +20,6 @@ The primary objective of **The Wall API** is to:
 - Showcase expertise in advanced Python concepts, including threading and multiprocessing.
 - Provide a robust, RESTful interface for managing complex simulations programmatically.
 - Adhere to industry best practices for code quality, documentation, and software design.  
-<br>
 
 ---
 [*Return to Top*](#)  

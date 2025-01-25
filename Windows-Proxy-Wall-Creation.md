@@ -36,7 +36,7 @@ source config/scripts/common/poetry_shell.sh
 
 ```
 ###### [`poetry_shell.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/common/poetry_shell.sh)  
-###### ℹ️ [*(Script information)*](Scripts-Index#1-poetry_shellsh)  
+###### ℹ️ [*(Script information)*](Scripts-Index#poetry_shellsh)  
 <br>
 
 **5.** Run the proxy wall creation simulation:

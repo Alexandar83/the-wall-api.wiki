@@ -62,5 +62,6 @@ The **Wall API** offers a versatile set of functionalities designed to simulate 
 ---
 #### *=Navigation=*
 [**Return to Top**](#)  
+[**Home Page**](Home)  
 
 ---

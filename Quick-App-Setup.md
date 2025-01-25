@@ -58,7 +58,6 @@ docker rmi <image_id>
 <br>
 
 ⚠️ ***Disclaimer**: The demo image and **`docker-compose-demo.yml`** are designed for quick setup and portability, intentionally omitting security and sensitive data considerations to streamline demonstration purposes.*  
-<br>
 
 ---
 [*Return to Top*](#)  

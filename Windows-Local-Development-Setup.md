@@ -1,4 +1,4 @@
-This guide provides detailed instructions for setting up a local development environment for **The Wall API** on **Windows**. It walks through configuring dependencies, managing services, and running the application to streamline development and testing workflows.
+*This page provides detailed instructions for setting up a local development environment for **The Wall API** on **Windows**. It walks through configuring dependencies, managing services, and running the application to streamline development and testing workflows.*
 
 ## Step-by-step instructions
 

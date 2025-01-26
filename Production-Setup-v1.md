@@ -33,10 +33,12 @@
   docker compose -p the-wall-api-prod -f config/docker/docker-compose-prod-v1.yml up -d
 
   ```
+  <br>
 
 - ***3.2*** Send requests to the API endpoints:
   - *http://localhost:8000/api/v2/swagger-ui/*
-    
+  <br>
+
 - ***3.3*** To stop the app:
 
   ```bash
@@ -74,7 +76,6 @@
   ```bash
   docker rmi <image_id>
   ```
-  <br>
 
 ---
 [*Return to Top*](#)  

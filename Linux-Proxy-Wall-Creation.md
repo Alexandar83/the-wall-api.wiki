@@ -24,7 +24,6 @@ config/scripts/linux/linux_install_prerequisites.sh --deployment_mode=demo
 
 ###### [`linux_install_prerequisites.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/linux/linux_install_prerequisites.sh)  
 ###### ℹ️ [*(Script information)*](Linux-Install-Prerequisites-Script-Information)  
-<br>
 
 💡 *Restart your shell to apply the Poetry changes to PATH.*  
 <br>

@@ -48,7 +48,7 @@ poetry install
   
   ```
   ###### [`poetry_shell.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/common/poetry_shell.sh)  
-  ###### ℹ️ [*(Script information)*](Scripts-Index#poetry_shellsh)  
+  ###### ℹ️ [*(Script information)*](Scripts-Index#poetry_shellsh)
   <br>
     
 - ***5.2*** Start all dockerized services:  
@@ -79,7 +79,7 @@ poetry install
   ```bash
   python manage.py createsuperuser
 
-  ``` 
+  ```
   <br>
 
 - ***5.6*** Access the built-in Django admin panel:

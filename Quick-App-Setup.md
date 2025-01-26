@@ -1,4 +1,5 @@
-The Quick App Setup provides the simplest way to start and test **The Wall API**. It is designed to minimize the prerequisites and required file structure, making it an ideal choice for quickly running the application with minimal configuration. While optimized for demonstration purposes, it retains the application’s full functionality.
+*The Quick App Setup provides the simplest way to start and test **The Wall API**. It is designed to minimize the prerequisites and required file structure, making it an ideal choice for quickly running the application with minimal configuration. While optimized for demonstration purposes, it retains the application’s full functionality.*  
+<br>
 
 ## Step-by-step instructions
 

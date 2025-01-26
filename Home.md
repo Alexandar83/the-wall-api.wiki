@@ -5,18 +5,13 @@ This documentation offers a comprehensive guide to **The Wall API**, a container
 
 ## 📚 **Table of Contents**
 
-1. [Project Overview](Project-Overview)
-
-2. [Features](Features)
-
-3. [Dependencies](Dependencies)
-
-4. [Installation Instructions Index](Installation-Instructions-Index)  
-   - [Scripts Index](Scripts-Index)
-
-5. [API Access Overview](API-Access-Overview)
-
-6. [Detailed Functional Specification](Detailed-Functional-Specification)
+### 1. [Project Overview](Project-Overview)
+### 2. [Features](Features)
+### 3. [Dependencies](Dependencies)
+### 4. [Installation Instructions Index](Installation-Instructions-Index)  
+### &emsp;&emsp;- [Scripts Index](Scripts-Index)
+### 5. [API Access Overview](API-Access-Overview)
+### 6. [Detailed Functional Specification](Detailed-Functional-Specification)
 <br>
 
 ## About This Project

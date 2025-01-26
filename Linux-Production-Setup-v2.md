@@ -95,13 +95,11 @@ docker secret ls
   docker stack ps prod_stack
 
   ```  
-  <br>
   
 - *5.2* Send requests to the API endpoints:
   - *http://**`WSL2 IP`**:8000/api/v2/swagger-ui/*  
 
   💡 *Refer to the description of* [**`refresh_allowed_hosts_wsl2.sh`**](Refresh-Allowed-Hosts-Script-Information) *for **`WSL2 IP`** details.*  
-  <br>
 
 - *5.3* To stop the app:
 

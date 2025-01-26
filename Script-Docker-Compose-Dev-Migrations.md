@@ -9,7 +9,7 @@
 **4.** *Creates the logs folder for application logging.*
 - ***Linux only***:
   - *Sets the group ownership for the logs folder to a dedicated group.*  
-  💡 *For more detailed information about this group, please refer to the [description](Linux-Install-Prerequisites-Script-Information) of the* [**`linux_install_prerequisites.sh`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/linux/linux_install_prerequisites.sh) *script.* 
+  💡 *For more detailed information about this group, please refer to the [description](Script-Linux-Install-Prerequisites) of the* [**`linux_install_prerequisites.sh`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/linux/linux_install_prerequisites.sh) *script.* 
 
 **5.** *Initiates Docker image builds for the application.*  
 - ***Linux only***:

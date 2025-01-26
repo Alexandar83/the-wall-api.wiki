@@ -16,7 +16,7 @@
 
 #### [`docker-compose-dev+migrations.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/docker-compose-dev%2Bmigrations.sh)  
 *Sets up containerized services, applies migrations, builds Docker images, and starts Celery, with Linux-specific steps for logs folder permissions.*  
-ℹ️ [*View script details.*](Docker-Compose-Dev-Migrations-Script-Information)  
+ℹ️ [*View script details.*](Script-Information-Docker-Compose-Dev-Migrations)  
 
 ##
 

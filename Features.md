@@ -6,7 +6,7 @@
 ### 1. Simulation Modes
 
   - **Sequential Construction**:  
-  *The simulation calculations are done in the main thread.*
+  *The build simulation calculations are done in the main thread.*
 
   - **Concurrent Construction**:  
   *Multiple wall sections are built simultaneously, leveraging threading and multiprocessing.*

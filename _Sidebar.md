@@ -1,4 +1,4 @@
-# 📚 Table of Contents
+# 🗺️ Wiki Navigation
 
 ### 🔷 [Home](Home)
 ### 🔷 [Project Overview](Project-Overview)

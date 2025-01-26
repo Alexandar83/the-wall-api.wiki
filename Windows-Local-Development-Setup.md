@@ -98,33 +98,41 @@ poetry install
   ```
   <br>
 
-  📌 ***Action required:** To use the other setups, remove all images and volumes, related to the app and the Celery services:*
+**6.** To remove the virtual environment:
 
-  ```bash
-  docker volume rm the_wall_api_redis_data_dev
-  docker volume rm the_wall_api_postgres_data_dev
-  docker volume rm the_wall_api_celery_beat_schedule_dev
-  docker rmi ghcr.io/alexandar83/the-wall-api
-  docker rmi ghcr.io/alexandar83/celery-lightweight
+```bash
+poetry env remove python
 
-  ```
+```
+<br>
 
-  🗒️ ***Note:*** *The images for the **Redis**, **PostgreSQL**, and **Busybox** services may be reused in all setups.*  
-  <br>
+📌 ***Action required:** To use the other setups, remove all images and volumes, related to the app and the Celery services:*
 
-  💡 *Verify that the volumes and images are removed:*
+```bash
+docker volume rm the_wall_api_redis_data_dev
+docker volume rm the_wall_api_postgres_data_dev
+docker volume rm the_wall_api_celery_beat_schedule_dev
+docker rmi ghcr.io/alexandar83/the-wall-api
+docker rmi ghcr.io/alexandar83/celery-lightweight
 
-  ```bash
-  docker volume ls
-  docker images
+```
 
-  ```
+🗒️ ***Note:*** *The images for the **Redis**, **PostgreSQL**, and **Busybox** services may be reused in all setups.*  
+<br>
 
-  💡 *If either of the images becomes untagged, it has to be removed by its image id:* 
+💡 *Verify that the volumes and images are removed:*
 
-  ```bash
-  docker rmi <image_id>
-  ```
+```bash
+docker volume ls
+docker images
+
+```
+
+💡 *If either of the images becomes untagged, it has to be removed by its image id:* 
+
+```bash
+docker rmi <image_id>
+```
 
 ---
 [*Return to Top*](#)  

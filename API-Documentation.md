@@ -1,16 +1,12 @@
 ***The Wall API** provides tools for authentication, file management, and cost tracking. This page provides a concise reference to its endpoints and rate limits.*
 
-##
-
-### Base URL
+## Base URL
 
 - Windows + Docker Desktop: ***`http://localhost:8000/`***
 
 - Linux + Docker + Docker Compose: ***`http://<WSL2 IP>:8000/`***
 
-##
-
-### Endpoints
+## Endpoints
 
 | Endpoint              | URL                                    | Requires token authentication |            Rate limit scopes            |
 | --------------------- | -------------------------------------- | :---------------------------: | :-------------------------------------: |
@@ -33,9 +29,7 @@
 🗒️ ***Note:**  **Deleting a user** requires authentication at the start of the request. However, once the user account is deleted, the session token is invalidated, and the user becomes unauthenticated. Any subsequent requests to this endpoint will fall under the "Unauthenticated" rate limit scope.*  
 <br>
 
-##
-
-### Rate Limit Scopes
+## Rate Limit Scopes
 
 | Scope                                                    |   Limit   |
 | -------------------------------------------------------- | :-------: |
@@ -45,9 +39,7 @@
 | User management                                          | 10 / min  |
 <br>
 
-##
-
-### Detailed API Documentation
+## Detailed API Documentation
 
 | Endpoint   | URL                   |
 | ---------- | --------------------- |

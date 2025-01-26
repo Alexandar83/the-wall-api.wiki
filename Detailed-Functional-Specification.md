@@ -1,5 +1,4 @@
-*This page serves as an index to the sections detailing the functionalities of **The Wall API**.  
-It provides a structured guide to the API's workflow, key features, and operational constraints, linking to comprehensive sub-pages for each topic.*
+*This page serves as an index to sub-pages detailing the functionalities of **The Wall API**.*
 
 ## Functional Overview and Details
 

@@ -63,7 +63,7 @@ docker secret ls
 
 **5.** Workflow to start and manage the application:  
   
-- ***5.1*** Start the app, the Redis and PostgreSQL services, the Celery workers and the Celery beat service by deploying the prod_stack:
+- *5.1* Start the app, the Redis and PostgreSQL services, the Celery workers and the Celery beat service by deploying the prod_stack:
 
   ```bash
   docker stack deploy -c config/docker/docker-compose-prod-v2.yml prod_stack --detach=true
@@ -78,11 +78,11 @@ docker secret ls
   ```  
   <br>
 
-- ***5.2*** Send requests to the API endpoints:
+- *5.2* Send requests to the API endpoints:
   - *http://localhost:8000/api/v2/swagger-ui/*
   <br>
 
-- ***5.3*** To stop the app:
+- *5.3* To stop the app:
 
   ```bash
   docker stack rm prod_stack

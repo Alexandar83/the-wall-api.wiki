@@ -86,7 +86,7 @@ docker secret ls
   ```
 
   ###### [`refresh_allowed_hosts_wsl2.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/linux/refresh_allowed_hosts_wsl2.sh)  
-  ###### ℹ️ [*(Script information)*](Script-Information-Refresh-Allowed-Hosts)
+  ###### ℹ️ [*(Script information)*](Script-Refresh-Allowed-Hosts)
   <br>
 
   💡 *Verify that all containers in the stack are running:*  

@@ -60,7 +60,7 @@ poetry install
   ```  
 
   ###### [`docker-compose-dev+migrations.sh`](http://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/docker-compose-dev%2Bmigrations.sh)  
-  ###### ℹ️ [*(Script information)*](Script-Information-Docker-Compose-Dev-Migrations)
+  ###### ℹ️ [*(Script information)*](Script-Docker-Compose-Dev-Migrations)
   <br>
 
 - *5.3* Start a local Django development server:

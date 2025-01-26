@@ -29,8 +29,9 @@
 - **DRF Spectacular**: Generates API documentation and schemas. (Version: `0.27.2`)
 
 ### Database and Caching
-- **PostgreSQL**: Relational database engine for storing project data. (Version: `15.3` for Docker, `2.9.10` for psycopg2)
-- **Redis**: In-memory cache and message broker for task queuing. (Version: `7.4.1` for Docker, `5.2.0` for Python library)
+- **PostgreSQL**: Relational database engine for storing project data, accessed via  
+Django ORM for streamlined interactions. (Version: `15.3` for Docker, `2.9.10` for psycopg2)
+- **Redis**: In-memory cache and message broker for Celery task queuing. (Version: `7.4.1` for Docker, `5.2.0` for Python library)
 
 ### Task Management
 - **Celery**:  Handles asynchronous task processing and supports task scheduling for automating routine jobs,<br>such as data archiving and cleanup. (Version: `5.4.0`)

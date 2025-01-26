@@ -58,7 +58,6 @@ docker rmi ghcr.io/alexandar83/the-wall-api
 docker rmi ghcr.io/alexandar83/celery-lightweight
 
 ```
-<br>
 
 🗒️ ***Note:*** *The images for the **Redis** and **PostgreSQL** services may be reused in all setups.*  
 <br>

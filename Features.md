@@ -49,7 +49,7 @@
   - **In-memory Cache - Redis**:  
   *Speeds up frequently accessed data by using an in-memory cache, optimizing performance for repeated queries and operations.*
 
-### 7. Asynchronous Task Processing and Scheduling  
+### 7. Asynchronous Task Processing and Scheduling - Celery  
   - **Distributed Task Processing**:  
   *Heavy computations are processed in the background, with results available via a follow-up API request.*
 

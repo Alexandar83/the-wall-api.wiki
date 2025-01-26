@@ -18,6 +18,12 @@
 *On Linux, sets up PostgreSQL, installs Poetry, and configures logs directory access.*  
 ℹ️ [*View full details.*](Linux-Install-Prerequisites-Script-Information)
 
+##
+
+#### [`refresh_allowed_hosts_wsl2.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/linux/refresh_allowed_hosts_wsl2.sh)  
+*On Linux, updates ALLOWED_HOSTS with the current WSL2 IP and outputs the IP to the console.*  
+ℹ️ [*View full details.*](Refresh-Allowed-Hosts-Script-Information)
+
 ---
 [*Return to Top*](#)  
 [*Installation Instructions Index*](Installation-Instructions-Index)  

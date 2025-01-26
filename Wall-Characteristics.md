@@ -11,6 +11,7 @@
 - Processing one cubic yard of ice costs 1,900 Gold Dragon coins.
 
 ---
+[*Detailed Functional Specification Index*](Detailed-Functional-Specification)  
 [*Home Page*](Home)  
 
 ---

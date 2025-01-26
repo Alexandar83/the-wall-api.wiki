@@ -24,6 +24,17 @@
 *Runs the Celery computation worker `celery_worker_1`.*  
 ℹ️ [*View script details.*](Start-Celery-Computation-Worker-Script-Information)  
 
+##
+
+#### [`wait_for_celery_worker.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/wait_for_celery_worker.py)  
+*During the Docker Compose process, ensures the Celery workers are fully initialized and ready by checking their status before starting the Celery Beat service.*
+
+##
+
+#### [`wait_for_postgres.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/wait_for_postgres.py)  
+*During the Docker Compose process, ensures the PostgreSQL service is fully initialized and ready before starting the Django app and running migrations.*  
+*Avoids introducing additional dependencies into the Dockerfile.*
+
 # Linux Scripts
 
 #### [`common_utils.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/linux/common_utils.sh)  

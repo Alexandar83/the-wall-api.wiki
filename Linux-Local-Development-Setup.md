@@ -84,6 +84,8 @@ poetry install
 - *5.4* Send requests to the API endpoints, using the current ***`WSL2 IP`*** address:
   - *http://**`WSL2 IP`**:8000/api/v2/*
   - *http://**`WSL2 IP`**:8000/api/v2/swagger-ui/*
+
+  💡 *Refer to the description of* [**`refresh_allowed_hosts_wsl2.sh`**](Refresh-Allowed-Hosts-Script-Information) *for **`WSL2 IP`** details.*  
   <br>
 
 - *5.5* Create a super user:

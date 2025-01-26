@@ -69,12 +69,10 @@ poetry install
   python manage.py runserver
 
    ```
-  <br>
 
 - *5.4* Send requests to the API endpoints:
   - *http://localhost:8000/api/v2/*
   - *http://localhost:8000/api/v2/swagger-ui/*
-  <br>
 
 - *5.5* Create a super user:
 
@@ -82,13 +80,11 @@ poetry install
   python manage.py createsuperuser
 
   ```
-  <br>
 
 - *5.6* Access the built-in Django admin panel:
   - *http://localhost:8000/admin/*  
 
   💡 *The local Django development server must be running.*  
-  <br>
 
 - *5.7* To stop the app:
 

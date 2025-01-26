@@ -51,6 +51,14 @@ python the_wall_api/utils/proxy_wall_creation.py
 
 ###### [`proxy_wall_creation.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/proxy_wall_creation.py)  
 ###### ℹ️ [*(Script information)*](Proxy-Wall-Creation-Script-Information)  
+<br>
+
+**6.** To remove the virtual environment:
+
+```bash
+poetry env remove python
+
+```
 
 ---
 [*Return to Top*](#)  

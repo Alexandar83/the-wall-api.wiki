@@ -15,7 +15,9 @@ docker compose -p the-wall-api-demo -f docker-compose-demo.yml up -d
 
 💡 *The command must be executed from the folder, where the* **`docker-compose-demo.yml`** *file is located.*  
 
-💡 *Docker Desktop must be running.*  
+💡 ***Windows**: Docker Desktop must be running.*  
+
+💡 ***Linux**: Docker must be running.*
 <br>
 
 **3.** Send requests to the API endpoints:

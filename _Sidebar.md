@@ -6,9 +6,7 @@
 - [Dependencies](Dependencies)
 - [Installation Instructions Index](Installation-Instructions-Index)
   - [Scripts Index](Scripts-Index)
-- API Documentation
-  - [Endpoints](Endpoints)
-  - [Rate Limits](Rate-Limits)
+- [API Endpoints and Rate Limits](API-Endpoints-and-Rate-Limits)
 - Functional Overview
   - [General Workflow](General-Workflow)
   - [Key Functionalities](Key-Functionalities)

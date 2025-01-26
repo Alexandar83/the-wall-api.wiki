@@ -47,7 +47,7 @@ poetry install
 
 **5.** Workflow to start and manage the application:
 
-- ***5.1*** Start a virtual environment:
+- *5.1* Start a virtual environment:
 
   ```bash
   source config/scripts/common/poetry_shell.sh
@@ -58,7 +58,7 @@ poetry install
   ###### ℹ️ [*(Script information)*](Scripts-Index#poetry_shellsh)
   <br>
     
-- ***5.2*** Start all dockerized services:  
+- *5.2* Start all dockerized services:  
 
   ```bash
   config/scripts/docker/docker-compose-dev+migrations.sh
@@ -69,7 +69,7 @@ poetry install
   ###### ℹ️ [*(Script information)*](Docker-Compose-Dev-Migrations-Script-Information)
   <br>
 
-- ***5.3*** Start a local Django development server:
+- *5.3* Start a local Django development server:
 
   ```bash
   config/scripts/linux/refresh_allowed_hosts_wsl2.sh --deployment_mode=dev
@@ -81,12 +81,12 @@ poetry install
   ###### ℹ️ [*(Script information)*](Refresh-Allowed-Hosts-Script-Information)
   <br>
 
-- ***5.4*** Send requests to the API endpoints, using the current ***`WSL2 IP`*** address:
+- *5.4* Send requests to the API endpoints, using the current ***`WSL2 IP`*** address:
   - *http://**`WSL2 IP`**:8000/api/v2/*
   - *http://**`WSL2 IP`**:8000/api/v2/swagger-ui/*
   <br>
 
-- ***5.5*** Create a super user:
+- *5.5* Create a super user:
 
   ```bash
   python manage.py createsuperuser
@@ -94,13 +94,13 @@ poetry install
   ```
   <br>
 
-- ***5.6*** Access the built-in Django admin panel:
+- *5.6* Access the built-in Django admin panel:
   - *http://**`WSL2 IP`**:8000/admin/*  
 
   💡 *The local Django development server must be running.*  
   <br>
 
-- ***5.7*** To stop the app:
+- *5.7* To stop the app:
 
   ```bash
   docker compose -p the-wall-api-dev -f config/docker/docker-compose-dev.yml down

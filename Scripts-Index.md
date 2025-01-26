@@ -1,4 +1,5 @@
-This page provides an overview of all scripts used in **The Wall API** and their purposes.
+*This page provides an overview of all scripts used in **The Wall API** and their purposes.*  
+<br>
 
 ## Scripts Overview
 

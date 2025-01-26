@@ -3,19 +3,19 @@ It provides a structured guide to the API's workflow, key features, and operatio
 
 ## Functional Overview and Details
 
-### 1. [General Workflow](General-Workflow)  
+#### 1. [User Management](User-Management) 
 
-### 2. Key Functionalities
-- [Wall Characteristics](Wall-Characteristics)
-- [User Management](User-Management)
-- [Configuration File Management](Configuration-File-Management)
-- [**`Config ID`** Parameter](Config-ID-Parameter)
-- [**`Number of Crews`** Parameter](Number-of-Crews-Parameter)
-- [Cost and Ice Usage Calculations](Cost-and-Ice-Usage-Calculations)
+#### 2. [General Workflow](General-Workflow)  
 
-### 3. [**Swagger-UI** Quick Guide](Swagger-UI-Quick-Guide)
+#### 3. [Wall Characteristics and Configuration](Wall-Characteristics-and-Configuration)
 
-### 4. [Operational Limitations](Operational-Limitations)
+#### 4. [**`Number of Crews`** Parameter](Number-of-Crews-Parameter)
+
+#### 5. [Cost and Ice Usage Calculations](Cost-and-Ice-Usage-Calculations)
+
+#### 6. [**Swagger-UI** Quick Guide](Swagger-UI-Quick-Guide)
+
+#### 7. [Operational Limitations](Operational-Limitations)
 
 ---
 [*Home Page*](Home)  

@@ -3,7 +3,7 @@
 
 ## Step-by-step instructions
 
-**1.** Download ***`docker-compose-demo.yml`***, located in the ***`config/docker/`*** folder of the repository.  
+**1.** Download [**`docker-compose-demo.yml`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/docker-compose-demo.yml), located in the ***`config/docker/`*** folder of the repository.  
 <br>
 
 **2.** Pull the app and directly start it with all of its services:  
@@ -13,7 +13,7 @@ docker compose -p the-wall-api-demo -f docker-compose-demo.yml up -d
 
 ```
 
-💡 *The command must be executed from the folder, where the **`docker-compose-demo.yml`** file is located.*  
+💡 *The command must be executed from the folder, where the* **`docker-compose-demo.yml`** *file is located.*  
 <br>
 
 **3.** Send requests to the API endpoints:
@@ -27,7 +27,8 @@ docker compose -p the-wall-api-demo -f docker-compose-demo.yml up -d
 docker compose -p the-wall-api-demo -f docker-compose-demo.yml down
 
 ```  
-  
+<br>
+
 📌 ***Action required:** To use the other setups, remove all images and volumes, related to the app and the Celery services:*  
 
 ```bash
@@ -58,7 +59,7 @@ docker rmi <image_id>
 ```
 <br>
 
-⚠️ ***Disclaimer**: The demo image and **`docker-compose-demo.yml`** are designed for quick setup and portability, intentionally omitting security and sensitive data considerations to streamline demonstration purposes.*  
+⚠️ ***Disclaimer**: The demo image and* [**`docker-compose-demo.yml`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/docker-compose-demo.yml) *are designed for quick setup and portability, intentionally omitting security and sensitive data considerations to streamline demonstration purposes.*  
 
 ---
 [*Return to Top*](#)  

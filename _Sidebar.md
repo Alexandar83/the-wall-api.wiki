@@ -1,4 +1,4 @@
-# Table of Contents
+# 📚 Table of Contents
 
 - [Home](Home)
 - [Project Overview](Project-Overview)

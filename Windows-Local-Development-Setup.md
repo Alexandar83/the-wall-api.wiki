@@ -26,7 +26,7 @@ cd the-wall-api
   - ***`config/envs/dev/postgres_dev.env`***  
   - ***`config/envs/dev/the_wall_api_dev.env`***  
 
-  💡 *Check the \*.example files in the relevant folders of the repository for example configuration values.*      
+  💡 *Check the \*.example files in the [relevant folders of the repository](https://github.com/Alexandar83/the-wall-api/tree/main/config/envs) for example configuration values.*      
   <br>
 
 ***📝 All subsequent console commands in this section must be executed from the project's root folder (`the-wall-api`).***  
@@ -94,6 +94,7 @@ poetry install
   docker compose -p the-wall-api-dev -f config/docker/docker-compose-dev.yml down
 
   ```
+  <br>
 
   📌 ***Action required:** To use the other setups, remove all images and volumes, related to the app and the Celery services:*
 

@@ -56,12 +56,15 @@
 </details><!--/Deployment Options (Linux)-->
 
 ---
+### Scripts Reference
 
-### Notes
+For a comprehensive list of utility scripts, please refer to the **[Scripts Index](Scripts)** page.
+
+---
+
+#### Notes
 🗒️ ***Cross-Platform Instructions**: Shared setups like **Quick App Setup** and **Production Setup (v1)** are included once and referenced from both Windows and Linux sections.*  
 🗒️ ***Platform-Specific Instructions**: Labeled as "Windows-Specific" or "Linux-Specific" for clarity.*  
-🗒️ ***[Scripts Index](Scripts)**: Detailed information on all related scripts.*
-<br>
 
 ---
 [*Return to Top*](#)  

@@ -1,4 +1,4 @@
-This page serves as a navigation hub for setting up **The Wall API**. Select the appropriate guide based on your platform and setup type.
+*This page serves as a navigation hub for setting up **The Wall API**. Select the appropriate guide based on your platform and setup type.*
 
 ---
 

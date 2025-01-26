@@ -17,7 +17,8 @@ The project’s design prioritizes scalability, modularity, and code readability
 
 The primary objective of **The Wall API** is to:
 - Demonstrate the ability to design and implement scalable, modular applications.
-- Showcase expertise in advanced Python concepts, including threading and multiprocessing.
+- Showcase expertise in advanced Python concepts, including threading, multiprocessing,  
+efficient data management, real-time processing, task distribution, and containerized deployment.
 - Provide a robust, RESTful interface for managing complex simulations programmatically.
 - Adhere to industry best practices for code quality, documentation, and software design.  
 

@@ -32,7 +32,7 @@ config/scripts/linux/linux_install_prerequisites.sh
 ```
 
 ###### [`linux_install_prerequisites.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/linux/linux_install_prerequisites.sh)  
-###### ℹ️ [*(Script information)*](Linux-Install-Prerequisites-Script-Information)  
+###### ℹ️ [*(Script information)*](Script-Information-Linux-Install-Prerequisites)  
   
 💡 *Restart your shell to apply the Poetry changes to PATH.*  
 <br>
@@ -66,7 +66,7 @@ poetry install
   ```  
 
   ###### [`docker-compose-dev+migrations.sh`](http://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/docker-compose-dev%2Bmigrations.sh)  
-  ###### ℹ️ [*(Script information)*](Docker-Compose-Dev-Migrations-Script-Information)
+  ###### ℹ️ [*(Script information)*](Script-Information-Docker-Compose-Dev-Migrations)
   <br>
 
 - *5.3* Start a local Django development server:
@@ -78,14 +78,14 @@ poetry install
   ```
 
   ###### [`refresh_allowed_hosts_wsl2.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/linux/refresh_allowed_hosts_wsl2.sh)  
-  ###### ℹ️ [*(Script information)*](Refresh-Allowed-Hosts-Script-Information)
+  ###### ℹ️ [*(Script information)*](Script-Information-Refresh-Allowed-Hosts)
   <br>
 
 - *5.4* Send requests to the API endpoints, using the current ***`WSL2 IP`*** address:
   - *http://**`WSL2 IP`**:8000/api/v2/*
   - *http://**`WSL2 IP`**:8000/api/v2/swagger-ui/*
 
-  💡 *Refer to the description of* [**`refresh_allowed_hosts_wsl2.sh`**](Refresh-Allowed-Hosts-Script-Information) *for **`WSL2 IP`** details.*  
+  💡 *Refer to the description of* [**`refresh_allowed_hosts_wsl2.sh`**](Script-Information-Refresh-Allowed-Hosts) *for **`WSL2 IP`** details.*  
 
 - *5.5* Create a super user:
 

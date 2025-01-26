@@ -10,6 +10,7 @@ git clone https://github.com/Alexandar83/the-wall-api.git
 cd the-wall-api
 
 ```
+<br>
 
 **2.** Set up the DEV environment configuration:
 

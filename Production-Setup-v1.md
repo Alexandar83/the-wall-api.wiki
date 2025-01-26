@@ -1,4 +1,4 @@
-*This page provides detailed instructions for configuring and deploying the **v1** production environment for **The Wall API** on **Linux** and **Windows**. It outlines the steps for preparing required files, setting up services, and managing the application for a reliable production deployment.*  
+*This page provides detailed instructions for configuration and deployment of the **v1** production environment for **The Wall API** on **Linux** and **Windows**. It outlines the steps for preparing required files, setting up services, and managing the application for a reliable production deployment.*  
 <br>
 
 ## Step-by-step instructions

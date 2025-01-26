@@ -13,7 +13,7 @@
 
 **5.** *Initiates Docker image builds for the application.*  
 - ***Linux only***:
-  - *Depends on the following environment variables, defined in* [**`the_wall_api_dev.env`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/envs/dev/the_wall_api_dev.env.example): ***`LOGS_DIR_NAME`**, **`APP_USER_ID`**, **`APP_GROUP_ID`**, and **`APP_GROUP_NAME`**.  
+  - *Depends on the following environment variables, defined in* **`the_wall_api_dev.env`**: ***`LOGS_DIR_NAME`**, **`APP_USER_ID`**, **`APP_GROUP_ID`**, and **`APP_GROUP_NAME`**.  
 The variables are used to:*
     - *Create the logs folder within the Celery services' containers.*
     - *Establish a new group in the Celery services' containers.*

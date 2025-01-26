@@ -22,11 +22,14 @@
 | Daily Wall Cost       | `/api/v2/profiles/overview/<int:day>/` |              Yes              |              Authenticated              |
 | Total Wall Cost       | `/api/v2/profiles/overview/`           |              Yes              |              Authenticated              |
 
-<br>
 
-🗒️ ***Note:** **Unauthenticated** and **Authenticated** rate limits are tracked separately, and the counters do not reset. Instead, they dynamically switch depending on the user's authentication state.*  
+### Notes
+🗒️ ***Unauthenticated** and **Authenticated** rate limits are tracked separately, and the counters do not reset. Instead, they dynamically switch depending on the user's authentication state.*  
 
-🗒️ ***Note:**  **Deleting a user** requires authentication at the start of the request. However, once the user account is deleted, the session token is invalidated, and the user becomes unauthenticated. Any subsequent requests to this endpoint will fall under the "Unauthenticated" rate limit scope.*  
+🗒️ ***Deleting a user** requires authentication at the start of the request. However, once the user account is deleted, the session token is invalidated, and the user becomes unauthenticated. Any subsequent requests to this endpoint will fall under the "Unauthenticated" rate limit scope.*  
+
+🗒️ *For an exhaustive information about each endpoint and its parameters, please refer to the [Detailed API Documentation](#detailed-api-documentation)*
+
 <br>
 
 ## Rate Limit Scopes

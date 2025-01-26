@@ -47,6 +47,7 @@ poetry install
   source config/scripts/common/poetry_shell.sh
   
   ```
+
   ###### [`poetry_shell.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/common/poetry_shell.sh)  
   ###### ℹ️ [*(Script information)*](Scripts-Index#poetry_shellsh)
   <br>
@@ -57,6 +58,7 @@ poetry install
   config/scripts/docker/docker-compose-dev+migrations.sh
 
   ```  
+
   ###### [`docker-compose-dev+migrations.sh`](http://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/docker-compose-dev%2Bmigrations.sh)  
   ###### ℹ️ [*(Script information)*](Docker-Compose-Dev-Migrations-Script-Information)
   <br>

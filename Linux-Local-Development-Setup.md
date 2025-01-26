@@ -85,7 +85,7 @@ poetry install
   - *http://**`WSL2 IP`**:8000/api/v2/*
   - *http://**`WSL2 IP`**:8000/api/v2/swagger-ui/*
 
-  💡 *Refer to the [description](Script-Refresh-Allowed-Hosts) of* [**`refresh_allowed_hosts_wsl2.sh`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/linux/refresh_allowed_hosts_wsl2.sh) *for **`WSL2 IP`** details.*  
+  💡 *Refer to the [description](Script-Information-Refresh-Allowed-Hosts) of the* [**`refresh_allowed_hosts_wsl2.sh`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/linux/refresh_allowed_hosts_wsl2.sh) *script for **`WSL2 IP`** details.*  
 
 - *5.5* Create a super user:
 

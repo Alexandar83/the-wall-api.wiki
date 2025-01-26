@@ -9,7 +9,7 @@ This documentation offers a comprehensive guide to **The Wall API**, a container
 2. [Features](Features)
 3. [Dependencies](Dependencies)
 4. [Installation Instructions Index](Installation-Instructions-Index)
-5. [API Endpoints and Rate Limits](API-Endpoints-and-Rate-Limits)
+5. [API Documentation](API-Documentation)
 6. [Functional Overview](Functional-Overview)
    - [General Workflow](General-Workflow)
    - [Key Functionalities](Key-Functionalities)

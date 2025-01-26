@@ -6,5 +6,5 @@
 - [Dependencies](Dependencies)
 - [Installation Instructions Index](Installation-Instructions-Index)
   - [Scripts Index](Scripts-Index)
-- [API Documentation](API-Documentation)
-- [Functional Overview](Functional-Overview)
+- [API Access Overview](API-Access-Overview)
+- [Detailed Functional Specification](Detailed-Functional-Specification)

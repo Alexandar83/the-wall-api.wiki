@@ -1,4 +1,4 @@
-**The Wall API** relies on a carefully chosen set of dependencies to ensure robust functionality, scalability, and performance. Below is a quick-reference table, followed by detailed descriptions of key dependencies.  
+***The Wall API** relies on a carefully chosen set of dependencies to ensure robust functionality, scalability, and performance. Below is a quick-reference table, followed by detailed descriptions of key dependencies.*  
 <br>
 
 ## Quick Reference Table

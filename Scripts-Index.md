@@ -10,19 +10,19 @@
 
 #### [`proxy_wall_creation.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/proxy_wall_creation.py)  
 *Encapsulates the core multiprocessing logic for wall construction simulation.*  
-ℹ️ [*View script details.*](Script-Information-Proxy-Wall-Creation)  
+ℹ️ [*View script details.*](Script-Proxy-Wall-Creation)  
 
 # Docker Scripts
 
 #### [`docker-compose-dev+migrations.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/docker-compose-dev%2Bmigrations.sh)  
 *Sets up containerized services, applies migrations, builds Docker images, and starts Celery, with Linux-specific steps for logs folder permissions.*  
-ℹ️ [*View script details.*](Script-Information-Docker-Compose-Dev-Migrations)  
+ℹ️ [*View script details.*](Script-Docker-Compose-Dev-Migrations)  
 
 ##
 
 #### [`start_celery_computation_worker.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/start_celery_computation_worker.sh)  
 *Runs the Celery computation worker `celery_worker_1`.*  
-ℹ️ [*View script details.*](Script-Information-Start-Celery-Computation-Worker)  
+ℹ️ [*View script details.*](Script-Start-Celery-Computation-Worker)  
 
 ##
 
@@ -45,13 +45,13 @@ To use: source this file in your scripts.*
 
 #### [`linux_install_prerequisites.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/linux/linux_install_prerequisites.sh)  
 *On Linux, sets up PostgreSQL, installs Poetry, and configures logs directory access.*  
-ℹ️ [*View script details.*](Script-Information-Linux-Install-Prerequisites)
+ℹ️ [*View script details.*](Script-Linux-Install-Prerequisites)
 
 ##
 
 #### [`refresh_allowed_hosts_wsl2.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/linux/refresh_allowed_hosts_wsl2.sh)  
 *On Linux, updates ALLOWED_HOSTS with the current WSL2 IP and outputs the IP to the console.*  
-ℹ️ [*View script details.*](Script-Information-Refresh-Allowed-Hosts)
+ℹ️ [*View script details.*](Script-Refresh-Allowed-Hosts)
 
 ---
 [*Return to Top*](#)  

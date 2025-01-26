@@ -86,7 +86,6 @@ poetry install
   - *http://**`WSL2 IP`**:8000/api/v2/swagger-ui/*
 
   💡 *Refer to the description of* [**`refresh_allowed_hosts_wsl2.sh`**](Refresh-Allowed-Hosts-Script-Information) *for **`WSL2 IP`** details.*  
-  <br>
 
 - *5.5* Create a super user:
 
@@ -94,13 +93,11 @@ poetry install
   python manage.py createsuperuser
 
   ```
-  <br>
 
 - *5.6* Access the built-in Django admin panel:
   - *http://**`WSL2 IP`**:8000/admin/*  
 
   💡 *The local Django development server must be running.*  
-  <br>
 
 - *5.7* To stop the app:
 
@@ -109,6 +106,14 @@ poetry install
 
   ```
   <br>
+
+**6.** To remove the virtual environment:
+
+```bash
+poetry env remove python
+
+```
+<br>
 
 📌 ***Action required:** To use the other setups, remove all images and volumes, related to the app and the Celery services:*
 

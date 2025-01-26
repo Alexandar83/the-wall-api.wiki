@@ -14,6 +14,8 @@ docker compose -p the-wall-api-demo -f docker-compose-demo.yml up -d
 ```
 
 💡 *The command must be executed from the folder, where the* **`docker-compose-demo.yml`** *file is located.*  
+
+💡 *Docker Desktop must be running.*  
 <br>
 
 **3.** Send requests to the API endpoints:
@@ -41,7 +43,7 @@ docker rmi ghcr.io/alexandar83/celery-lightweight-demo
 
 ```  
 
-🗒️ ***Note:*** *The images for the **Redis**, **PostgreSQL**, and **Busybox** services may be reused in all setups.*  
+🗒️ ***Note:*** *The images for the **Redis** and **PostgreSQL** services may be reused in all setups.*  
 <br>
 
 💡 *Verify that the volumes and images are removed:*

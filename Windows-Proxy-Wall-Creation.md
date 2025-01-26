@@ -1,3 +1,4 @@
+This guide explains how to set up and use the standalone module for **Wall** creation on **Windows**. The module is an entry point to the core multiprocessing logic, designed to operate independently of the broader application context.
 
 ## Step-by-step instructions
 

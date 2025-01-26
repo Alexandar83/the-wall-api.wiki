@@ -27,7 +27,7 @@
 
 **3.** Workflow to start and manage the application:  
 
-- ***3.1*** Start the app, the Redis and PostgreSQL services, the Celery workers and the Celery beat service:
+- *3.1* Start the app, the Redis and PostgreSQL services, the Celery workers and the Celery beat service:
 
   ```bash
   docker compose -p the-wall-api-prod -f config/docker/docker-compose-prod-v1.yml up -d
@@ -35,11 +35,11 @@
   ```
   <br>
 
-- ***3.2*** Send requests to the API endpoints:
+- *3.2* Send requests to the API endpoints:
   - *http://localhost:8000/api/v2/swagger-ui/*
   <br>
 
-- ***3.3*** To stop the app:
+- *3.3* To stop the app:
 
   ```bash
   docker compose -p the-wall-api-prod -f config/docker/docker-compose-prod-v1.yml down

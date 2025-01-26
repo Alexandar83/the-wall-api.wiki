@@ -90,44 +90,44 @@ docker secret ls
   ```
   <br>
 
-  📌 ***Action required:** To use the other setups, remove all images and volumes, related to the app and the Celery services:*  
+📌 ***Action required:** To use the other setups, remove all images and volumes, related to the app and the Celery services:*  
 
-  💡 *Verify that there are no running containers first:*
+💡 *Verify that there are no running containers first:*
 
-  ```bash
-  docker stack ps prod_stack
+```bash
+docker stack ps prod_stack
 
-  ```
+```
 
-  💡 *When all containers are stopped:*
+💡 *When all containers are stopped:*
 
-  ```bash
-  docker volume rm the_wall_api_redis_data_prod
-  docker volume rm the_wall_api_postgres_data_prod
-  docker volume rm the_wall_api_celery_beat_schedule_prod
-  docker volume rm the_wall_api_shared_sim_logs_prod
-  docker rmi ghcr.io/alexandar83/the-wall-api
-  docker rmi ghcr.io/alexandar83/celery-lightweight
+```bash
+docker volume rm the_wall_api_redis_data_prod
+docker volume rm the_wall_api_postgres_data_prod
+docker volume rm the_wall_api_celery_beat_schedule_prod
+docker volume rm the_wall_api_shared_sim_logs_prod
+docker rmi ghcr.io/alexandar83/the-wall-api
+docker rmi ghcr.io/alexandar83/celery-lightweight
 
-  ```
-  <br>
+```
+<br>
 
-  🗒️ ***Note:*** *The images for the **Redis** and **PostgreSQL** services may be reused in all setups.*  
-  <br>
+🗒️ ***Note:*** *The images for the **Redis** and **PostgreSQL** services may be reused in all setups.*  
+<br>
 
-  💡 *Verify that the volumes and images are removed:*
+💡 *Verify that the volumes and images are removed:*
 
-  ```bash
-  docker volume ls
-  docker images
+```bash
+docker volume ls
+docker images
 
-  ```
+```
 
-  💡 *If either of the images becomes untagged, it has to be removed by its image id:* 
+💡 *If either of the images becomes untagged, it has to be removed by its image id:* 
 
-  ```bash
-  docker rmi <image_id>
-  ```
+```bash
+docker rmi <image_id>
+```
 
 ---
 [*Return to Top*](#)  

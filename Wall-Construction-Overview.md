@@ -33,7 +33,7 @@
 💡 *For more details, please refer to the [Detailed OpenAPI Documentation](API-Access-Overview#4-detailed-openapi-documentation).*  
 <br>
 
-## 3. Wall Configuration File Management
+## 3. Wall Configuration File Format
 
 - Uploaded files must meet the following requirements:
   - File Extension: **`.json`**.

@@ -1,7 +1,7 @@
 *This page provides an overview of all scripts used in **The Wall API** and their purposes.*  
 <br>
 
-# Common Scripts
+## 1. Common Scripts
 
 #### [`poetry_shell.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/common/poetry_shell.sh)  
 *In Poetry 2.0+, the `poetry shell` command was removed. This script restores the convenience of activating the Poetry virtual environment directly in your current shell session, with a cross-platform command.*
@@ -12,7 +12,7 @@
 *Encapsulates the core multiprocessing logic for wall construction simulation.*  
 ℹ️ [*View script details.*](Script-Proxy-Wall-Creation)  
 
-# Docker Scripts
+## 2. Docker Scripts
 
 #### [`docker-compose-dev+migrations.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/docker-compose-dev%2Bmigrations.sh)  
 *Sets up containerized services, applies migrations, builds Docker images, and starts Celery, with Linux-specific steps for logs folder permissions.*  
@@ -35,7 +35,7 @@
 *During the Docker Compose process, ensures the PostgreSQL service is fully initialized and ready before starting the Django app and running migrations.*  
 *Avoids introducing additional dependencies into the Dockerfile.*
 
-# Linux Scripts
+## 3. Linux Scripts
 
 #### [`common_utils.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/linux/common_utils.sh)  
 *Shared utility functions for Linux scripts, including: resolving project root, managing environment files, and setting directory permissions.  

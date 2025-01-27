@@ -1,3 +1,6 @@
+*This page outlines the user account management basics in **The Wall API**.*  
+<br>
+
 ## 1. User Management
 
 - Users can create an account by providing their details (**`username`**, **`password`**, `email`*(optional)*) to the ***Create User*** endpoint.

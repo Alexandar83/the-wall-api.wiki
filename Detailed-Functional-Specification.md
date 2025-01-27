@@ -3,15 +3,15 @@
 
 ## Functional Specification Index
 
-### 1. [User Management](User-Management) 
+### *1.* [User Management](User-Management) 
 
-### 2. [General Workflow and Swagger-UI Guide](General-Workflow-and-Swagger-UI-Guide)  
+### *2.* [General Workflow and Swagger-UI Guide](General-Workflow-and-Swagger-UI-Guide)  
 
-### 3. [Wall Construction Overview](Wall-Construction-Overview)
+### *3.* [Wall Construction Overview](Wall-Construction-Overview)
 
-### 4. [Detailed Cost and Resource Calculations](Detailed-Cost-and-Resource-Calculations)
+### *4.* [Detailed Cost and Resource Calculations](Detailed-Cost-and-Resource-Calculations)
 
-### 5. [Operational Limitations](Operational-Limitations)
+### *5.* [Operational Limitations](Operational-Limitations)
 
 ---
 [*Home Page*](Home)  

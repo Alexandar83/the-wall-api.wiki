@@ -5,14 +5,6 @@ The API allows for both sequential and concurrent simulations of the building pr
 The project’s design prioritizes scalability, modularity, and code readability, reflecting professional-grade development practices. While the theme is fictional, the implementation demonstrates practical technical concepts suitable for real-world applications.  
 <br>
 
-## Key Features
-
-- Simulates wall construction through sequential or concurrent processing.
-- Tracks material usage and construction costs dynamically.
-- Defines operational rules for crew and material usage to ensure structured and predictable simulations.
-- Offers programmatic access to simulations through a RESTful API.  
-<br>
-
 ## Goals
 
 The primary objective of **The Wall API** is to:
@@ -21,6 +13,14 @@ The primary objective of **The Wall API** is to:
 efficient data management, real-time processing, task distribution, and containerized deployment.
 - Provide a robust, RESTful interface for managing complex simulations programmatically.
 - Adhere to industry best practices for code quality, documentation, and software design.  
+
+## Key Features
+
+- Simulates wall construction through sequential or concurrent processing.
+- Tracks material usage and construction costs dynamically.
+- Defines operational rules for crew and material usage to ensure structured and predictable simulations.
+- Offers programmatic access to simulations through a RESTful API.  
+<br>
 
 ---
 [*Return to Top*](#)  

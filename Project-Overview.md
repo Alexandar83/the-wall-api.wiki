@@ -7,10 +7,10 @@ The project’s design prioritizes scalability, modularity, and code readability
 
 ## Key Features
 
-1. Simulates wall construction through sequential or concurrent processing.
-2. Tracks material usage and construction costs dynamically.
-3. Defines operational rules for crew and material usage to ensure structured and predictable simulations.
-4. Offers programmatic access to simulations through a RESTful API.  
+- Simulates wall construction through sequential or concurrent processing.
+- Tracks material usage and construction costs dynamically.
+- Defines operational rules for crew and material usage to ensure structured and predictable simulations.
+- Offers programmatic access to simulations through a RESTful API.  
 <br>
 
 ## Goals

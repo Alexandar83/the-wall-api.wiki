@@ -41,7 +41,10 @@
 
     ℹ️ *The **outer list** represents the entire wall. The **inner lists** represent individual wall profiles, where each integer indicates the height of a specific profile section.*  
 
-    ***Example:***  
+    - ***Example:***  
+    <br>
+
+    <i>
 
     ```json
     [
@@ -50,6 +53,7 @@
       [17, 22, 17, 19, 17]
     ]
     ```
+    </i>
 
 ---
 [*Return to Top*](#)  

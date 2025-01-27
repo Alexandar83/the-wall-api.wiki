@@ -2,7 +2,7 @@
 
 ---
 
-### Windows + Docker Desktop  
+### 1. Windows + Docker Desktop  
 
 💻 **Prerequisites**  
 
@@ -13,15 +13,16 @@
 
 <details>
 <summary><b>🛠️ Deployment Options</b></summary>
+<br>
 
-1. ***Quick Start - Fast-Track Demo Setup***  
+1.1 ***Quick Start - Fast-Track Demo Setup***  
    - [Quick App Setup (Cross-Platform)](Quick-App-Setup)  
    - [Instructions for Proxy Wall Creation (Windows-Specific)](Windows-Proxy-Wall-Creation)  
 
-2. ***Local Development Setup***  
+1.2 ***Local Development Setup***  
    - [Windows Local Development Setup](Windows-Local-Development-Setup)  
 
-3. ***Production Setup***  
+1.3 ***Production Setup***  
    - [Production Setup (v1, Cross-Platform)](Production-Setup-v1)  
    - [Production Setup (v2, Windows-Specific)](Windows-Production-Setup-v2)  
 <br>
@@ -30,7 +31,7 @@
 
 ---
 
-### Linux + Docker + Docker Compose
+### 2. Linux + Docker + Docker Compose
 
 💻 **Prerequisites**  
 
@@ -41,15 +42,16 @@
 
 <details>
 <summary><b>🛠️ Deployment Options</b></summary>
+<br>
 
-1. ***Quick Start - Fast-Track Demo Setup***  
+2.1 ***Quick Start - Fast-Track Demo Setup***  
    - [Quick App Setup (Cross-Platform)](Quick-App-Setup)  
    - [Instructions for Proxy Wall Creation (Linux-Specific)](Linux-Proxy-Wall-Creation)  
 
-2. ***Local Development Setup***  
+2.2 ***Local Development Setup***  
    - [Linux Local Development Setup](Linux-Local-Development-Setup)  
 
-3. ***Production Setup***  
+2.3 ***Production Setup***  
    - [Production Setup (v1, Cross-Platform)](Production-Setup-v1)  
    - [Production Setup (v2, Linux-Specific)](Linux-Production-Setup-v2)  
 
@@ -57,12 +59,12 @@
 
 ---
 
-### Comprehensive list of utility scripts
+### 3. Comprehensive list of utility scripts
 ### [*Scripts Index*](Scripts-Index)
 
 ---
 
-### Notes
+### *Notes*
 🗒️ ***Cross-Platform Instructions**: Shared setups like **Quick App Setup** and **Production Setup (v1)** are included once and referenced from both Windows and Linux sections.*  
 
 🗒️ ***Platform-Specific Instructions**: Labeled as "Windows-Specific" or "Linux-Specific" for clarity.*  

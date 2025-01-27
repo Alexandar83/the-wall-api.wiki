@@ -1,7 +1,7 @@
 *This page outlines the principles of wall construction , focusing on construction mechanics, crew management, and configuration file handling.*  
 <br>
 
-## 1. Wall Mechanics
+## *1.* Wall Mechanics
 
 - A single construction crew adds one foot of height per day to a section.
 
@@ -14,7 +14,7 @@
 - Processing one cubic yard of ice costs 1,900 Gold Dragon coins.  
 <br>
 
-## 2. Number of Crews Parameter
+## *2.* Number of Crews Parameter
 
 - The **`num_crews`** parameter is optional and impacts only the behavior of the **`profiles`** endpoints.
 
@@ -33,7 +33,7 @@
 💡 *For more details, please refer to the [Detailed OpenAPI Documentation](API-Access-Overview#4-detailed-openapi-documentation).*  
 <br>
 
-## 3. Wall Configuration File Format
+## *3.* Wall Configuration File Format
 
 - Uploaded files must meet the following requirements:
   - File Extension: **`.json`**.

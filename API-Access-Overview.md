@@ -1,12 +1,12 @@
 ***The Wall API** provides tools for authentication, file management, and cost tracking. This page provides a concise reference to its endpoints and rate limits.*
 
-## 1. Base URL
+## *1.* Base URL
 
 - Windows + Docker Desktop: ***`http://localhost:8000/`***
 
 - Linux + Docker + Docker Compose: ***`http://<WSL2 IP>:8000/`***
 
-## 2. Endpoints
+## *2.* Endpoints
 
 | Endpoint              | URL                                    | Requires token authentication |            Rate limit scopes            |
 | --------------------- | -------------------------------------- | :---------------------------: | :-------------------------------------: |
@@ -32,7 +32,7 @@
 
 <br>
 
-## 3. Rate Limit Scopes
+## *3.* Rate Limit Scopes
 
 | Scope                                                    |   Limit   |
 | -------------------------------------------------------- | :-------: |
@@ -42,7 +42,7 @@
 | User management                                          | 10 / min  |
 <br>
 
-## 4. Detailed OpenAPI Documentation
+## *4.* Detailed OpenAPI Documentation
 
 | Endpoint   | URL                   |
 | ---------- | --------------------- |

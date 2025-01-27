@@ -1,12 +1,12 @@
 ***The Wall API** provides tools for authentication, file management, and cost tracking. This page provides a concise reference to its endpoints and rate limits.*
 
-## Base URL
+## 1. Base URL
 
 - Windows + Docker Desktop: ***`http://localhost:8000/`***
 
 - Linux + Docker + Docker Compose: ***`http://<WSL2 IP>:8000/`***
 
-## Endpoints
+## 2. Endpoints
 
 | Endpoint              | URL                                    | Requires token authentication |            Rate limit scopes            |
 | --------------------- | -------------------------------------- | :---------------------------: | :-------------------------------------: |
@@ -23,16 +23,16 @@
 | Total Wall Cost       | `/api/v2/profiles/overview/`           |              Yes              |              Authenticated              |
 
 
-### Notes
+### *Notes*
 🗒️ ***Unauthenticated** and **Authenticated** rate limits are tracked separately, and the counters do not reset. Instead, they dynamically switch depending on the user's authentication state.*  
 
 🗒️ ***Deleting a user** requires authentication at the start of the request. However, once the user account is deleted, the session token is invalidated, and the user becomes unauthenticated. Any subsequent requests to this endpoint will fall under the "Unauthenticated" rate limit scope.*  
 
-🗒️ *For comprehensive details on each endpoint and its parameters, please refer to the [Detailed OpenAPI Documentation](#detailed-openapi-documentation).*
+🗒️ *For comprehensive details on each endpoint and its parameters, please refer to the [Detailed OpenAPI Documentation](#4-detailed-openapi-documentation).*
 
 <br>
 
-## Rate Limit Scopes
+## 3. Rate Limit Scopes
 
 | Scope                                                    |   Limit   |
 | -------------------------------------------------------- | :-------: |
@@ -42,7 +42,7 @@
 | User management                                          | 10 / min  |
 <br>
 
-## Detailed OpenAPI Documentation
+## 4. Detailed OpenAPI Documentation
 
 | Endpoint   | URL                   |
 | ---------- | --------------------- |

@@ -16,7 +16,7 @@
 
 ## 2. Usage Examples:
 
-- ***Uploaded wall configuration file***:  
+- ***Sample uploaded wall configuration file:***  
 
 <i>
 

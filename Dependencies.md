@@ -19,27 +19,27 @@
 
 ## Key Dependency Categories
 
-### Programming Language
+### 1. Programming Language
 - **Python**: The core programming language used for building the API and simulations. (Version: `3.11`)
 
-### Frameworks and Libraries
+### 2. Frameworks and Libraries
 - **Django**: Web framework for the API’s structure and core functionality. (Version: `5.1.2`)
 - **Django Rest Framework**: RESTful API integration with Django. (Version: `3.15.2`)
 - **Djoser**: Simplifies user management and authentication with DRF. (Version: `2.3.1`)
 - **DRF Spectacular**: Generates API documentation and schemas. (Version: `0.27.2`)
 
-### Database and Caching
+### 3. Database and Caching
 - **PostgreSQL**: Relational database engine for storing project data, accessed via  
 Django ORM for streamlined interactions. (Version: `15.3` for Docker, `2.9.10` for psycopg2)
 - **Redis**: In-memory cache and message broker for Celery task queuing. (Version: `7.4.1` for Docker, `5.2.0` for Python library)
 
-### Task Management
+### 4. Task Management
 - **Celery**:  Handles asynchronous task processing and supports task scheduling for automating routine jobs,<br>such as data archiving and cleanup. (Version: `5.4.0`)
 
-### Dependency Management
+### 5. Dependency Management
 - **Poetry**: Manages Python dependencies, virtual environments, and package builds, ensuring consistency<br>across development and deployment. (Version: `2.0.1`)
 
-### Containerization Tools
+### 6. Containerization Tools
 
 - **Docker Desktop**:  
   Provides a complete containerization environment for Windows, including Docker Engine and Docker Compose,<br>to simplify development workflows. (Version: `4.37.1`)

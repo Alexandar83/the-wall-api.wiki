@@ -21,16 +21,16 @@
 - Default behavior - **`num_crews`** is not provided in the request:
   - Each wall section has its own designated construction crew  
 
-  ℹ️ *This default behavior is also applied if the provided* **`num_crews`** *parameter is*:  
-  - *Set to **`0`***  
-  - *Greater than or equal to the number of wall sections*
+    ℹ️ *This default behavior is also applied if the provided* **`num_crews`** *parameter is*:  
+    - *Set to **`0`***  
+    - *Greater than or equal to the number of wall sections*
 
 - If the user provides the **`num_crews`** query parameter, the calculations follow these rules:
-  - Each crew is assigned to an unfinished section of the wall.
+  - Each available crew is assigned to an unfinished section of the wall.
   - When a crew finishes its assigned section, it is reassigned to the next unfinished section.
   - If no unfinished sections remain, the crew is relieved after completing its task.
 
-💡 *Please refer to the [Detailed OpenAPI Documentation](API-Access-Overview#4-detailed-openapi-documentation) for more details and example use cases.*  
+💡 *For more details, please refer to the [Detailed OpenAPI Documentation](API-Access-Overview#4-detailed-openapi-documentation).*  
 <br>
 
 ## 3. Wall Configuration File Management

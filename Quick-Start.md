@@ -4,13 +4,11 @@
 ## *1.* Installation and Fast-Track Setup  
 Before interacting with the API, ensure you have it installed and running. Follow the instructions based on your platform:
 
-- **Windows** 
-  - *Docker Desktop must be installed*
-  - [*Quick App Setup*](Quick-App-Setup)  
+💡 ***Windows**: Docker Desktop must be running.*  
 
-- **Linux**
-  - *Docker + Docker Compose must be installed*
-  - [*Quick App Setup*](Quick-App-Setup)  
+💡 ***Linux**: Docker must be running.*
+
+- [*Quick App Setup*](Quick-App-Setup)  
 
 
 ## *2.* API Interaction

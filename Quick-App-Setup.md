@@ -4,6 +4,11 @@
 ## Step-by-step instructions
 
 **1.** Download [**`docker-compose-demo.yml`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/docker-compose-demo.yml), located in the ***`config/docker/`*** folder of the repository.  
+
+```bash
+curl -o docker-compose-demo.yml https://raw.githubusercontent.com/Alexandar83/the-wall-api/refs/heads/main/config/docker/docker-compose-demo.yml
+
+```
 <br>
 
 **2.** Pull the app and directly start it with all of its services:  

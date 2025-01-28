@@ -17,7 +17,12 @@
 
     depending on the chosen OS and installation type.
 
-**2.** Create a user via the `Create User` endpoint &ensp; <img src="assets/images/buttons/swagger_ui_create_user.jpg" style="display: inline-block; vertical-align: middle; margin-top: -50px;">
+<div style="display: inline-flex; align-items: center;">
+<b>2.</b>
+    <span>Create a user via the `Create User` endpoint</span>
+    <img src="assets/images/buttons/swagger_ui_create_user.jpg" style="height: 30px; margin-right: 10px;">
+</div>
+<br>
 
 **3.** Obtain an authentication token via the `Login` endpoint &ensp; ![Swagger-UI login button](assets/images/buttons/swagger_ui_login.jpg)
 

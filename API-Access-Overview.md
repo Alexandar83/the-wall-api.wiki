@@ -12,9 +12,9 @@
 | --------------------- | -------------------------------------- | :---------------------------: | :-------------------------------------: |
 | Create User           | `/api/v2/auth/users/`                  |              No               |             Unauthenticated             |
 | Set Password          | `/api/v2/auth/users/set_password/`     |              Yes              |             User management             |
-| Login (authenticate)  | `/api/v2/auth/token/login/`            |              No               |  Authenticated + <br>Unauthenticated 1️⃣ |
+| Login (authenticate)  | `/api/v2/auth/token/login/`            |              No               |  Authenticated + <br>Unauthenticated1️⃣ |
 | Logout (revoke token) | `/api/v2/auth/token/logout/`           |              Yes              |             User management             |
-| Delete User           | `/api/v2/auth/users/me/{username}/`    |              Yes              | User management + <br>Unauthenticated 2️⃣|
+| Delete User           | `/api/v2/auth/users/me/{username}/`    |              Yes              | User management + <br>Unauthenticated2️⃣|
 | Upload File           | `/api/v2/wallconfig-files/upload/`     |              Yes              |             File management             |
 | List Files            | `/api/v2/wallconfig-files/list/`       |              Yes              |              Authenticated              |
 | Delete File           | `/api/v2/wallconfig-files/delete/`     |              Yes              |             File management             |

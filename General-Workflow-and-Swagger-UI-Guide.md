@@ -24,7 +24,6 @@
 
 **4.** Set the token:  
    - Globally for all endpoints &ensp; ![Swagger-UI padlock global button](assets/images/buttons/swagger_ui_padlock_global.jpg)  
-
      or
   - Separately for each endpoint &ensp; ![Swagger-UI padlock endpoint button](assets/images/buttons/swagger_ui_padlock_endpoint.jpg)  
 

@@ -30,7 +30,7 @@
 
   - *Input format: **`Token <your_token>`***
 
-**5.** Upload a **Wall** configuration file via the ***Upload File*** endpoint  &ensp; ![Swagger-UI upload file button](assets/images/buttons/swagger_ui_upload_file.jpg)  
+**5.** Upload a file via the ***Upload File*** endpoint  &ensp; ![Swagger-UI upload file button](assets/images/buttons/swagger_ui_upload_file.jpg)  
 
 **6.** Start exploring the remaining endpoints
 

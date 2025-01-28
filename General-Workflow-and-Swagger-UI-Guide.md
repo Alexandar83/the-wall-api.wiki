@@ -1,0 +1,41 @@
+**
+
+### *1.* General workflow diagram
+
+![General workflow diagram](assets/images/general_workflow.jpg)
+
+[*View full image*](assets/images/general_workflow.jpg)  
+<br>
+
+### *2.* Swagger-UI Quick Guide
+
+**1.** After [installing](Installation-Instructions-Index) **The Wall API**, access the Swagger-UI interface at:  
+  - *http://localhost:8000/api/v2/swagger-ui/*  
+
+    or
+  - *http://**\<WSL2 IP**\>:8000/api/v2/swagger-ui/*  
+
+    depending on the chosen installation type and OS.
+
+**2.** Create a user via the `Create User` endpoint
+
+**3.** Obtain an authentication token via the `Login` endpoint
+
+**4.** Set the token:  
+   - Globally for all endpoints  
+
+     or
+  - Separately for each endpoint   
+
+  - *Input format: `Token <your_token>`*
+
+**5.** Upload a file via the `Upload File` endpoint
+
+**6.** Start exploring the remaining endpoints
+
+---
+[*Return to Top*](#)  
+[*DFS Index*](Detailed-Functional-Specification)  
+[*Home Page*](Home)  
+
+---

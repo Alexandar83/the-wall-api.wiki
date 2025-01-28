@@ -23,7 +23,7 @@ docker compose -p the-wall-api-demo -f docker-compose-demo.yml up -d
 
 💡 ***Windows**: Docker Desktop must be running.*  
 
-💡 ***Linux**: Docker must be running.*
+💡 ***Linux**: Docker must be running.*  
 <br>
 
 **3.** Send requests to the API endpoints:

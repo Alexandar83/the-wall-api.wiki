@@ -2,7 +2,7 @@
 
 ### *1.* General workflow diagram
 
-![General workflow diagram](assets/images/general_workflow.jpg)
+![General workflow diagram](assets/images/diagrams/general_workflow.jpg)
 
 [*View full image*](assets/images/general_workflow.jpg)  
 <br>
@@ -17,7 +17,7 @@
 
     depending on the chosen installation type and OS.
 
-**2.** Create a user via the `Create User` endpoint
+**2.** Create a user via the `Create User` endpoint &emsp; ![create user button](assets/images/buttons/swagger_ui_create_user.jpg)
 
 **3.** Obtain an authentication token via the `Login` endpoint
 

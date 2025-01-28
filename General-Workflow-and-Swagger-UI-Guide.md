@@ -18,9 +18,9 @@
 
     depending on the chosen OS and installation type.
 
-**2.** Create a user via the `Create User` endpoint &ensp; ![Swagger-UI create user button](assets/images/buttons/swagger_ui_create_user.jpg)
+**2.** Create a user via the ***Create User*** endpoint &ensp; ![Swagger-UI create user button](assets/images/buttons/swagger_ui_create_user.jpg)
 
-**3.** Obtain an authentication token via the `Login` endpoint &ensp; ![Swagger-UI login button](assets/images/buttons/swagger_ui_login.jpg)
+**3.** Obtain an authentication token via the ***Login*** endpoint &ensp; ![Swagger-UI login button](assets/images/buttons/swagger_ui_login.jpg)
 
 **4.** Set the token:  
    - Globally for all endpoints &ensp; ![Swagger-UI padlock global button](assets/images/buttons/swagger_ui_padlock_global.jpg)  
@@ -30,7 +30,7 @@
 
   - *Input format: **`Token <your_token>`***
 
-**5.** Upload a **Wall** configuration file via the `Upload File` endpoint  &ensp; ![Swagger-UI upload file button](assets/images/buttons/swagger_ui_upload_file.jpg)  
+**5.** Upload a **Wall** configuration file via the ***Upload File*** endpoint  &ensp; ![Swagger-UI upload file button](assets/images/buttons/swagger_ui_upload_file.jpg)  
 
 **6.** Start exploring the remaining endpoints
 

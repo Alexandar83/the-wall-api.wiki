@@ -12,9 +12,9 @@
 | --------------------- | -------------------------------------- | :---------------------------: | :-------------------------------------: |
 | Create User           | `/api/v2/auth/users/`                  |              No               |             Unauthenticated             |
 | Set Password          | `/api/v2/auth/users/set_password/`     |              Yes              |             User management             |
-| Login (authenticate)  | `/api/v2/auth/token/login/`            |              No               |  Authenticated + <br>Unauthenticated 🗒️ |
+| Login (authenticate)  | `/api/v2/auth/token/login/`            |              No               |  Authenticated + <br>Unauthenticated 1️⃣ |
 | Logout (revoke token) | `/api/v2/auth/token/logout/`           |              Yes              |             User management             |
-| Delete User           | `/api/v2/auth/users/me/{username}/`    |              Yes              | User management + <br>Unauthenticated 🗒️|
+| Delete User           | `/api/v2/auth/users/me/{username}/`    |              Yes              | User management + <br>Unauthenticated 2️⃣|
 | Upload File           | `/api/v2/wallconfig-files/upload/`     |              Yes              |             File management             |
 | List Files            | `/api/v2/wallconfig-files/list/`       |              Yes              |              Authenticated              |
 | Delete File           | `/api/v2/wallconfig-files/delete/`     |              Yes              |             File management             |
@@ -24,9 +24,9 @@
 
 
 ### *Notes*
-🗒️ ***Unauthenticated** and **Authenticated** rate limits are tracked separately, and the counters do not reset. Instead, they dynamically switch depending on the user's authentication state.*  
+1️⃣ ***Unauthenticated** and **Authenticated** rate limits are tracked separately, and the counters do not reset. Instead, they dynamically switch depending on the user's authentication state.*  
 
-🗒️ ***Deleting a user** requires authentication at the start of the request. However, once the user account is deleted, the session token is invalidated, and the user becomes unauthenticated. Any subsequent requests to this endpoint will fall under the "Unauthenticated" rate limit scope.*  
+2️⃣ ***Deleting a user** requires authentication at the start of the request. However, once the user account is deleted, the session token is invalidated, and the user becomes unauthenticated. Any subsequent requests to this endpoint will fall under the "Unauthenticated" rate limit scope.*  
 
 🗒️ *For comprehensive details on each endpoint and its parameters, please refer to the [Detailed OpenAPI Documentation](#4-detailed-openapi-documentation).*
 

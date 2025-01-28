@@ -1,13 +1,14 @@
-**
+*This page provides an overview of the general workflow in **The Wall API**, including a visual representation of the process and a step-by-step guide to using the Swagger-UI for API interaction.*  
+<br>
 
-### *1.* General workflow diagram
+## *1.* General workflow diagram
 
 ![General workflow diagram](assets/images/diagrams/general_workflow.jpg)
 
 [*View full image*](assets/images/diagrams/general_workflow.jpg)  
 <br>
 
-### *2.* Swagger-UI Quick Guide
+## *2.* Swagger-UI Quick Guide
 
 **1.** After [installing](Installation-Instructions-Index) **The Wall API**, access the Swagger-UI interface at:  
   - *http://localhost:8000/api/v2/swagger-ui/*  
@@ -27,7 +28,7 @@
      or
   - Separately for each endpoint &ensp; ![Swagger-UI padlock endpoint button](assets/images/buttons/swagger_ui_padlock_endpoint.jpg)  
 
-  - *Input format: `Token <your_token>`*
+  - *Input format: **`Token <your_token>`***
 
 **5.** Upload a file via the `Upload File` endpoint  &ensp; ![Swagger-UI upload file button](assets/images/buttons/swagger_ui_upload_file.jpg)  
 

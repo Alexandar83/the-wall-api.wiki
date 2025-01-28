@@ -15,9 +15,9 @@
     or
   - *http://**\<WSL2 IP**\>:8000/api/v2/swagger-ui/*  
 
-    depending on the chosen installation type and OS.
+    depending on the chosen OS and installation type.
 
-**2.** Create a user via the `Create User` endpoint &emsp; ![create user button](assets/images/buttons/swagger_ui_create_user.jpg)
+**2.** Create a user via the `Create User` endpoint &emsp; ![Swagger-UI create user button](assets/images/buttons/swagger_ui_create_user.jpg)
 
 **3.** Obtain an authentication token via the `Login` endpoint
 

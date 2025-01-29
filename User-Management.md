@@ -18,7 +18,7 @@ Newly created tokens are valid until they are explicitly revoked.
 
 - Users can delete their account using the ***Delete User*** endpoint.
 
-## *2.* Config ID Parameter
+## *2.* Config ID Query Parameter
 
 - A valid **`config_id`** for an uploaded wall configuration must be provided for each request to the ***'profiles'*** endpoints.
 

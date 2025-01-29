@@ -31,7 +31,7 @@
 
 ##
 
-- **Scenario A:** [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-parameter) is not specified:
+- **Scenario A:** [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-query-parameter) is not specified:
 
   <details>
   <summary></summary>
@@ -74,7 +74,7 @@
 
 ##
 
-- **Scenario B:** [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-parameter) = **`2`**:  
+- **Scenario B:** [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-query-parameter) = **`2`**:  
 
   <details>
   <summary></summary>

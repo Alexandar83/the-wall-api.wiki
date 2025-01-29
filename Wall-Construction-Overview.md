@@ -14,7 +14,7 @@
 - Processing one cubic yard of ice costs 1,900 Gold Dragon coins.  
 <br>
 
-## *2.* Number of Crews Parameter
+## *2.* Number of Crews Query Parameter
 
 - The **`num_crews`** parameter is optional and impacts only the behavior of the **`profiles`** endpoints.
 

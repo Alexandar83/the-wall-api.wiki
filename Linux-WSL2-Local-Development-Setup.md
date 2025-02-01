@@ -1,4 +1,4 @@
-*This page provides detailed instructions for setting up a local development environment for **The Wall API** on **Linux**. It walks through configuring dependencies, managing services, and running the application to streamline development and testing workflows.*  
+*This page provides detailed instructions for setting up a local development environment for **The Wall API** on **Linux (installed on WSL2)**. It walks through configuring dependencies, managing services, and running the application to streamline development and testing workflows.*  
 <br>
 
 ## Step-by-step instructions

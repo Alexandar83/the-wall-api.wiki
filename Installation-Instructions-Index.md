@@ -49,7 +49,7 @@
    - [Instructions for Proxy Wall Creation (Linux-Specific)](Linux-Proxy-Wall-Creation)  
 
 *2.2 **Local Development Setup***  
-   - [Linux Local Development Setup](Linux-Local-Development-Setup)  
+   - [Linux WSL2 Local Development Setup](Linux-WSL2-Local-Development-Setup)  
 
 *2.3 **Production Setup***  
    - [Production Setup (v1, Cross-Platform)](Production-Setup-v1)  

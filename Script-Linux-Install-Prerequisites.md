@@ -10,7 +10,7 @@
 
     - *Uses the bundled* **`the_wall_api_dev.env`** *file to load the environment variables required to complete the installation.*  
 
-- *[Linux Local Development Setup](Linux-Local-Development-Setup) usage*:  
+- *[Linux WSL2 Local Development Setup](Linux-WSL2-Local-Development-Setup) usage*:  
   - ***`--deployment_mode`** not provided in the call:*  
     - *Creates a ***dedicated group*** to manage shared access to the mounted logs folder (used in Docker Compose). This group allows both the root user and the application user in the Celery services' containers to access the logs.*
 

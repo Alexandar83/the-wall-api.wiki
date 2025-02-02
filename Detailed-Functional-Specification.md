@@ -14,6 +14,8 @@
 ### *5.* [Operational Limitations](Operational-Limitations)
 
 ---
+[*← Previous: API Access Overview*](API-Access-Overview) | [*Next: DTS →*](Detailed-Technical-Specification)  
+
 [*Home Page*](Home)  
 
 ---

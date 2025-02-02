@@ -1,4 +1,4 @@
-*The Detailed Technical Specification (DTS) serves as a structured reference for the design and implementation details of the system. Below are the key sections of this document, each linking to a dedicated sub-page.*  
+*The **Detailed Technical Specification (DTS) Index** provides a structured navigation guide to the core technical documentation of the system. It serves as a reference point for understanding the architecture, configuration, and implementation details of various components. Each section below links to a dedicated page that elaborates on specific aspects of the system.*  
 <br>
 
 ## Technical Specification Index
@@ -7,11 +7,11 @@
 
 ### *2.* [Project Folder Structure](Project-Folder-Structure)
 
-### *3.* [Environment Variables Index](Environment-Variables-Index)
+### *3.* [ORM Model](ORM-Model)
 
-### *4.* [ORM Model](ORM-Model)
+### *4.* [Django Rest Framework](Django-Rest-Framework)
 
-### *5.* [Django Rest Framework](Django-Rest-Framework)
+### *5.* [Environment Variables Index](Environment-Variables-Index)
 
 ### *6.* [PostgreSQL](PostgreSQL)
 

@@ -78,6 +78,7 @@ For deeper insights, refer to the following pages:
 ---
 [*Next: Project Folder Structure →*](Project-Folder-Structure)  
 
+[*Return to Top*](#)  
 [*DTS Index*](Detailed-Technical-Specification)  
 [*Home Page*](Home)  
 

@@ -3,7 +3,7 @@
 
 ## Technical Specification Index
 
-### *1.* [Introduction](Introduction)
+### *1.* [System Overview](System-Overview)
 
 ### *2.* [Project Folder Structure](Project-Folder-Structure)
 

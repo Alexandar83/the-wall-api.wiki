@@ -24,6 +24,8 @@
 The user needs to send a follow-up request later to get the results.
 
 ---
+[*← Detailed Cost and Resource Calculations*](Detailed-Cost-and-Resource-Calculations)  
+
 [*Return to Top*](#)  
 [*DFS Index*](Detailed-Functional-Specification)  
 [*Home Page*](Home)  

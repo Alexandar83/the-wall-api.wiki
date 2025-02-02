@@ -30,6 +30,8 @@ This allows for several users to have references to the same simulation, avoidin
 💡 *Please refer to the [Detailed OpenAPI Documentation](API-Access-Overview#4-detailed-openapi-documentation) for more details and example use cases.*
 
 ---
+[*Next: General Workflow and Swagger UI Guide →*](General-Workflow-and-Swagger-UI-Guide)  
+
 [*DFS Index*](Detailed-Functional-Specification)  
 [*Home Page*](Home)  
 

@@ -48,6 +48,13 @@ graph TD;
     B <-->|Check/Update Cache| D[Redis];
     B -->|Trigger Async Task| E[Celery - Redis];
     B -->|Send Response| F[Client];
+
+    style A fill:#2C3E50,stroke:#ECF0F1,stroke-width:2,rx:10,ry:10,color:#ECF0F1;
+    style B fill:#1976D2,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
+    style C fill:#E67E22,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
+    style D fill:#27AE60,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
+    style E fill:#8E44AD,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
+    style F fill:#C0392B,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
 ```  
 💡 *For a more detailed breakdown of the system’s architecture, refer to the **System Architecture Overview diagram** in the [Django Rest Framework](Django-Rest-Framework) page.*  
 <br>

@@ -52,7 +52,7 @@
 <br>
 
 ---
-[*← Previous: Installation Instructions Index*](Installation-Instructions-Index) | [*Next: Detailed Functional Specification→*](Detailed-Functional-Specification)  
+[*← Previous: Installation Instructions Index*](Installation-Instructions-Index) | [*Next: DFS →*](Detailed-Functional-Specification)  
 
 [*Return to Top*](#)  
 [*Home Page*](Home)  

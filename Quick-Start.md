@@ -21,6 +21,8 @@ Once the API is set up, start exploring it using Swagger-UI:
 For advanced configurations and details, check out the next pages of the Wiki.*
 
 ---
+[*← Previous: Dependencies*](Dependencies) | [*Next: Installation Instructions Index →*](Installation-Instructions-Index)  
+
 [*Home Page*](Home)  
 
 ---

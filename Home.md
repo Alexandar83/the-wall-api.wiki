@@ -12,6 +12,7 @@ This documentation offers a comprehensive guide to **The Wall API**, a container
 ### 5. [Installation Instructions Index](Installation-Instructions-Index)  
 ### 6. [API Access Overview](API-Access-Overview)
 ### 7. [Detailed Functional Specification](Detailed-Functional-Specification)
+### 8. [Detailed Technical Specification](Detailed-Technical-Specification)
 <br>
 
 ## About This Project

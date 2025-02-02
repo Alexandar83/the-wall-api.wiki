@@ -122,6 +122,8 @@
 </i>
 
 ---
+[*← Wall Construction Overview*](Wall-Construction-Overview) | [*Next: Operational Limitations →*](Operational-Limitations)
+
 [*Return to Top*](#)  
 [*DFS Index*](Detailed-Functional-Specification)  
 [*Home Page*](Home)  

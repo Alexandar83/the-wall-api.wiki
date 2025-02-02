@@ -30,6 +30,8 @@
 ### *13.* [DRF Spectacular](DRF-Spectacular)
 
 ---
+[*← Previous: DFS*](Detailed-Functional-Specification)
+
 [*Home Page*](Home)  
 
 ---

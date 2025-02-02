@@ -10,7 +10,7 @@
 
 ## Swagger-UI Quick Guide
 
-**1.** After [installing](Installation-Instructions-Index) **The Wall API**, access the Swagger-UI interface at:  
+**1.** After *[installing](Installation-Instructions-Index)* **The Wall API**, access the Swagger-UI interface at:  
   - *http://localhost:8000/api/v2/swagger-ui/*  
 
     or

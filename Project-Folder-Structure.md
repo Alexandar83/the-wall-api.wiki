@@ -3,9 +3,9 @@
 
 ## Table of Contents
 
-#### *1.* [**Project Root**](#1-project-root)
-#### *2.* [**Application Code**](#2-application-code)
-#### *3.* [**Configuration**](#3-configuration)  
+#### *1.* [**Project Root**](#1-project-root-1)
+#### *2.* [**Application Code**](#2-application-code-1)
+#### *3.* [**Configuration**](#3-configuration-1)  
 <br>
 
 ---
@@ -39,12 +39,10 @@
 
 <a id="2-1-details"></a>
 <details>
-<summary><b><i>Expand for a more detailed file list</i></b></summary>  
+<summary><i>Expand for a more detailed file list</i></summary>  
 <br><br>
 
-<details>
-<summary><b><i>the_wall_api/</i></b></summary>
-<br>
+***the_wall_api/***
 
 |                        |                                                                                                             |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------- |
@@ -57,7 +55,6 @@
 | `views.py`             | Manages API views for profiles and wall configuration,<br>handling authentication and request validation.   |
 | `wall_construction.py` | Simulates wall construction, tracking material usage and costs<br>with sequential and concurrent execution. |
 
-</details>
 <br>
 
 <details>
@@ -172,12 +169,10 @@
 
 <a id="3-1-details"></a>
 <details>
-<summary><b><i>Expand for a more detailed file list</i></b></summary>
-<br>
+<summary><i>Expand for a more detailed file list</i></summary>  
+<br><br>
 
-<details>
-<summary><b><i>config/</i></b></summary>
-<br>
+***config/***
 
 |               |                                                                                                             |
 | ------------- | ----------------------------------------------------------------------------------------------------------- |
@@ -187,7 +182,6 @@
 | `urls.py`     | Main project router managing authentication, API documentation,<br>and linking to `the_wall_api/urls.py`.   |
 | `wsgi.py`     | WSGI entry point for deploying Django applications in production environments.                              |
 
-</details>
 <br>
 
 <a id="3-1-1-config-docker"></a>
@@ -258,7 +252,6 @@
 | `postgres_user.txt`     | DB user Docker Swarm  secret for PostgreSQL.    |
 | `redis_password.txt`    | Redis password Docker Swarm secret.             |  
 
-<br>
 </details>
 </details><!--/3.1-->
 <br>

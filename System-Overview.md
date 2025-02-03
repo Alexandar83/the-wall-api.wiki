@@ -63,7 +63,7 @@ graph TD;
 
 For deeper insights, refer to the following pages:  
 - [Project Folder Structure](Project-Folder-Structure)  
-- [ORM Model](ORM-Model)  
+- [ORM Models](ORM-Models)  
 - [Django Rest Framework](Django-Rest-Framework)  
 - [Environment Variables Index](Environment-Variables-Index)  
 - [PostgreSQL](PostgreSQL)  

@@ -45,8 +45,8 @@ This model is the foundation for all wall objects and stores the uploaded wall c
 - `celery_calculation`: The configuration is being processed asynchronously by Celery.
 - `error`: A failure occurred during processing, preventing simulation completion.
 - `calculated`: Fully computed for the ***full-range*** of all possible `num_crews` values and stored in the DB.
-- `partially_calculated`: Processed and stored in the DB for specific `num_crews` but not fully precomputed.
-- `ready_for_deletion`: Any existing calculations, related to the `WallConfig` are aborted, and the object is marked for deletion.
+- `partially_calculated`: Processed and stored in the DB for specific `num_crews`, but not precomputed for all possible cases.
+- `ready_for_deletion`: Any existing calculations related to the `WallConfig` are aborted, and the object is marked for deletion.
 
 ##
 
@@ -120,7 +120,7 @@ The architecture of the ORM models is designed to provide:
 ##
 
 ### *3.2* Uniqueness Constraints
-- To reinforce data integrity, the following uniqueness constraints establish strict model relationships, preventing redundancy and conflicts:
+- To reinforce data integrity, the following uniqueness constraints define strict model relationships, preventing redundancy and conflicts:
 
   - **WallConfigReference (user, config_id)**  
   🗒️ *This ensures that each user maintains a single reference to a given `WallConfig`, preventing duplicate records under different identifiers.*
@@ -129,7 +129,7 @@ The architecture of the ORM models is designed to provide:
   🗒️ *This prevents redundant wall simulations for the same configuration and crew count, ensuring efficient storage and retrieval of results.*
 
   - **WallProgress (wall, day)**  
-  🗒️ *This guarantees that each day’s progress for a wall simulation is recorded only once, ensuring consistency in tracking construction progress.*
+  🗒️ *This guarantees that each day’s progress for a wall simulation is recorded only once, maintaining consistency in tracking construction progress.*
 
 ##
 

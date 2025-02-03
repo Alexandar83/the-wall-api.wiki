@@ -3,20 +3,10 @@
 
 ## Table of Contents
 
-1. [**Project Root**](#1-project-root)  
-2. [**Application Code**](#2-application-code)
-   - [*the_wall_api/*](#2-1-the_wall_api)
-     - [*tests/*](#2-1-1-the_wall_api-tests)
-     - [*utils/*](#2-1-2-the_wall_api-utils)
-       - [*concurrency_utils/*](#2-1-2-1-the_wall_api-utils-concurrency_utils)
-       - [*message_themes/*](#2-1-2-2-the_wall_api-utils-message_themes)
-       - [*open_api_schema_utils/*](#2-1-2-3-the_wall_api-utils-open_api_schema_utils)  
-3. [**Configuration**](#3-configuration)
-   - [*config/*](#3-1-config)
-     - [*docker*](#3-1-1-config-docker)
-     - [*envs*](#3-1-2-config-envs)
-     - [*scripts*](#3-1-3-config-scripts)
-     - [*secrets*](#3-1-4-config-secrets)
+#### *1.* [**Project Root**](#1-project-root)
+#### *2.* [**Application Code**](#2-application-code)
+#### *3.* [**Configuration**](#3-configuration)  
+<br>
 
 ---
 
@@ -47,7 +37,11 @@
 | &emsp;&emsp;&emsp;&emsp;└── *open_api_schema_utils/* | Utilities for handling OpenAPI schema generation.                               |
 <br>
 
-<a id="2-1-the_wall_api"></a>
+<a id="2-1-details"></a>
+<details>
+<summary><b><i>Expand for a more detailed file list</i></b></summary>  
+<br><br>
+
 <details>
 <summary><b><i>the_wall_api/</i></b></summary>
 <br>
@@ -66,7 +60,6 @@
 </details>
 <br>
 
-<a id="2-1-1-the_wall_api-tests"></a>
 <details>
 <summary>&emsp;&emsp;&emsp;&emsp;&emsp;<i>tests/</i></summary>
 <br>
@@ -93,7 +86,6 @@
 </details>
 <br>
 
-<a id="2-1-2-the_wall_api-utils"></a>
 <details>
 <summary>&emsp;&emsp;&emsp;&emsp;&emsp;<i>utils/</i></summary>
 <br>
@@ -112,7 +104,6 @@
 </details>
 <br>
 
-<a id="2-1-2-1-the_wall_api-utils-concurrency_utils"></a>
 <details>
 <summary>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&ensp;<i>concurrency_utils/</i></summary>
 <br>
@@ -126,7 +117,6 @@
 </details>
 <br>
 
-<a id="2-1-2-2-the_wall_api-utils-message_themes"></a>
 <details>
 <summary>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&ensp;<i>message_themes/</i></summary>
 <br>
@@ -142,7 +132,6 @@
 </details>
 <br>
 
-<a id="2-1-2-3-the_wall_api-utils-open_api_schema_utils"></a>
 <details>
 <summary>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&ensp;<i>open_api_schema_utils/</i></summary>
 <br>
@@ -159,6 +148,7 @@
 | `response_serializers.py`   | Defines response serializers for OpenAPI documentation.                                                    |
 
 </details>
+</details><!--/2.1-->
 <br>
 
 ---
@@ -180,7 +170,11 @@
 <br>
 
 
-<a id="3-1-config"></a>
+<a id="3-1-details"></a>
+<details>
+<summary><b><i>Expand for a more detailed file list</i></b></summary>
+<br>
+
 <details>
 <summary><b><i>config/</i></b></summary>
 <br>
@@ -266,6 +260,8 @@
 
 <br>
 </details>
+</details><!--/3.1-->
+<br>
 
 ---
 [*← Previous: System Overview*](System-Overview) | [*Next: ORM Model →*](ORM-Model)  

@@ -37,7 +37,6 @@
 | &emsp;&emsp;&emsp;&emsp;└── *open_api_schema_utils/* | Utilities for handling OpenAPI schema generation.                               |
 <br>
 
-<a id="2-1-details"></a>
 <details>
 <summary><i>Expand for a more detailed file list</i></summary>  
 <br><br>
@@ -58,7 +57,7 @@
 <br>
 
 <details>
-<summary>&emsp;&emsp;&emsp;&emsp;&emsp;<i>tests/</i></summary>
+<summary><i>the_wall_api/tests/</i></summary>
 <br>
 
 |                                            |                                                                                        |
@@ -84,7 +83,7 @@
 <br>
 
 <details>
-<summary>&emsp;&emsp;&emsp;&emsp;&emsp;<i>utils/</i></summary>
+<summary><i>the_wall_api/utils/</i></summary>
 <br>
 
 |                            |                                                                                                            |
@@ -102,7 +101,7 @@
 <br>
 
 <details>
-<summary>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&ensp;<i>concurrency_utils/</i></summary>
+<summary><i>the_wall_api/utils/concurrency_utils/</i></summary>
 <br>
 
 |                             |                                                                                                                                |
@@ -115,7 +114,7 @@
 <br>
 
 <details>
-<summary>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&ensp;<i>message_themes/</i></summary>
+<summary><i>the_wall_api/utils/message_themes/</i></summary>
 <br>
 
 |              |                                                           |
@@ -130,7 +129,7 @@
 <br>
 
 <details>
-<summary>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&ensp;<i>open_api_schema_utils/</i></summary>
+<summary><i>the_wall_api/utils/open_api_schema_utils/</i></summary>
 <br>
 
 |                             |                                                                                                            |
@@ -167,7 +166,6 @@
 <br>
 
 
-<a id="3-1-details"></a>
 <details>
 <summary><i>Expand for a more detailed file list</i></summary>  
 <br><br>
@@ -184,9 +182,8 @@
 
 <br>
 
-<a id="3-1-1-config-docker"></a>
 <details>
-<summary>&emsp;&emsp;<i>docker/</i></summary>
+<summary><i>config/docker/</i></summary>
 <br>
 
 |                                                                                                                        |                                                                      |
@@ -197,9 +194,8 @@
 </details>
 <br>
 
-<a id="3-1-2-config-envs"></a>
 <details>
-<summary>&emsp;&emsp;<i>envs/</i></summary>
+<summary><i>config/envs/</i></summary>
 
 <br>
 
@@ -218,9 +214,8 @@
 </details>
 <br>
 
-<a id="3-1-3-config-scripts"></a>
 <details>
-<summary>&emsp;&emsp;<i>scripts/</i></summary>
+<summary><i>config/scripts/</i></summary>
 <br>
 
 |                                             |                                                                                               |
@@ -240,9 +235,8 @@
 </details>
 <br>
 
-<a id="3-1-4-config-secrets"></a>
 <details>
-<summary>&emsp;&emsp;<i>secrets/</i></summary>
+<summary><i>config/secrets/</i></summary>
 <br>
 
 |                         |                                                 |

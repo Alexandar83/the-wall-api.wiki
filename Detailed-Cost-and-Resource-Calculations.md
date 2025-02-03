@@ -122,7 +122,7 @@
 </i>
 
 ---
-[*← Previous: Wall Construction Overview*](Wall-Construction-Overview) | [*Next: Operational Limitations →*](Operational-Limitations)
+[*← Back to: Wall Construction Overview*](Wall-Construction-Overview) | [*Next: Operational Limitations →*](Operational-Limitations)
 
 [*Return to Top*](#)  
 [*DFS Index*](Detailed-Functional-Specification)  

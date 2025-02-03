@@ -1,26 +1,22 @@
-*This page outlines the project folder structure, detailing core application code, configurations, utilities, and scripts with concise descriptions.*
+*This page outlines the project folder structure, detailing core application code, configurations, utilities, and scripts with concise descriptions.*  
+<br>
 
----
+## Table of Contents
 
-### Table of Contents
-
-*1.* [Project Root](#1-project-root)  
-
-*2.* [Application Code](#2-application-code)
-   - [***the_wall_api/***](#2-1-the_wall_api)
+1. [**Project Root**](#1-project-root)  
+2. [**Application Code**](#2-application-code)
+   - [*the_wall_api/*](#2-1-the_wall_api)
      - [*tests/*](#2-1-1-the_wall_api-tests)
      - [*utils/*](#2-1-2-the_wall_api-utils)
        - [*concurrency_utils/*](#2-1-2-1-the_wall_api-utils-concurrency_utils)
        - [*message_themes/*](#2-1-2-2-the_wall_api-utils-message_themes)
-       - [*open_api_schema_utils/*](#2-1-2-3-the_wall_api-utils-open_api_schema_utils)
-
-*3.* [Configuration](#3-configuration)
-   - [***config/***](#3-1-config)
+       - [*open_api_schema_utils/*](#2-1-2-3-the_wall_api-utils-open_api_schema_utils)  
+3. [**Configuration**](#3-configuration)
+   - [*config/*](#3-1-config)
      - [*docker*](#3-1-1-config-docker)
      - [*envs*](#3-1-2-config-envs)
      - [*scripts*](#3-1-3-config-scripts)
      - [*secrets*](#3-1-4-config-secrets)
-<br>
 
 ---
 

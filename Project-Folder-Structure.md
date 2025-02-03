@@ -60,24 +60,34 @@
 <summary><i>the_wall_api/<b>tests/<b></i></summary>
 <br>
 
-|                                            |                                                                                        |
-| ------------------------------------------ | -------------------------------------------------------------------------------------- |
-| `batch_tests_runner.py`                    | Runs test batches in parallel and aggregates results.                                  |
-| `test_caching.py`                          | Tests for caching mechanisms.                                                          |
-| `test_celery_concurrent_tasks.py`          | Tests for Celery concurrent task execution.                                            |
-| `test_celery_sequential_tasks.py`          | Tests for Celery sequential task execution.                                            |
-| `test_djoser_integration.py`               | Tests authentication and user management via Djoser.                                   |
-| `test_locks.py`                            | Tests for PostgreSQL advisory locks and Redis-based locking mechanisms.                |
-| `test_models.py`                           | Tests for Django models.                                                               |
-| `test_requests_flow.py`                    | Validation of the API requests lifecycle and processing logic.                         |
-| `test_serializers.py`                      | Validation of data serialization and deserialization logic.                            |
-| `test_throttling.py`                       | Validation of API rate limiting and request throttling.                                |
-| `test_urls.py`                             | Validates API URL routing and access control<br>for admin and documentation endpoints. |
-| `test_utils.py`                            | Utility functions and base classes for test cases.                                     |
-| `test_wallconstruction.py`                 | Tests for wall construction logic and validation constraints.                          |
-| `test_views/base_test_views.py`            | Common setup and utilities for API view tests.                                         |
-| `test_views/test_profiles_views.py`        | Tests for the **`profiles`** API endpoints.                                            |
-| `test_views/test_wallconfig_file_views.py` | Tests for the wall configuration files management API endpoints.                       |
+|                                   |                                                                                        |
+| --------------------------------- | -------------------------------------------------------------------------------------- |
+| `batch_tests_runner.py`           | Runs test batches and aggregates results.                                              |
+| `test_caching.py`                 | Tests for caching mechanisms.                                                          |
+| `test_celery_concurrent_tasks.py` | Tests for Celery concurrent task execution.                                            |
+| `test_celery_sequential_tasks.py` | Tests for Celery sequential task execution.                                            |
+| `test_djoser_integration.py`      | Tests authentication and user management via Djoser.                                   |
+| `test_locks.py`                   | Tests for PostgreSQL advisory locks and Redis-based locking mechanisms.                |
+| `test_models.py`                  | Tests for Django models.                                                               |
+| `test_requests_flow.py`           | Validation of the API requests lifecycle and processing logic.                         |
+| `test_serializers.py`             | Validation of data serialization and deserialization logic.                            |
+| `test_throttling.py`              | Validation of API rate limiting and request throttling.                                |
+| `test_urls.py`                    | Validates API URL routing and access control<br>for admin and documentation endpoints. |
+| `test_utils.py`                   | Provides utility functions and base classes to support the test suite.                 |
+| `test_wallconstruction.py`        | Tests for wall construction logic and validation constraints.                          |
+
+</details>
+<br>
+
+<details>
+<summary><i>the_wall_api/tests/<b>test_views/<b></i></summary>
+<br>
+
+|                                            |                                                                  |
+| ------------------------------------------ | ---------------------------------------------------------------- |
+| `test_views/base_test_views.py`            | Common setup and utilities for API view tests.                   |
+| `test_views/test_profiles_views.py`        | Tests for the **`profiles`** API endpoints.                      |
+| `test_views/test_wallconfig_file_views.py` | Tests for the wall configuration files management API endpoints. |
 
 </details>
 <br>
@@ -94,7 +104,7 @@
 | `env_utils.py`             | Configures environment-based connection settings for<br>Redis, PostgreSQL, and Celery.                     |
 | `error_utils.py`           | Formats exception messages for responses and error logging.                                                |
 | `proxy_wall_creation.py`   | Standalone wall construction simulation module.                                                            |
-| `storage_utils.py`         | DB storage management, Redis cache handling,<br>and processing of >uploaded wall configuration files.      |
+| `storage_utils.py`         | DB storage management, Redis cache handling,<br>and processing of uploaded wall configuration files.       |
 | `wall_config_utils.py`     | Wall configuration files validation and hash generation for<br>unique wall configuration identification.   |
 
 </details>
@@ -154,7 +164,7 @@
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | ***config/***                         | **Contains configuration files for Docker, environments,<br>scripts, and application settings.**     |
 | &emsp;├── *docker/*                   | Docker-related files for creating containerized environments.                                        |
-| &emsp;├── *envs/*                     | Environment-specific configuration files (e.g., dev, prod).                                          |
+| &emsp;├── *envs/*                     | Environment-specific configuration files.                                                            |
 | &emsp;&emsp;&emsp;&emsp;├── *common/* | Common environment configurations.                                                                   |
 | &emsp;&emsp;&emsp;&emsp;├── *dev/*    | Development environment configuration files.                                                         |
 | &emsp;&emsp;&emsp;&emsp;└── *prod/*   | Production environment configuration files.                                                          |
@@ -178,7 +188,7 @@
 | `celery.py`   | Configures Celery with Django settings, manages task discovery,<br>and schedules periodic tasks.            |
 | `settings.py` | Centralized configuration for Django, including DB, caching, API,<br>task processing, logging and  settings |
 | `urls.py`     | Main project router managing authentication, API documentation,<br>and linking to `the_wall_api/urls.py`.   |
-| `wsgi.py`     | WSGI entry point for deploying Django applications in production environments.                              |
+| `wsgi.py`     | WSGI entry point for serving Django applications synchronously.                                             |
 
 <br>
 
@@ -199,17 +209,17 @@
 
 <br>
 
-|                              |                                                              |
-| ---------------------------- | ------------------------------------------------------------ |
-| **Common (`common/`)**       |                                                              |
-| `common/redis.conf`          | Base Redis configuration shared across all environments.     |
-| **Development (`dev/`)**     |                                                              |
-| `dev/postgres_dev.env`       | PostgreSQL credentials for the development environment.      |
-| `dev/the_wall_api_dev.env`   | Environment variables for **`The Wall API`** in development. |
-| **Production (`prod/`)**     |                                                              |
-| `prod/postgres_prod.env`     | PostgreSQL credentials for the prod v1 environment.          |
-| `prod/redis_prod.env`        | Redis credentials for the prod v1 environment.               |
-| `prod/the_wall_api_prod.env` | Environment variables for **`The Wall API`** in production.  |
+|                          |                                                              |
+| ------------------------ | ------------------------------------------------------------ |
+| **Common (`common/`)**   |                                                              |
+| `redis.conf`             | Base Redis configuration shared across all environments.     |
+| **Development (`dev/`)** |                                                              |
+| `postgres_dev.env`       | PostgreSQL credentials for the development environment.      |
+| `the_wall_api_dev.env`   | Environment variables for **`The Wall API`** in development. |
+| **Production (`prod/`)** |                                                              |
+| `postgres_prod.env`      | PostgreSQL credentials for the prod v1 environment.          |
+| `redis_prod.env`         | Redis credentials for the prod v1 environment.               |
+| `the_wall_api_prod.env`  | Environment variables for **`The Wall API`** in production.  |
 
 </details>
 <br>
@@ -218,19 +228,19 @@
 <summary><i>config/<b>scripts/</b></i></summary>
 <br>
 
-|                                             |                                                                                               |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| **Common (`common/`)**                      |                                                                                               |
-| `common/poetry_shell.sh`                    | Cross-platform script to activate Poetry's virtual environment.                               |
-| **Docker (`docker/`)**                      |                                                                                               |
-| `docker/docker-compose-dev+migrations.sh`   | Starts Docker services and applies database migrations.                                       |
-| `docker/start_celery_computation_worker.sh` | Launches a Celery worker with dynamic concurrency settings.                                   |
-| `docker/wait_for_celery_worker.py`          | Ensures Celery workers are ready before starting Celery Beat.                                 |
-| `docker/wait_for_postgres.py`               | Waits for PostgreSQL to be available before dependent services.                               |
-| **Linux (`linux/`)**                        |                                                                                               |
-| `linux/common_utils.sh`                     | Utility functions for environment variables and system tasks.                                 |
-| `linux/linux_install_prerequisites.sh`      | Installs required dependencies for development.                                               |
-| `linux/refresh_allowed_hosts_wsl2.sh`       | Updates **`ALLOWED_HOSTS`** with the current **`WSL2 IP`**<br>and outputs it to the terminal. |
+|                                      |                                                                                               |
+| ------------------------------------ | --------------------------------------------------------------------------------------------- |
+| **Common (`common/`)**               |                                                                                               |
+| `poetry_shell.sh`                    | Cross-platform script to activate Poetry's virtual environment.                               |
+| **Docker (`docker/`)**               |                                                                                               |
+| `docker-compose-dev+migrations.sh`   | Starts Docker services and applies database migrations.                                       |
+| `start_celery_computation_worker.sh` | Launches a Celery worker with dynamic concurrency settings.                                   |
+| `wait_for_celery_worker.py`          | Ensures Celery workers are ready before starting Celery Beat.                                 |
+| `wait_for_postgres.py`               | Waits for PostgreSQL to be available before dependent services.                               |
+| **Linux (`linux/`)**                 |                                                                                               |
+| `common_utils.sh`                    | Utility functions for environment variables and system tasks.                                 |
+| `linux_install_prerequisites.sh`     | Installs required dependencies for development.                                               |
+| `refresh_allowed_hosts_wsl2.sh`      | Updates **`ALLOWED_HOSTS`** with the current **`WSL2 IP`**<br>and outputs it to the terminal. |
 
 </details>
 <br>
@@ -239,12 +249,12 @@
 <summary><i>config/<b>secrets/</b></i></summary>
 <br>
 
-|                         |                                                 |
-| ----------------------- | ----------------------------------------------- |
-| `postgres_db.txt`       | DB name Docker Swarm secret for PostgreSQL.     |
-| `postgres_password.txt` | DB password Docker Swarm secret for PostgreSQL. |
-| `postgres_user.txt`     | DB user Docker Swarm  secret for PostgreSQL.    |
-| `redis_password.txt`    | Redis password Docker Swarm secret.             |  
+| *Used in prod v2 environment* |                                                 |
+| ----------------------------- | ----------------------------------------------- |
+| `postgres_db.txt`             | DB name Docker Swarm secret for PostgreSQL.     |
+| `postgres_password.txt`       | DB password Docker Swarm secret for PostgreSQL. |
+| `postgres_user.txt`           | DB user Docker Swarm  secret for PostgreSQL.    |
+| `redis_password.txt`          | Redis password Docker Swarm secret.             |
 
 </details>
 </details><!--/3.1-->

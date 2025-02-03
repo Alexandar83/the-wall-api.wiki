@@ -35,7 +35,7 @@
 **6.** Start exploring the remaining endpoints
 
 ---
-[*← Previous: User Management*](User-Management) | [*Next: Wall Construction Overview →*](Wall-Construction-Overview)  
+[*← Back to: User Management*](User-Management) | [*Next: Wall Construction Overview →*](Wall-Construction-Overview)  
 
 [*Return to Top*](#)  
 [*DFS Index*](Detailed-Functional-Specification)  

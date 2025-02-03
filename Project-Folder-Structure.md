@@ -2,6 +2,28 @@
 
 ---
 
+### Table of Contents
+
+*1.* [Project Root](#1-project-root)  
+
+*2.* [Application Code](#2-application-code)
+   - [***the_wall_api/***](#2-1-the_wall_api)
+     - [*tests/*](#2-1-1-the_wall_api-tests)
+     - [*utils/*](#2-1-2-the_wall_api-utils)
+       - [*concurrency_utils/*](#2-1-2-1-the_wall_api-utils-concurrency_utils)
+       - [*message_themes/*](#2-1-2-2-the_wall_api-utils-message_themes)
+       - [*open_api_schema_utils/*](#2-1-2-3-the_wall_api-utils-open_api_schema_utils)
+
+*3.* [Configuration](#3-configuration)
+   - [***config/***](#3-1-config)
+     - [*docker*](#3-1-1-config-docker)
+     - [*envs*](#3-1-2-config-envs)
+     - [*scripts*](#3-1-3-config-scripts)
+     - [*secrets*](#3-1-4-config-secrets)
+<br>
+
+---
+
 ### *1.* Project Root
 |                    |                                                                                        |
 | ------------------ | -------------------------------------------------------------------------------------- |
@@ -29,7 +51,11 @@
 | &emsp;&emsp;&emsp;&emsp;└── *open_api_schema_utils/* | Utilities for handling OpenAPI schema generation.                               |
 <br>
 
-#### *2.1* `the_wall_api/`
+<a id="2-1-the_wall_api"></a>
+<details>
+<summary><b><i>the_wall_api/</i></b></summary>
+<br>
+
 |                        |                                                                                                             |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `admin.py`             | Django admin panel configuration for the API.                                                               |
@@ -41,9 +67,14 @@
 | `views.py`             | Manages API views for profiles and wall configuration,<br>handling authentication and request validation.   |
 | `wall_construction.py` | Simulates wall construction, tracking material usage and costs<br>with sequential and concurrent execution. |
 
+</details>
 <br>
 
-#### *2.2* `the_wall_api/tests/`
+<a id="2-1-1-the_wall_api-tests"></a>
+<details>
+<summary>&emsp;&emsp;&emsp;&emsp;&emsp;<i>tests/</i></summary>
+<br>
+
 |                                            |                                                                                        |
 | ------------------------------------------ | -------------------------------------------------------------------------------------- |
 | `batch_tests_runner.py`                    | Runs test batches in parallel and aggregates results.                                  |
@@ -62,9 +93,15 @@
 | `test_views/base_test_views.py`            | Common setup and utilities for API view tests.                                         |
 | `test_views/test_profiles_views.py`        | Tests for the **`profiles`** API endpoints.                                            |
 | `test_views/test_wallconfig_file_views.py` | Tests for the wall configuration files management API endpoints.                       |
+
+</details>
 <br>
 
-#### *2.3* `the_wall_api/utils/`
+<a id="2-1-2-the_wall_api-utils"></a>
+<details>
+<summary>&emsp;&emsp;&emsp;&emsp;&emsp;<i>utils/</i></summary>
+<br>
+
 |                            |                                                                                                            |
 | -------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `api_utils.py`             | Centralization of API endpoint paths, ensuring<br>consistent routing and accessibility across the project. |
@@ -75,17 +112,29 @@
 | `proxy_wall_creation.py`   | Standalone wall construction simulation module.                                                            |
 | `storage_utils.py`         | DB storage management, Redis cache handling,<br>and processing of >uploaded wall configuration files.      |
 | `wall_config_utils.py`     | Wall configuration files validation and hash generation for<br>unique wall configuration identification.   |
+
+</details>
 <br>
 
-#### *2.4* `the_wall_api/utils/concurrency_utils/`
+<a id="2-1-2-1-the_wall_api-utils-concurrency_utils"></a>
+<details>
+<summary>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&ensp;<i>concurrency_utils/</i></summary>
+<br>
+
 |                             |                                                                                                                                |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `base_concurrency_utils.py` | Base class for concurrent wall construction,<br>defining shared logic for threading and multiprocessing.                       |
 | `multiprocessing_utils.py`  | Implements a multiprocessing-based wall construction simulation<br>with inter-process communication and event synchronization. |
 | `threading_utils.py`        | Provides a threading-based implementation of wall construction,<br>supporting both event and condition synchronization.        |
+
+</details>
 <br>
 
-#### *2.5* `the_wall_api/utils/message_themes/`
+<a id="2-1-2-2-the_wall_api-utils-message_themes"></a>
+<details>
+<summary>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&ensp;<i>message_themes/</i></summary>
+<br>
+
 |              |                                                           |
 | ------------ | --------------------------------------------------------- |
 | `base.py`    | Base class for message themes.                            |
@@ -93,9 +142,15 @@
 | `info.py`    | Informational message templates.                          |
 | `success.py` | Success response message templates.                       |
 | `openapi.py` | Message templates specifically for OpenAPI documentation. |
+
+</details>
 <br>
 
-#### *2.6* `the_wall_api/utils/open_api_schema_utils/`
+<a id="2-1-2-3-the_wall_api-utils-open_api_schema_utils"></a>
+<details>
+<summary>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&ensp;<i>open_api_schema_utils/</i></summary>
+<br>
+
 |                             |                                                                                                            |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `auth_schema_extensions.py` | Custom OpenAPI authentication extension for DRF Spectacular,<br>modifying the token authentication schema. |
@@ -106,11 +161,13 @@
 | `open_api_schemas.py`       | Provides OpenAPI schema for the wall configuration<br>file upload interface in Swagger-UI.                 |
 | `request_serializers.py`    | Defines request serializers for OpenAPI documentation.                                                     |
 | `response_serializers.py`   | Defines response serializers for OpenAPI documentation.                                                    |
+
+</details>
 <br>
 
 ---
 
-### *3.* Config Files
+### *3.* Configuration
 |                                       |                                                                                                      |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | ***config/***                         | **Contains configuration files for Docker, environments,<br>scripts, and application settings.**     |
@@ -126,7 +183,12 @@
 | &emsp;└── *secrets/*                  | Stores files used for Docker Swarm secrets management<br>*(e.g., PostgreSQL and Redis credentials).* |
 <br>
 
-#### *3.1* `config/`
+
+<a id="3-1-config"></a>
+<details>
+<summary><b><i>config/</i></b></summary>
+<br>
+
 |               |                                                                                                             |
 | ------------- | ----------------------------------------------------------------------------------------------------------- |
 | `asgi.py`     | ASGI entry point for serving Django applications asynchronously.                                            |
@@ -134,16 +196,28 @@
 | `settings.py` | Centralized configuration for Django, including DB, caching, API,<br>task processing, logging and  settings |
 | `urls.py`     | Main project router managing authentication, API documentation,<br>and linking to `the_wall_api/urls.py`.   |
 | `wsgi.py`     | WSGI entry point for deploying Django applications in production environments.                              |
+
+</details>
 <br>
 
-#### *3.2* `config/docker/`
+<a id="3-1-1-config-docker"></a>
+<details>
+<summary>&emsp;&emsp;<i>docker/</i></summary>
+<br>
+
 |                                                                                                                        |                                                                      |
 | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | `Dockerfile.demo`<br>`Dockerfile.dev`<br>`Dockerfile.prod`                                                             | Define environment-specific container configurations.                |
 | `docker-compose-demo.yml`<br>`docker-compose-dev.yml`<br>`docker-compose-prod-v1.yml`<br> `docker-compose-prod-v2.yml` | Multi-container setups orchestration for the different environments. |
+
+</details>
 <br>
 
-#### *3.3* `config/envs/`
+<a id="3-1-2-config-envs"></a>
+<details>
+<summary>&emsp;&emsp;<i>envs/</i></summary>
+
+<br>
 
 |                              |                                                              |
 | ---------------------------- | ------------------------------------------------------------ |
@@ -156,9 +230,14 @@
 | `prod/postgres_prod.env`     | PostgreSQL credentials for the prod v1 environment.          |
 | `prod/redis_prod.env`        | Redis credentials for the prod v1 environment.               |
 | `prod/the_wall_api_prod.env` | Environment variables for **`The Wall API`** in production.  |
+
+</details>
 <br>
 
-#### *3.4* `config/scripts/`
+<a id="3-1-3-config-scripts"></a>
+<details>
+<summary>&emsp;&emsp;<i>scripts/</i></summary>
+<br>
 
 |                                             |                                                                                               |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -174,15 +253,23 @@
 | `linux/linux_install_prerequisites.sh`      | Installs required dependencies for development.                                               |
 | `linux/refresh_allowed_hosts_wsl2.sh`       | Updates **`ALLOWED_HOSTS`** with the current **`WSL2 IP`**<br>and outputs it to the terminal. |
 
+</details>
 <br>
 
-#### *3.4* `config/secrets/`
+<a id="3-1-4-config-secrets"></a>
+<details>
+<summary>&emsp;&emsp;<i>secrets/</i></summary>
+<br>
+
 |                         |                                                 |
 | ----------------------- | ----------------------------------------------- |
 | `postgres_db.txt`       | DB name Docker Swarm secret for PostgreSQL.     |
 | `postgres_password.txt` | DB password Docker Swarm secret for PostgreSQL. |
 | `postgres_user.txt`     | DB user Docker Swarm  secret for PostgreSQL.    |
 | `redis_password.txt`    | Redis password Docker Swarm secret.             |  
+
+<br>
+</details>
 
 ---
 [*← Previous: System Overview*](System-Overview) | [*Next: ORM Model →*](ORM-Model)  

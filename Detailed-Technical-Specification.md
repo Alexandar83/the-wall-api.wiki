@@ -7,7 +7,7 @@
 
 ### *2.* [Project Folder Structure](Project-Folder-Structure)
 
-### *3.* [ORM Model](ORM-Model)
+### *3.* [ORM Models](ORM-Models)
 
 ### *4.* [Django Rest Framework](Django-Rest-Framework)
 

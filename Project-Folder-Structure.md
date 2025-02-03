@@ -3,9 +3,9 @@
 
 ## Table of Contents
 
-#### *1.* [**Project Root**](#1-project-root-1)
-#### *2.* [**Application Code**](#2-application-code-1)
-#### *3.* [**Configuration**](#3-configuration-1)  
+1. [Project Root](#1-project-root-1)
+2. [Application Code](#2-application-code-1)
+3. [Configuration](#3-configuration-1)  
 <br>
 
 ---
@@ -261,7 +261,7 @@
 <br>
 
 ---
-[*← Previous: System Overview*](System-Overview) | [*Next: ORM Model →*](ORM-Model)  
+[*← Back to: System Overview*](System-Overview) | [*Next: ORM Model →*](ORM-Model)  
 
 [*Return to Top*](#)  
 [*DTS Index*](Detailed-Technical-Specification)  

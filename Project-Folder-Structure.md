@@ -57,7 +57,7 @@
 <br>
 
 <details>
-<summary><i>the_wall_api/tests/</i></summary>
+<summary><i>the_wall_api/<b>tests/<b></i></summary>
 <br>
 
 |                                            |                                                                                        |
@@ -83,7 +83,7 @@
 <br>
 
 <details>
-<summary><i>the_wall_api/utils/</i></summary>
+<summary><i>the_wall_api/<b>utils/</b></i></summary>
 <br>
 
 |                            |                                                                                                            |
@@ -101,7 +101,7 @@
 <br>
 
 <details>
-<summary><i>the_wall_api/utils/concurrency_utils/</i></summary>
+<summary><i>the_wall_api/utils/<b>concurrency_utils/</b></i></summary>
 <br>
 
 |                             |                                                                                                                                |
@@ -114,7 +114,7 @@
 <br>
 
 <details>
-<summary><i>the_wall_api/utils/message_themes/</i></summary>
+<summary><i>the_wall_api/utils/<b>message_themes/</b></i></summary>
 <br>
 
 |              |                                                           |
@@ -129,7 +129,7 @@
 <br>
 
 <details>
-<summary><i>the_wall_api/utils/open_api_schema_utils/</i></summary>
+<summary><i>the_wall_api/utils/<b>open_api_schema_utils/</b></i></summary>
 <br>
 
 |                             |                                                                                                            |
@@ -183,7 +183,7 @@
 <br>
 
 <details>
-<summary><i>config/docker/</i></summary>
+<summary><i>config/<b>docker/</b></i></summary>
 <br>
 
 |                                                                                                                        |                                                                      |
@@ -195,7 +195,7 @@
 <br>
 
 <details>
-<summary><i>config/envs/</i></summary>
+<summary><i>config/<b>envs/</b></i></summary>
 
 <br>
 
@@ -215,7 +215,7 @@
 <br>
 
 <details>
-<summary><i>config/scripts/</i></summary>
+<summary><i>config/<b>scripts/</b></i></summary>
 <br>
 
 |                                             |                                                                                               |
@@ -236,7 +236,7 @@
 <br>
 
 <details>
-<summary><i>config/secrets/</i></summary>
+<summary><i>config/<b>secrets/</b></i></summary>
 <br>
 
 |                         |                                                 |

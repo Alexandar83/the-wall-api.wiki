@@ -63,7 +63,7 @@
   *For specific functionalities like user and file management.*  
 
 ---
-[*← Previous: Project Overview*](Project-Overview) | [*Next: Dependencies →*](Dependencies)  
+[*← Back to: Project Overview*](Project-Overview) | [*Next: Dependencies →*](Dependencies)  
 
 [*Return to Top*](#)  
 [*Home Page*](Home)  

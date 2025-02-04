@@ -36,15 +36,15 @@ The project's configuration adjusts to the environment and is dynamically set in
 
 - **PostgreSQL Configuration:**  
   - Database settings are organized within the `DATABASES` dictionary.  
-  💡 *For details, refer to the [PostgreSQL](PostgreSQL) page.*  
+  💡 *For details, refer to the [PostgreSQL - Database Configuration](PostgreSQL-Database-Configuration) page.*  
 
 - **Redis Configuration:**  
   - Handles caching, Celery task queuing, and session storage.  
-  💡 *For a full breakdown, refer to the [Redis](Redis) page.*  
+  💡 *For a full breakdown, refer to the [Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-Celery-Message-Broker) page.*  
 
 - **Celery Configuration:**  
   - Manages asynchronous task execution.  
-  💡 *See the [Celery](Celery) page for a comprehensive list of settings.*  
+  💡 *See the [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing) page for a comprehensive list of settings.*  
 <br>
 
 ## *3.* Session Management and Password Validation  

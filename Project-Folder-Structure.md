@@ -261,7 +261,7 @@
 <br>
 
 ---
-[*← Back to: System Overview*](System-Overview) | [*Next: ORM Model →*](ORM-Model)  
+[*← Back to: System Overview*](System-Overview) | [*Next: ORM Models →*](ORM-Models)  
 
 [*Return to Top*](#)  
 [*DTS Index*](Detailed-Technical-Specification)  

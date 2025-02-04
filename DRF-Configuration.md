@@ -109,7 +109,8 @@ These settings are managed in various `.env` files:
 💡 *Check the \*.example files in the [relevant folders of the repository](https://github.com/Alexandar83/the-wall-api/tree/main/config/envs) for example configuration values.*  
 
 ---
-[*Next: System Architecture →*](System-Architecture)  
+
+[*Next: API URL Routing →*](API-URL-Routing)  
 
 [*Return to Top*](#)  
 [*DRF Index*](Django-Rest-Framework-Index)  

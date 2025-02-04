@@ -113,7 +113,6 @@ These settings are managed in various `.env` files:
 [*Next: API URL Routing →*](API-URL-Routing)  
 
 [*Return to Top*](#)  
-[*DRF Index*](Django-Rest-Framework-Index)  
 [*DTS Index*](Detailed-Technical-Specification)  
 [*Home Page*](Home)  
 

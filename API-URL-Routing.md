@@ -49,7 +49,7 @@ This ensures a structured approach to API versioning, allowing seamless transiti
 💡 *More details can be found in the [API Access Overview](API-Access-Overview).*  
 
 ---
-[*← Back to: System Architecture*](System-Architecture) | [*Next: Authentication (Djoser) →*](Authentication-Djoser)  
+[*← Back to: DRF Configuration*](DRF-Configuration) | [*Next: Authentication (Djoser) →*](Authentication-Djoser)  
 
 [*Return to Top*](#)  
 [*DRF Index*](Django-Rest-Framework-Index)  

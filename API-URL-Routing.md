@@ -1,4 +1,4 @@
-*This page outlines how API URL routing is structured in **The Wall API**. It covers dynamic endpoint management with `api_utils.exposed_endpoints`, global inclusion via `config/urls.py`, and versioning enforcement.*  
+*This page outlines how API URL routing is structured in **The Wall API**. It covers dynamic endpoint management and versioning.*  
 <br>
 
 ## *1.* API URL Structure and Configuration  
@@ -19,15 +19,14 @@ To avoid hardcoding URLs throughout the codebase, **all API paths are centrally 
 
 Each entry consists of:  
 
-- **Path** – The actual API route.  
-- **Name** – The identifier used in Django’s URL dispatcher.  
-- **Prefix** – A dynamically set API version prefix, ensuring seamless API versioning and structured URL organization across all endpoints.  
+- **Path** – The full API route, dynamically prefixed with the API version.  
+- **Name** – The identifier used in Django’s URL dispatcher, dynamically suffixed with the API version for uniqueness.  
 
 This approach provides several benefits:  
 
-✔ **Single source of truth** → Updates only require modifications in one file.  
-✔ **Consistent API structure** → Ensures uniform naming and path conventions.  
-✔ **Easy version management** → Facilitates future API updates without breaking existing routes.  
+✔ **Single source of truth** → Updates only require modifications in one place.  
+✔ **Consistent API structure** → Maintains uniform naming and path conventions.  
+✔ **Scalability** → Facilitates seamless adaptation to future API versions.  
 
 <br>
 
@@ -35,15 +34,15 @@ This approach provides several benefits:
 
 The API applies **URL-based versioning**, defined in `config/settings.py`, using **DRF’s `URLPathVersioning`**.  
 
-- The current supported version is `v2`.  
+- The current supported version is **`v2`**.  
 - Future versions can be added by updating the `ALLOWED_VERSIONS` list in `config/settings.py`.  
 
 ### **Example API Requests**  
 
-| Request URL                           | API Version |
-|--------------------------------------|-------------|
-| `/api/v2/profiles/overview/`         | `v2`        |
-| `/api/v2/profiles/overview/3/`       | `v2`        |
+| Request URL                        | API Version |
+| ---------------------------------- | ----------- |
+| `/api/v2/wallconfig-files/upload/` | **`v2`**    |
+| `/api/v2/profiles/overview/3/`     | **`v2`**    |
 
 This ensures a structured approach to API versioning, allowing seamless transitions between versions as the API evolves.  
 

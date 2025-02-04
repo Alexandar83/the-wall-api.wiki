@@ -1,4 +1,4 @@
-*This page provides an overview of the Django Rest Framework (DRF) configuration within **The Wall API**. It covers core settings in `config/settings.py` and dynamic configurations from `env_utils.py`.*  
+*This page provides an overview of the Django Rest Framework (DRF) configuration within **The Wall API**. It covers core settings in `config/settings.py` and provides references to dedicated pages for related configurations.*
 <br>
 
 # Table of Contents  
@@ -30,7 +30,7 @@ The DRF core settings are defined in `config/settings.py` under the `REST_FRAMEW
 
 ## *2.* Environment-Based Configuration  
 
-The following settings adjust dynamically based on the **project environment**, using `env_utils.py`:  
+The following settings adjust dynamically based on the **project environment**, using `the_wall_api/utils/env_utils.py`:  
 
 - **Project Mode:**  
   - `PROJECT_MODE`: Determines whether the app runs in **dev**, **prod_v1**, or **prod_v2** mode.  
@@ -45,7 +45,6 @@ The following settings adjust dynamically based on the **project environment**, 
 
 - **Celery Configuration:**  
   - Handles asynchronous task execution.  
-  - Configured dynamically via `env_utils.py`.  
   💡 *For full configuration, refer to the [Celery](Celery) page.*  
 <br>
 
@@ -88,7 +87,7 @@ Logging is configured to capture **application errors, Celery tasks, caching iss
 
 ## *6.* Environment Variables  
 
-The application relies on environment variables for configuring **database connections, Redis, Celery, logging, concurrency, and wall configuration settings**. These settings are managed in `.env` files and dynamically loaded in `config/env_utils.py`.  
+The application relies on environment variables for configuring **database connections, Redis, Celery, logging, concurrency, and wall configuration settings**. These settings are managed in `.env` files and dynamically loaded in `the_wall_api/utils/env_utils.py`.  
 
 ### *Environment Configuration Files*  
 

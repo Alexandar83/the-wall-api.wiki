@@ -52,7 +52,6 @@ This ensures a structured approach to API versioning, allowing seamless transiti
 [*← Back to: DRF Configuration*](DRF-Configuration) | [*Next: Authentication (Djoser) →*](Authentication-Djoser)  
 
 [*Return to Top*](#)  
-[*DRF Index*](Django-Rest-Framework-Index)  
 [*DTS Index*](Detailed-Technical-Specification)  
 [*Home Page*](Home)  
 

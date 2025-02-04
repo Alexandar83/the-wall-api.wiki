@@ -112,7 +112,7 @@ These settings are managed in various `.env` files:
 [*Next: System Architecture →*](System-Architecture)  
 
 [*Return to Top*](#)  
-[*DRF Index*](Django-Rest-Framework)  
+[*DRF Index*](Django-Rest-Framework-Index)  
 [*DTS Index*](Detailed-Technical-Specification)  
 [*Home Page*](Home)  
 

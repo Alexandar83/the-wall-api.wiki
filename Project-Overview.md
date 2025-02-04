@@ -14,7 +14,7 @@ efficient data management, real-time processing, task distribution, and containe
 - Provide a robust, RESTful interface for managing complex simulations programmatically.
 - Adhere to industry best practices for code quality, documentation, and software design.  
 
-## Key Features
+## Core Functionality Overview
 
 - Simulates wall construction through sequential or concurrent processing.
 - Tracks material usage and construction costs dynamically.

@@ -3,30 +3,30 @@
 
 ## Technical Specification Index
 
-1. [System Overview](System-Overview)  
+#### 1. [System Overview](System-Overview)  
 
-2. [Project Folder Structure](Project-Folder-Structure)  
+#### 2. [Project Folder Structure](Project-Folder-Structure)  
 
-3. [ORM Models](ORM-Models)  
+#### 3. [ORM Models](ORM-Models)  
 
-4. Django Rest Framework Index  
-&ensp;• [DRF Configuration](DRF-Configuration)  
-&ensp;• [API URL Routing](API-URL-Routing)  
-&ensp;• [Authentication (Djoser)](Authentication-Djoser)  
-&ensp;• [File Management Endpoints](File-Management-Endpoints)  
-&ensp;• [Profiles Endpoints](Profiles-Endpoints)  
-&ensp;• [Error Handling](Error-Handling)  
-&ensp;• [API Throttling](API-Throttling)  
+#### 4. Django Rest Framework Index  
+- [DRF Configuration](DRF-Configuration)  
+- [API URL Routing](API-URL-Routing)  
+- [Authentication (Djoser)](Authentication-Djoser)  
+- [File Management Endpoints](File-Management-Endpoints)  
+- [Profiles Endpoints](Profiles-Endpoints)  
+- [Error Handling](Error-Handling)  
+- [API Throttling](API-Throttling)  
 
-5. [Environment Variables Index](Environment-Variables-Index)  
-6. [PostgreSQL - Database Configuration](PostgreSQL-Database-Configuration)  
-7. [Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-Celery-Message-Broker)  
-8. [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing)  
-9. [Concurrent Simulation Modes - Multiprocessing / Threading](Concurrent-Simulation-Modes)  
-10. [Logging Details](Logging-Details)  
-11. [Test Suite](Test-Suite)  
-12. [Docker](Docker)  
-13. [DRF Spectacular](DRF-Spectacular)
+#### 5. [Environment Variables Index](Environment-Variables-Index)  
+#### 6. [PostgreSQL - Database Configuration](PostgreSQL-Database-Configuration)  
+#### 7. [Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-Celery-Message-Broker)  
+#### 8. [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing)  
+#### 9. [Concurrent Simulation Modes - Multiprocessing / Threading](Concurrent-Simulation-Modes)  
+#### 10. [Logging Details](Logging-Details)  
+#### 11. [Test Suite](Test-Suite)  
+#### 12. [Docker](Docker)  
+#### 13. [DRF Spectacular](DRF-Spectacular)
 
 ---
 [*← Back to: DFS*](Detailed-Functional-Specification)

@@ -1,6 +1,16 @@
 *This page provides an overview of the Django Rest Framework (DRF) configuration within **The Wall API**. It covers core settings in `config/settings.py` and dynamic configurations from `env_utils.py`.*  
 <br>
 
+# Table of Contents  
+
+1. [DRF Core Settings](#1-drf-core-settings)  
+2. [Environment-Based Configuration](#2-environment-based-configuration)  
+3. [Session Management and Password Validation](#3-session-management-and-password-validation)  
+4. [API Schema and Documentation](#4-api-schema-and-documentation)  
+5. [Logging](#5-logging)  
+6. [Environment Variables](#6-environment-variables)  
+<br>
+
 ## *1.* DRF Core Settings  
 
 The DRF core settings are defined in `config/settings.py` under the `REST_FRAMEWORK` dictionary:  
@@ -78,28 +88,29 @@ Logging is configured to capture **application errors, Celery tasks, caching iss
 
 ## *6.* Environment Variables  
 
-The application relies on environment variables for configuring database connections, Redis, Celery, logging, and general application behavior. These settings are managed in `.env` files and dynamically loaded by `env_utils.py`.  
+The application relies on environment variables for configuring **database connections, Redis, Celery, logging, concurrency, and wall configuration settings**. These settings are managed in `.env` files and dynamically loaded in `config/env_utils.py`.  
+
+### *Environment Configuration Files*  
+
+- **Common Configuration**  
+  - `redis.conf` → Redis memory and persistence settings.  
+
+- **Development (`dev`)**  
+  - `postgres_dev.env` → PostgreSQL credentials.  
+  - `the_wall_api_dev.env` → General application settings.  
+
+- **Production (`prod`)**  
+  - `postgres_prod.env` → PostgreSQL credentials.  
+  - `redis_prod.env` → Redis authentication.  
+  - `the_wall_api_prod.env` → General application settings.  
 
 💡 *For a detailed breakdown, see the [Environment Variables Index](Environment-Variables-Index) page.*  
-<br>
-
----
-
-### *Quick Links*  
-
-- [Authentication (Djoser)](Authentication-Djoser)  
-- [Environment Variables Index](Environment-Variables-Index)  
-- [PostgreSQL](PostgreSQL)  
-- [Redis](Redis)  
-- [Celery](Celery)  
-- [DRF Spectacular](DRF-Spectacular)  
-- [Logging Details](Logging-Details)  
 
 ---
 [*Next: System Architecture →*](System-Architecture)  
 
 [*Return to Top*](#)  
-[*DRF Index*](Django-Rest-Framework-Index)  
+[*DRF Index*](Django-Rest-Framework)  
 [*DTS Index*](Detailed-Technical-Specification)  
 [*Home Page*](Home)  
 

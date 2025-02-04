@@ -9,7 +9,7 @@
 
 #### 3. [ORM Models](ORM-Models)  
 
-#### 4. Django Rest Framework Index  
+#### 4. Django Rest Framework  
 - [DRF Configuration](DRF-Configuration)  
 - [API URL Routing](API-URL-Routing)  
 - [Authentication (Djoser)](Authentication-Djoser)  

@@ -9,7 +9,7 @@
 
 ### *3.* [ORM Models](ORM-Models)
 
-### *4.* [Django Rest Framework](Django-Rest-Framework)
+### *4.* [Django Rest Framework Index](Django-Rest-Framework-Index)
 
 ### *5.* [Environment Variables Index](Environment-Variables-Index)
 

@@ -22,30 +22,29 @@ The DRF core settings are defined in `config/settings.py` under the `REST_FRAMEW
   - `djoser`: Provides user authentication endpoints.  
 
 - **Versioning:**  
-  - **`DEFAULT_VERSIONING_CLASS`**: Uses `URLPathVersioning` to extract the API version from the URL (e.g., `/api/v2/`).  
+  - `DEFAULT_VERSIONING_CLASS`: Uses `URLPathVersioning` to extract the API version from the URL (e.g., `/api/v2/`).  
   - `DEFAULT_VERSION`: Sets the active API version to `"v2"`.  
   - `ALLOWED_VERSIONS`: Limits available API versions to `["v2"]`.  
 <br>
 
 
 ## *2.* Environment-Based Configuration  
-
-The following settings adjust dynamically based on the **project environment**, using `the_wall_api/utils/env_utils.py`:  
+The project's configuration adjusts to the environment and is dynamically set in `the_wall_api/utils/env_utils.py`.  
 
 - **Project Mode:**  
-  - `PROJECT_MODE`: Determines whether the app runs in **dev**, **prod_v1**, or **prod_v2** mode.  
+  - The `PROJECT_MODE` environment variable sets the runtime environment to **dev**, **demo**, **prod_v1**, or **prod_v2**.
 
 - **PostgreSQL Configuration:**  
-  - Used as the primary database for the application.  
+  - Database settings are organized within the `DATABASES` dictionary.  
   💡 *For details, refer to the [PostgreSQL](PostgreSQL) page.*  
 
 - **Redis Configuration:**  
-  - Used for caching, Celery task management, and session storage.  
-  💡 *For more information, refer to the [Redis](Redis) page.*  
+  - Handles caching, Celery task queuing, and session storage.  
+  💡 *For a full breakdown, refer to the [Redis](Redis) page.*  
 
 - **Celery Configuration:**  
-  - Handles asynchronous task execution.  
-  💡 *For full configuration, refer to the [Celery](Celery) page.*  
+  - Manages asynchronous task execution.  
+  💡 *See the [Celery](Celery) page for a comprehensive list of settings.*  
 <br>
 
 ## *3.* Session Management and Password Validation  
@@ -66,9 +65,9 @@ These settings enforce password validation rules and optimize session storage ef
 
 ## *4.* API Schema and Documentation  
 
-API documentation is generated with **DRF Spectacular**, supporting OpenAPI schema generation.  
+**DRF Spectacular** generates API documentation and defines OpenAPI schemas.  
 
-- The schema is exposed using `DEFAULT_SCHEMA_CLASS` = `drf_spectacular.openapi.AutoSchema`.  
+- `DEFAULT_SCHEMA_CLASS` is set to `drf_spectacular.openapi.AutoSchema` to enable schema generation.  
 - OpenAPI versioning is configured under `SPECTACULAR_SETTINGS`.  
 
 💡 *For details, refer to the [DRF Spectacular](DRF-Spectacular) page.*  
@@ -76,7 +75,7 @@ API documentation is generated with **DRF Spectacular**, supporting OpenAPI sche
 
 ## *5.* Logging  
 
-Logging is configured to capture **application errors, Celery tasks, caching issues, and API interactions**. It includes:  
+Logging is configured to capture **application errors, caching issues, Celery tasks output, and API interactions**. It includes:  
 
 - **File-based logging** for different components such as caching, Celery, and wall configuration.  
 - **Console logging** for immediate debugging feedback.  
@@ -87,23 +86,27 @@ Logging is configured to capture **application errors, Celery tasks, caching iss
 
 ## *6.* Environment Variables  
 
-The application relies on environment variables for configuring **database connections, Redis, Celery, logging, concurrency, and wall configuration settings**. These settings are managed in `.env` files and dynamically loaded in `the_wall_api/utils/env_utils.py`.  
+The application relies on environment variables for configuring **database connections, Redis, Celery, logging, concurrency, and wall configuration settings**.  
+These settings are managed in various `.env` files:  
 
 ### *Environment Configuration Files*  
 
-- **Common Configuration**  
+- **Common** (`config/env/common/`)  
   - `redis.conf` → Redis memory and persistence settings.  
 
-- **Development (`dev`)**  
+- **Development** (`config/env/dev/`)  
   - `postgres_dev.env` → PostgreSQL credentials.  
   - `the_wall_api_dev.env` → General application settings.  
 
-- **Production (`prod`)**  
+- **Production** (`config/env/prod/`)  
   - `postgres_prod.env` → PostgreSQL credentials.  
   - `redis_prod.env` → Redis authentication.  
   - `the_wall_api_prod.env` → General application settings.  
+<br>
 
 💡 *For a detailed breakdown, see the [Environment Variables Index](Environment-Variables-Index) page.*  
+
+💡 *Check the \*.example files in the [relevant folders of the repository](https://github.com/Alexandar83/the-wall-api/tree/main/config/envs) for example configuration values.*  
 
 ---
 [*Next: System Architecture →*](System-Architecture)  

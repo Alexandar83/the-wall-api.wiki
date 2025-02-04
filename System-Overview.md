@@ -56,7 +56,7 @@ graph TD;
     style E fill:#8E44AD,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
     style F fill:#C0392B,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
 ```  
-💡 *For a more detailed breakdown of the system’s architecture, refer to the **System Architecture Overview diagram** in the [Django Rest Framework](Django-Rest-Framework) page.*  
+💡 *For a more detailed breakdown of the system’s architecture, refer to the diagram in the DRF Index [System Architecture](System-Architecture) page.*  
 <br>
 
 ## *4.* Next Steps  

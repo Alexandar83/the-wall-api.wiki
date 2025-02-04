@@ -9,6 +9,9 @@ The system follows a structured request-processing pipeline, ensuring seamless i
 ![System Architecture Overview](assets/images/diagrams/system_architecture_overview.jpg)  
 <br>
 
+[*View full image*](assets/images/diagrams/system_architecture_overview.jpg)  
+<br>
+
 ## *2.* Core System Components  
 
 The system is designed for **scalability, modularity, and efficiency**, leveraging **Django Rest Framework (DRF), PostgreSQL, Redis, Celery, and Docker**.  

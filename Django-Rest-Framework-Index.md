@@ -5,19 +5,17 @@
 
 ### *1.* [DRF Configuration](DRF-Configuration)  
 
-### *2.* [System Architecture](System-Architecture)  
+### *2.* [API URL Routing](API-URL-Routing)  
 
-### *3.* [API URL Routing](API-URL-Routing)  
+### *3.* [Authentication (Djoser)](Authentication-Djoser)  
 
-### *4.* [Authentication (Djoser)](Authentication-Djoser)  
+### *4.* [File Management Endpoints](File-Management-Endpoints)  
 
-### *5.* [File Management Endpoints](File-Management-Endpoints)  
+### *5.* [Profiles Endpoints](Profiles-Endpoints)  
 
-### *6.* [Profiles Endpoints](Profiles-Endpoints)  
+### *6.* [Error Handling](Error-Handling)  
 
-### *7.* [Error Handling](Error-Handling)  
-
-### *8.* [API Throttling](API-Throttling)  
+### *7.* [API Throttling](API-Throttling)  
 
 ---
 [*← Back to: ORM Models*](ORM-Models) | [*Next: Environment Variables Index →*](Environment-Variables-Index)  

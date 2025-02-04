@@ -176,7 +176,7 @@ The architecture of the ORM models is designed to provide:
 
 
 ---
-[*← Back to: Project Folder Structure*](Project-Folder-Structure) | [*Next: Django Rest Framework Index →*](Django-Rest-Framework-Index)  
+[*← Back to: Project Folder Structure*](Project-Folder-Structure) | [*Next: DRF Configuration →*](DRF-Configuration)  
 
 [*Return to Top*](#)  
 [*DTS Index*](Detailed-Technical-Specification)  

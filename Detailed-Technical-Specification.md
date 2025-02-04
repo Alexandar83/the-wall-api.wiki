@@ -17,7 +17,7 @@
 
 ### *7.* [Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-Celery-Message-Broker)
 
-### *8.* [Celery - Asynchronous Task Execution](Celery-Asynchronous-Task-Execution)
+### *8.* [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing)
 
 ### *9.* [Concurrent Simulation Modes - Multiprocessing / Threading](Concurrent-Simulation-Modes)
 

@@ -110,7 +110,7 @@ These settings are managed in various `.env` files:
 
 ---
 
-[*Next: API URL Routing →*](API-URL-Routing)  
+[*← Back to: ORM Models*](ORM-Models) | [*Next: API URL Routing →*](API-URL-Routing)  
 
 [*Return to Top*](#)  
 [*DTS Index*](Detailed-Technical-Specification)  

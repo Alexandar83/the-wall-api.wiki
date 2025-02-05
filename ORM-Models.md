@@ -176,7 +176,7 @@ The architecture of the ORM models is designed to provide:
 
 
 ---
-**Next**: [***DRF Configuration***](DRF-Configuration)  
+**Next**:&emsp;&nbsp; [***DRF Configuration***](DRF-Configuration)  
 **Back to**: [***Project Folder Structure***](Project-Folder-Structure)  
 
 [*Return to Top*](#)  

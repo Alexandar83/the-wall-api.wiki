@@ -5,7 +5,7 @@
 - **File management** is a core functionality in **The Wall API**, allowing users to perform the following operations on wall configuration files:  
 
   ✔ **Upload** a new configuration file.  
-  ✔ **List** the **`config_id`**-s of all uploaded configuration files.  
+  ✔ **List** the **`config_id`** values of all uploaded configuration files.  
   ✔ **Delete** one or more configuration files. 
 
 - All operations require authentication and are subject to **rate limits** under the **File Management** throttle scope.  
@@ -48,7 +48,7 @@
 ### *3.3* Key DRF Files  
 The following files handle file management operations:  
 
-- `the_wall_api/views.py` – Defines file management views - used class *`views.APIView`*.  
+- `the_wall_api/views.py` – Defines file management views, implemented with the *`views.APIView`* class.  
 
 - `config/urls.py` – Maps file management API endpoints.  
 
@@ -67,14 +67,14 @@ The following files handle file management operations:
         ],
     }
     ```
-    💡 *These settings enforce **token-based authentication** and restrict access to **authenticated users** for all file management views, unless specifically overridden in the view configuration.*  
+    💡 *These settings enforce **token-based authentication** and restrict access to **authenticated users** for all file management views, unless explicitly overridden in the view configuration.*  
 <br>
 
 ## *4.* File Management and ORM Representation
 
 ### *4.1* Data Model Overview
 - The **Wall API** uses two ORM models to manage uploaded wall configuration files:  
-  - `WallConfig` Stores unique wall configuration data.  
+  - `WallConfig`: Stores unique wall configuration data.  
   💡 *Complete [WallConfig ORM Model breakdown](ORM-Models#21-wallconfig)*
 
   - `WallConfigReference`: Tracks user file uploads and links them to the corresponding `WallConfig` instance.  

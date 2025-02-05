@@ -8,7 +8,7 @@
   ✔ **List** the **`config_id`**-s of all uploaded configuration files.  
   ✔ **Delete** one or more configuration files. 
 
-- All operations require authentication and are subject to **rate limits** under the **File Management** scope.  
+- All operations require authentication and are subject to **rate limits** under the **File Management** throttling scope.  
 
 - Files are linked to user accounts, ensuring secure and **user-specific access** to uploaded wall configurations.  
 <br>

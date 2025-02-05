@@ -52,7 +52,7 @@
 <br>
 
 ---
-**Next**: [***Detailed Functional Specification***](Detailed-Functional-Specification)  
+**Next**:&emsp;&nbsp; [***Detailed Functional Specification***](Detailed-Functional-Specification)  
 **Back to**: [***Installation Instructions Index***](Installation-Instructions-Index)  
 
 [*Return to Top*](#)  

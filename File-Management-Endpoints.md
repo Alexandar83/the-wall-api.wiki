@@ -25,7 +25,7 @@
 
 💡 *[*Uploaded Files*](Operational-Limitations#2-uploaded-files) - Rules and limitations for uploaded files.*  
 
-💡 *[Detailed OpenAPI Documentation](#4-detailed-openapi-documentation) - Comprehensive information on each file management endpoint and its parameters.*  
+💡 *[Detailed OpenAPI Documentation](API-Access-Overview#4-detailed-openapi-documentation) - Comprehensive information on each file management endpoint and its parameters.*  
 <br>
 
 ## *3.* File Management and ORM Representation

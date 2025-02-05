@@ -63,7 +63,7 @@
   *For specific functionalities like user and file management.*  
 
 ---
-**Next**: [***Dependencies***](Dependencies)  
+**Next**:&emsp;&nbsp; [***Dependencies***](Dependencies)  
 **Back to**: [***Project Overview***](Project-Overview)  
 
 [*Return to Top*](#)  

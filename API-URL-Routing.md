@@ -49,7 +49,8 @@ This ensures a structured approach to API versioning, allowing seamless transiti
 💡 *More details can be found in the [API Access Overview](API-Access-Overview).*  
 
 ---
-[*← Back to: DRF Configuration*](DRF-Configuration) | [*Next: Authentication (Djoser) →*](Authentication-Djoser)  
+**Next**: [***Authentication (Djoser)***](Authentication-Djoser)  
+**Back to**: [***DRF Configuration***](DRF-Configuration)  
 
 [*Return to Top*](#)  
 [*DTS Index*](Detailed-Technical-Specification)  

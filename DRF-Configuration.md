@@ -109,8 +109,8 @@ These settings are managed in various `.env` files:
 💡 *Check the \*.example files in the [relevant folders of the repository](https://github.com/Alexandar83/the-wall-api/tree/main/config/envs) for example configuration values.*  
 
 ---
-
-[*← Back to: ORM Models*](ORM-Models) | [*Next: API URL Routing →*](API-URL-Routing)  
+**Next**: [***API URL Routing***](API-URL-Routing)  
+**Back to**: [***ORM Models***](ORM-Models)  
 
 [*Return to Top*](#)  
 [*DTS Index*](Detailed-Technical-Specification)  

@@ -70,7 +70,8 @@
 🗒️ ***Platform-Specific Instructions**: Labeled as "Windows-Specific" or "Linux-Specific" for clarity.*  
 
 ---
-[*← Back to: Quick-Start*](Quick-Start) | [*Next: API Access Overview →*](API-Access-Overview)  
+**Next**: [***API Access Overview***](API-Access-Overview)  
+**Back to**: [***Quick Start***](Quick-Start)  
 
 [*Return to Top*](#)  
 [*Home Page*](Home)  

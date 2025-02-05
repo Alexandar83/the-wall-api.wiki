@@ -56,7 +56,8 @@
     </i>
 
 ---
-[*← Back to: General Workflow and Swagger UI Guide*](General-Workflow-and-Swagger-UI-Guide) | [*Next: Detailed Cost and Resource Calculations →*](Detailed-Cost-and-Resource-Calculations)  
+**Next**: [***Detailed Cost and Resource Calculations***](Detailed-Cost-and-Resource-Calculations)  
+**Back to**: [***General Workflow and Swagger UI Guide***](General-Workflow-and-Swagger-UI-Guide)  
 
 [*Return to Top*](#)  
 [*DFS Index*](Detailed-Functional-Specification)  

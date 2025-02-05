@@ -29,7 +29,7 @@
 #### 13. [DRF Spectacular](DRF-Spectacular)
 
 ---
-[*← Back to: DFS*](Detailed-Functional-Specification)
+**Back to**: [***Detailed Functional Specification***](Detailed-Functional-Specification)  
 
 [*Home Page*](Home)  
 

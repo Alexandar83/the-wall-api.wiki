@@ -42,7 +42,7 @@ In addition to these core components, the system includes other elements that im
 💡 *Each of these core components is described in detail throughout the next pages of the [Detailed Technical Specification](Detailed-Technical-Specification) index.*  
 
 ---
-[*Next: Project Folder Structure →*](Project-Folder-Structure)  
+**Next**: [***Project Folder Structure***](Project-Folder-Structure)  
 
 [*Return to Top*](#)  
 [*DTS Index*](Detailed-Technical-Specification)  

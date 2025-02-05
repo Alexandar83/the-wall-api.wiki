@@ -1,0 +1,63 @@
+*This page outlines the file management system in **The Wall API**, which provides endpoints for uploading, listing, and deleting configuration files.*  
+<br>
+
+## *1.* Overview  
+- **File management** is a core functionality in **The Wall API**, allowing users to perform the following operations on wall configuration files:  
+
+  ✔ **Upload** a new configuration file.  
+  ✔ **List** all uploaded configuration files.  
+  ✔ **Delete** one or more configuration files. 
+
+- All operations require authentication and are subject to **rate limits** under the **File Management** scope.  
+
+- Files are linked to user accounts, ensuring secure and **user-specific access** to uploaded configurations.  
+
+
+<br>
+
+## *2.* File Management Endpoints
+
+| **Action**  | **Endpoint**                       | **Requires Authentication?** |
+| ----------- | ---------------------------------- | :--------------------------: |
+| Upload File | `/api/v2/wallconfig-files/upload/` |            ✅ Yes            |
+| List Files  | `/api/v2/wallconfig-files/list/`   |            ✅ Yes            |
+| Delete File | `/api/v2/wallconfig-files/delete/` |            ✅ Yes            |
+
+💡 *[API Access Overview](API-Access-Overview) - Full API endpoints breakdown and applied throttling rates.*  
+
+💡 *[*Uploaded Files*](Wall-Construction-Overview#3-wall-configuration-file-format) - Rules and limitations for uploaded files.*  
+
+💡 *[Detailed OpenAPI Documentation](#4-detailed-openapi-documentation) - Comprehensive information on each file management endpoint and its parameters.*  
+<br>
+
+## *3.* File Management and ORM Representation
+
+The **Wall API** uses two ORM models to manage uploaded wall configuration files:  
+
+- `WallConfigReference`: Tracks user file uploads and links them to the corresponding `WallConfig` instance.  
+- `WallConfig` Stores unique wall configuration data, preventing duplication across users.  
+
+### *3.1* Key Behaviors  
+- A `WallConfigReference` is **always** created for every uploaded file, ensuring user-specific access.  
+- If an identical wall configuration already exists, only a `WallConfigReference` is created instead of creating a duplicate `WallConfig`.  
+- Users define a **`config_id`**, which serves as their unique reference to an uploaded configuration.  
+
+
+### *3.2* ORM Models Details
+For a detailed model breakdown, see:  
+
+  - [*WallConfigReference*](ORM-Models#22-wallconfigreference) – File reference ORM model description.  
+  - [*WallConfig*](ORM-Models#21-wallconfig) – Wall configuration data storage ORM model description.  
+  - [*ORM Model Design Rationale*](ORM-Models#34-scalability--user-isolation) – Explaination of data isolation and storage efficiency.  
+
+<br>
+
+---
+**Next**:&emsp;&nbsp; [***Profiles Endpoints***](Profiles-Endpoints)  
+**Back to**: [***Authentication (Djoser)***](Authentication-(Djoser))  
+
+[*Return to Top*](#)  
+[*DTS Index*](Detailed-Technical-Specification)  
+[*Home Page*](Home)  
+
+---

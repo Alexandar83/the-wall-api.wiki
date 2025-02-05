@@ -41,7 +41,6 @@
 
   - `the_wall_api/utils/api_utils.py` – Handles authentication endpoint registration as part of the **centralized API endpoint configuration**.
 
-
   - `config/settings.py` – Configures Djoser to use **username-based authentication**, meaning that users authenticate with their `username` instead of an `email`:  
 
       ```python

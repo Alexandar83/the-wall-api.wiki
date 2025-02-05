@@ -30,18 +30,17 @@
 
 ## *3.* File Management and ORM Representation
 
-The **Wall API** uses two ORM models to manage uploaded wall configuration files:  
+### *3.1* Data Model Overview
+- The **Wall API** uses two ORM models to manage uploaded wall configuration files:  
+  - `WallConfig` Stores unique wall configuration data.  
+  - `WallConfigReference`: Tracks user file uploads and links them to the corresponding `WallConfig` instance.  
 
-- `WallConfig` Stores unique wall configuration data.  
-- `WallConfigReference`: Tracks user file uploads and links them to the corresponding `WallConfig` instance.  
-
-### *3.1* Key Behaviors  
+### *3.2* Key Behaviors  
 - A `WallConfigReference` is **always** created for every uploaded file, ensuring user-specific access.  
 - If an identical wall configuration already exists, only a `WallConfigReference` is created instead of creating a duplicate `WallConfig`.  
-- Users define a **`config_id`**, which serves as their unique reference to an uploaded configuration.  
+Each `WallConfigReference` entry contains a **`config_id`**, which is **defined by the user** at the time of upload. This **`config_id`** allows users to manage their own configurations independently, even when referring to the same underlying `WallConfig`.  
 
-
-### *3.2* ORM Models Details
+### *3.3* ORM Models Details
 For a detailed model breakdown, see:  
 
   - [*WallConfig*](ORM-Models#21-wallconfig) – Wall configuration data storage ORM model description.  

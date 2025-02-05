@@ -17,11 +17,11 @@
 | Logout (revoke token) | `/api/v2/auth/token/logout/`        | ✅ Yes                        |
 | Delete User           | `/api/v2/auth/users/me/{username}/` | ✅ Yes                        |
 
-💡 *[API Access Overview](API-Access-Overview): Full API endpoints breakdown and applied throttling rates.*  
+💡 *[API Access Overview](API-Access-Overview) - Full API endpoints breakdown and applied throttling rates.*  
 
-💡 *[User Management](User-Management): Djoser endpoints usage guide.*  
+💡 *[User Management](User-Management) - Djoser endpoints usage guide.*  
 
-💡 *[Detailed OpenAPI Documentation](#4-detailed-openapi-documentation): Comprehensive information on each authentication endpoint and its parameters.*  
+💡 *[Detailed OpenAPI Documentation](#4-detailed-openapi-documentation) - Comprehensive information on each authentication endpoint and its parameters.*  
 <br>
 
 ## *3.* Custom Djoser Integration

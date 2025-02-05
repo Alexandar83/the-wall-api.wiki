@@ -26,7 +26,7 @@
 
 ## *3.* Custom Djoser Integration  
 
-Djoser authentication in **The Wall API** is extended using custom Django Rest Framework (DRF) views. These modifications ensure secure authentication handling, request throttling, and detailed OpenAPI documentation.  
+*Djoser authentication in **The Wall API** is extended using custom Django Rest Framework (DRF) views. These modifications ensure secure authentication handling, request throttling, and detailed OpenAPI documentation.*  
 <br>
 
 ### *3.1* Authentication Handling  
@@ -67,7 +67,7 @@ The following files handle authentication logic:
     }
     ```
 
-    💡 These settings enforce **token-based authentication** and restrict access to authenticated users **for all existing views, unless specifically overridden** in the view configuration.  
+    💡 These settings enforce **token-based authentication** and restrict access to **authenticated users** for all existing views, unless specifically overridden in the view configuration.  
     <br>
 
   - Djoser is configured for **username-based authentication**, requiring users to authenticate with their `username` instead of an `email`:  

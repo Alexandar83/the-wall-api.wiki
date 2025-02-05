@@ -8,7 +8,7 @@
   ✔ **List** the **`config_id`**-s of all uploaded configuration files.  
   ✔ **Delete** one or more configuration files. 
 
-- All operations require authentication and are subject to **rate limits** under the **File Management** throttling scope.  
+- All operations require authentication and are subject to **rate limits** under the **File Management** throttle scope.  
 
 - Files are linked to user accounts, ensuring secure and **user-specific access** to uploaded wall configurations.  
 <br>
@@ -28,9 +28,51 @@
 💡 *[Detailed OpenAPI Documentation](API-Access-Overview#4-detailed-openapi-documentation) - Comprehensive information on each file management endpoint and its parameters.*  
 <br>
 
-## *3.* File Management and ORM Representation
+## *3.* File Management Views  
 
-### *3.1* Data Model Overview
+*File management in **The Wall API** is handled by dedicated Django Rest Framework (DRF) views. These views enforce authentication, apply request throttling, and are integrated with DRF Spectacular for API documentation.*  
+<br>
+
+### *3.1* Throttling Controls  
+- **Request limits are enforced** under the **`wallconfig-files-management`** throttle scope to prevent excessive API usage.  
+- This ensures **fair resource distribution** and protects the API from abuse.  
+
+💡 *For more details on throttling, refer to the [API Throttling](API-Throttling) page.*  
+
+### *3.2* OpenAPI Schema Documentation  
+- **File management endpoints are fully documented** using **DRF Spectacular’s schema extension**, ensuring clear and structured API visibility.  
+- This documentation provides **detailed request and response structures**, helping clients integrate with the API efficiently.  
+
+💡 *For more details on OpenAPI schema generation, see the [DRF Spectacular](DRF-Spectacular) page.*  
+
+### *3.3* Key DRF Files  
+The following files handle file management operations:  
+
+- `the_wall_api/views.py` – Defines file management views - used class *`views.APIView`*.  
+
+- `config/urls.py` – Maps file management API endpoints.  
+
+- `the_wall_api/serializers.py` – Handles request validation and response formatting.  
+
+- `config/settings.py` – Configures authentication, permissions, and throttling settings for file operations.  
+
+  - **Global authentication and permission settings** are defined under `REST_FRAMEWORK`:  
+    ```python
+    REST_FRAMEWORK = {
+        'DEFAULT_AUTHENTICATION_CLASSES': [
+            'rest_framework.authentication.TokenAuthentication',
+        ],
+        'DEFAULT_PERMISSION_CLASSES': [
+            'rest_framework.permissions.IsAuthenticated',
+        ],
+    }
+    ```
+    💡 *These settings enforce **token-based authentication** and restrict access to **authenticated users** for all file management views, unless specifically overridden in the view configuration.*  
+<br>
+
+## *4.* File Management and ORM Representation
+
+### *4.1* Data Model Overview
 - The **Wall API** uses two ORM models to manage uploaded wall configuration files:  
   - `WallConfig` Stores unique wall configuration data.  
   💡 *Complete [WallConfig ORM Model breakdown](ORM-Models#21-wallconfig)*
@@ -38,7 +80,7 @@
   - `WallConfigReference`: Tracks user file uploads and links them to the corresponding `WallConfig` instance.  
   💡 *Complete [WallConfigReference ORM Model breakdown](ORM-Models#22-wallconfigreference)*
 
-### *3.2* Key Behaviors  
+### *4.2* Key Behaviors  
 
 - A `WallConfigReference` is **always** created for every uploaded file, ensuring user-specific access.  
 

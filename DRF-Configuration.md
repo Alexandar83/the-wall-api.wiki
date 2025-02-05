@@ -109,7 +109,7 @@ These settings are managed in various `.env` files:
 💡 *Check the \*.example files in the [relevant folders of the repository](https://github.com/Alexandar83/the-wall-api/tree/main/config/envs) for example configuration values.*  
 
 ---
-**Next**: [***API URL Routing***](API-URL-Routing)  
+**Next**:&emsp;&nbsp; [***API URL Routing***](API-URL-Routing)  
 **Back to**: [***ORM Models***](ORM-Models)  
 
 [*Return to Top*](#)  

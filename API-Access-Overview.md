@@ -21,7 +21,7 @@
 | Daily Profile Cost    | `/api/v2/profiles/<int:profile_id>/overview/<int:day>/` | Yes          |              Authenticated              |
 | Daily Wall Cost       | `/api/v2/profiles/overview/<int:day>/` |              Yes              |              Authenticated              |
 | Total Wall Cost       | `/api/v2/profiles/overview/`           |              Yes              |              Authenticated              |
-
+| Daily Profile Ice Amount | `/api/v2/profiles/<int:profile_id>/days/<int:day>/`  | Yes          |              Authenticated              |
 
 ### *Notes*
 1️⃣ ***Unauthenticated** and **Authenticated** rate limits are tracked separately, and the counters do not reset. Instead, they dynamically switch depending on the user's authentication state.*  

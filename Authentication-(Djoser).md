@@ -46,6 +46,8 @@ Djoser authentication in **The Wall API** is extended using custom Django Rest F
 
 ### *3.4* Key DRF Files  
 The following files handle authentication logic:  
+- `the_wall_api/utils/open_api_schema_utils/djoser_utils.py` – Extends Djoser views with custom OpenAPI schema definitions.
+
 - `config/urls.py` – Maps authentication-related endpoints.  
 
 - `the_wall_api/utils/api_utils.py` – Handles authentication endpoint registration as part of the **centralized API configuration**.  

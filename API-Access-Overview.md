@@ -28,7 +28,7 @@
 
 2️⃣ ***Deleting a user** requires authentication at the start of the request. However, once the user account is deleted, the session token is invalidated, and the user becomes unauthenticated. Any subsequent requests to this endpoint will fall under the "Unauthenticated" rate limit scope.*  
 
-🗒️ *For comprehensive details on each endpoint and its parameters, please refer to the [Detailed OpenAPI Documentation](#4-detailed-openapi-documentation).*
+💡 *For comprehensive details on each endpoint and its parameters, please refer to the [Detailed OpenAPI Documentation](#4-detailed-openapi-documentation).*
 
 <br>
 

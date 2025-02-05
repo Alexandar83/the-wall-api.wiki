@@ -122,7 +122,7 @@
 </i>
 
 ---
-**Next**: [***Operational Limitations***](Operational-Limitations)  
+**Next**:&emsp;&nbsp; [***Operational Limitations***](Operational-Limitations)  
 **Back to**: [***Wall Construction Overview***](Wall-Construction-Overview)  
 
 [*Return to Top*](#)  

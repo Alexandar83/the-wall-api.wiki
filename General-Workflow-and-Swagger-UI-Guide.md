@@ -35,7 +35,7 @@
 **6.** Start exploring the remaining endpoints
 
 ---
-**Next**: [***Wall Construction Overview***](Wall-Construction-Overview)  
+**Next**:&emsp;&nbsp; [***Wall Construction Overview***](Wall-Construction-Overview)  
 **Back to**: [***User Management***](User-Management)  
 
 [*Return to Top*](#)  

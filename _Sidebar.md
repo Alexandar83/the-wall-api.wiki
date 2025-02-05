@@ -28,7 +28,7 @@
 - Django Rest Framework  
   - [DRF Configuration](DRF-Configuration)  
   - [API URL Routing](API-URL-Routing)  
-  - [Authentication (Djoser)](Authentication-Djoser)  
+  - [Authentication (Djoser)](Authentication-(Djoser)  
   - [File Management Endpoints](File-Management-Endpoints)  
   - [Profiles Endpoints](Profiles-Endpoints)  
   - [Error Handling](Error-Handling)  

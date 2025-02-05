@@ -34,7 +34,7 @@
 
 The **Wall API** uses two ORM models to manage uploaded wall configuration files:  
 
-- `WallConfig` Stores unique wall configuration data, preventing duplication across users.  
+- `WallConfig` Stores unique wall configuration data.  
 - `WallConfigReference`: Tracks user file uploads and links them to the corresponding `WallConfig` instance.  
 
 ### *3.1* Key Behaviors  

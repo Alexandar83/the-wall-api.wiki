@@ -39,9 +39,12 @@
   💡 *Complete [WallConfigReference ORM Model breakdown](ORM-Models#22-wallconfigreference)*
 
 ### *3.2* Key Behaviors  
+
 - A `WallConfigReference` is **always** created for every uploaded file, ensuring user-specific access.  
+
 - If an identical wall configuration already exists, only a `WallConfigReference` is created instead of creating a duplicate `WallConfig`.  
-Each `WallConfigReference` entry contains a **`config_id`**, which is **defined by the user** at the time of upload. This **`config_id`** allows users to manage their own configurations independently, even when referring to the same underlying `WallConfig`.  
+
+- Each `WallConfigReference` entry contains a **`config_id`**, which is **defined by the user** at the time of upload. This **`config_id`** allows users to manage their own configurations independently, even when referring to the same underlying `WallConfig`.  
 <br>
 
 ---

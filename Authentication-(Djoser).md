@@ -17,7 +17,7 @@
 | Logout (revoke token) | `/api/v2/auth/token/logout/`        | ✅ Yes                        |
 | Delete User           | `/api/v2/auth/users/me/{username}/` | ✅ Yes                        |
 
-💡 *Full API endpoints breakdown and applied throttling rates: [API Access Overview](API-Access-Overview#2-endpoints).*  
+💡 *Full API endpoints breakdown and applied throttling rates: [API Access Overview](API-Access-Overview).*  
 
 💡 *Djoser endpoints usage guide: [User Management](User-Management)*  
 <br>

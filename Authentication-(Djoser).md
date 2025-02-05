@@ -21,7 +21,7 @@
 
 💡 *[User Management](User-Management) - Djoser endpoints usage guide.*  
 
-💡 *[Detailed OpenAPI Documentation](#4-detailed-openapi-documentation) - Comprehensive information on each authentication endpoint and its parameters.*  
+💡 *[Detailed OpenAPI Documentation](API-Access-Overview#4-detailed-openapi-documentation) - Comprehensive information on each authentication endpoint and its parameters.*  
 <br>
 
 ## *3.* Custom Djoser Integration  

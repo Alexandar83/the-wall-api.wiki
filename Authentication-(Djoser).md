@@ -9,8 +9,8 @@
 
 ## *2.* Authentication Endpoints
 
-| **Action**            | **Endpoint**                        | **Requires Authentication?** |
-| --------------------- | ----------------------------------- | ---------------------------- |
+| **Action**            | **Endpoint**                        | **Requires Authentication?**   |
+| --------------------- | ----------------------------------- | :----------------------------: |
 | Create User           | `/api/v2/auth/users/`               | ❌ No                         |
 | Set Password          | `/api/v2/auth/users/set_password/`  | ✅ Yes                        |
 | Login (authenticate)  | `/api/v2/auth/token/login/`         | ❌ No                         |

@@ -56,7 +56,7 @@
     </i>
 
 ---
-**Next**: [***Detailed Cost and Resource Calculations***](Detailed-Cost-and-Resource-Calculations)  
+**Next**:&emsp;&nbsp; [***Detailed Cost and Resource Calculations***](Detailed-Cost-and-Resource-Calculations)  
 **Back to**: [***General Workflow and Swagger UI Guide***](General-Workflow-and-Swagger-UI-Guide)  
 
 [*Return to Top*](#)  

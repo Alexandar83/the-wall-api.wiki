@@ -14,7 +14,7 @@
 ### *5.* [Operational Limitations](Operational-Limitations)
 
 ---
-**Next**: [***Detailed Technical Specification***](Detailed-Technical-Specification)  
+**Next**:&emsp;&nbsp; [***Detailed Technical Specification***](Detailed-Technical-Specification)  
 **Back to**: [***API Access Overview***](API-Access-Overview)  
 
 [*Home Page*](Home)  

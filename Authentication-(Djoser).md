@@ -67,7 +67,7 @@ The following files handle authentication logic:
     }
     ```
 
-    💡 These settings enforce **token-based authentication** and restrict access to **authenticated users** for all existing views, unless specifically overridden in the view configuration.  
+    💡 These settings enforce **token-based authentication** and restrict access to **authenticated users** for all existing views, unless explicitly overridden in the view configuration.  
     <br>
 
   - Djoser is configured for **username-based authentication**, requiring users to authenticate with their `username` instead of an `email`:  

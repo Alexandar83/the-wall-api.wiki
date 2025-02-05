@@ -24,24 +24,51 @@
 💡 *[Detailed OpenAPI Documentation](#4-detailed-openapi-documentation) - Comprehensive information on each authentication endpoint and its parameters.*  
 <br>
 
-## *3.* Custom Djoser Integration
+## *3.* Custom Djoser Integration  
 
-- Custom DRF views in `the_wall_api/utils/open_api_schema_utils/djoser_utils.py` extend the default Djoser authentication logic to include:
+Djoser authentication in **The Wall API** is extended using custom Django Rest Framework (DRF) views. These modifications ensure secure authentication handling, request throttling, and detailed OpenAPI documentation.  
+<br>
 
-  - **Authentication handling using Django's** `authentication_classes`, ensuring that authentication is enforced based on the configured authentication backends.  
+### *3.1* Authentication Handling  
+- **Authentication is enforced** using Django’s `authentication_classes`, ensuring requests comply with the configured authentication backends.  
+- This guarantees secure token-based authentication for all users.  
 
-  - **Throttling controls** to prevent excessive requests.  
-  💡 *For more details on throttling implementation, refer to the [API Throttling](API-Throttling) page*
+### *3.2* Throttling Controls  
+- **Throttling is applied** to prevent excessive authentication requests.  
+- The throttle scope for user-related actions is **user-management**, and for unauthenticated users, it's **anon**.
 
-  - **Custom OpenAPI schema documentation** for enhanced API visibility.  
-  💡 *More details on the OpenAPI documentation may be found on the [DRF Spectacular](DRF-Spectacular) page.*
+💡 *For more details on throttling implementation, refer to the [API Throttling](API-Throttling) page.*  
 
-- The key files managing authentication are:  
-  - `config/urls.py` – Maps authentication-related endpoints.
+### *3.3* OpenAPI Schema Documentation  
+- Authentication endpoints are fully documented using **DRF Spectacular's schema extension**, providing structured and developer-friendly API documentation.
 
-  - `the_wall_api/utils/api_utils.py` – Handles authentication endpoint registration as part of the **centralized API endpoint configuration**.
+💡 *For more details on OpenAPI schema generation, see the [DRF Spectacular](DRF-Spectacular) page.*  
 
-  - `config/settings.py` – Configures Djoser to use **username-based authentication**, meaning that users authenticate with their `username` instead of an `email`:  
+### *3.4* Key DRF Files  
+The following files handle authentication logic:  
+- `config/urls.py` – Maps authentication-related endpoints.  
+
+- `the_wall_api/utils/api_utils.py` – Handles authentication endpoint registration as part of the **centralized API configuration**.  
+
+- `config/settings.py` – Defines authentication and permission settings.  
+
+  - **Global authentication settings**:  
+
+    ```python
+    REST_FRAMEWORK = {
+        'DEFAULT_AUTHENTICATION_CLASSES': [
+            'rest_framework.authentication.TokenAuthentication',
+        ],
+        'DEFAULT_PERMISSION_CLASSES': [
+            'rest_framework.permissions.IsAuthenticated',
+        ],
+    }
+    ```
+
+    💡 These settings enforce **token-based authentication** and restrict access to authenticated users **for all existing views, unless specifically overridden** in the view configuration.  
+    <br>
+
+  - Djoser is configured for **username-based authentication**, requiring users to authenticate with their `username` instead of an `email`:  
 
       ```python
       DJOSER = {

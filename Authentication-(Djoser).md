@@ -77,6 +77,7 @@ The following files handle authentication logic:
           'USER_ID_FIELD': 'username',
       }
       ```
+      <br>
 
 ## *4.* Read The Docs
 *[Official Djoser documentation](https://djoser.readthedocs.io/)*  

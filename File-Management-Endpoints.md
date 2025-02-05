@@ -11,8 +11,6 @@
 - All operations require authentication and are subject to **rate limits** under the **File Management** scope.  
 
 - Files are linked to user accounts, ensuring secure and **user-specific access** to uploaded configurations.  
-
-
 <br>
 
 ## *2.* File Management Endpoints

@@ -1,4 +1,4 @@
-*This page outlines the file management system in **The Wall API**, which provides endpoints for uploading, listing, and deleting configuration files.*  
+*This page outlines the file management system in **The Wall API**, which provides endpoints for uploading, listing, and deleting wall configuration files.*  
 <br>
 
 ## *1.* Overview  

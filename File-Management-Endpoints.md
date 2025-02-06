@@ -60,6 +60,8 @@ The following files handle file management operations:
 
 - `config/urls.py` – Maps file management API endpoints.  
 
+- `the_wall_api/utils/api_utils.py` – Manages file management endpoints integration within the **centralized API setup**.
+
 - `the_wall_api/serializers.py` – Handles request validation and response formatting.  
 
 - `config/settings.py` – Configures authentication, permissions, and throttling settings for file operations.  

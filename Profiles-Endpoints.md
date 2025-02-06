@@ -79,7 +79,7 @@
   - **Extendable API documentation:** Each view applies `@extend_schema` from **drf-spectacular**, ensuring **distinct and structured documentation** for every endpoint.  
 
 ### *4.2* Throttling Mechanisms  
-- **API requests are rate-limited** under the **User** throttle scope, preventing excessive usage.  
+- **API requests are rate-limited** under the **Authenticated** throttle scope, preventing excessive usage.  
 - The API ensures optimized resource distribution by limiting requests based on demand.  
 
 💡 *For more details on API throttling, see the [API Throttling](API-Throttling) page.*  

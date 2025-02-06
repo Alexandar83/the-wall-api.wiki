@@ -29,7 +29,7 @@
 - The cost calculations are based on **wall construction simulations**, ensuring that each request retrieves precise cost estimates for a specific profile or the entire wall.  
 <br>
 
-## *2.* API Requests Flow  
+## *2.* API Requests Flow Diagram  
 
 *The following diagram illustrates the API request flow for profiles endpoints queries. It outlines how the system processes requests for cost calculations, handles concurrent tasks, and determines whether to fetch cached results, perform synchronous calculations, or delegate computations to Celery.*  
 <br>

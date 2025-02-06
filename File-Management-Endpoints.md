@@ -49,7 +49,7 @@
 
 ### *4.2* OpenAPI Schema Documentation  
 - **File management endpoints are fully documented** using **DRF Spectacular’s schema extension**, ensuring clear and structured API visibility.  
-- This documentation provides **detailed request and response structures**, helping clients integrate with the API efficiently.  
+- This documentation provides **detailed request and response structures**, making it easier for clients to integrate with the API.  
 
 💡 *For more details on OpenAPI schema generation, see the [DRF Spectacular](DRF-Spectacular) page.*  
 

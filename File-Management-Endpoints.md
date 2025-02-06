@@ -115,7 +115,7 @@ The following files handle file management operations:
 
 - Each `WallConfigReference` entry contains a **`config_id`**, which is **defined by the user** at the time of upload. This **`config_id`** allows users to manage their own configurations independently, even when referring to the same underlying `WallConfig`.  
 
-- Deleting a file aborts any ongoing user- related task processing for that file.
+- Deleting a file aborts any ongoing user-related task processing for that file.
 💡 *Refer to [TODO]*
 <br>
 

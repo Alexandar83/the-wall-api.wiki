@@ -13,7 +13,15 @@
 - Files are linked to user accounts, ensuring secure and **user-specific access** to uploaded wall configurations.  
 <br>
 
-## *2.* File Management Endpoints
+## *2.* Initial File Upload
+*The following diagram illustrates the API request flow for initial file uploads in **The Wall API**. It shows how the system processes file uploads, checks for duplicates, manages concurrent tasks, and triggers Celery-based calculations.*  
+
+![Initial file upload flow diagram](assets/images/diagrams/api_requests_flow_initial_file_upload.jpg)
+
+[*View full image*](assets/images/diagrams/api_requests_flow_initial_file_upload.jpg)  
+<br>
+
+## *3.* File Management Endpoints
 
 | **Action**  | **Endpoint**                       | **Requires Authentication?** |
 | ----------- | ---------------------------------- | :--------------------------: |
@@ -28,24 +36,24 @@
 💡 *[Detailed OpenAPI Documentation](API-Access-Overview#4-detailed-openapi-documentation) - Comprehensive information on each file management endpoint and its parameters.*  
 <br>
 
-## *3.* File Management Views  
+## *4.* File Management Views  
 
 *File management in **The Wall API** is handled by dedicated Django Rest Framework (DRF) views. These views enforce authentication, apply request throttling, and are integrated with DRF Spectacular for API documentation.*  
 <br>
 
-### *3.1* Throttling Controls  
+### *4.1* Throttling Controls  
 - **Request limits are enforced** under the **`wallconfig-files-management`** throttle scope to prevent excessive API usage.  
 - This ensures **fair resource distribution** and protects the API from abuse.  
 
 💡 *For more details on throttling, refer to the [API Throttling](API-Throttling) page.*  
 
-### *3.2* OpenAPI Schema Documentation  
+### *4.2* OpenAPI Schema Documentation  
 - **File management endpoints are fully documented** using **DRF Spectacular’s schema extension**, ensuring clear and structured API visibility.  
 - This documentation provides **detailed request and response structures**, helping clients integrate with the API efficiently.  
 
 💡 *For more details on OpenAPI schema generation, see the [DRF Spectacular](DRF-Spectacular) page.*  
 
-### *3.3* Key DRF Files  
+### *4.3* Key DRF Files  
 The following files handle file management operations:  
 
 - `the_wall_api/views.py` – Defines file management views, implemented with the *`views.APIView`* class.  
@@ -70,9 +78,9 @@ The following files handle file management operations:
     💡 *These settings enforce **token-based authentication** and restrict access to **authenticated users** for all file management views, unless explicitly overridden in the view configuration.*  
 <br>
 
-## *4.* File Management and ORM Representation
+## *5.* File Management and ORM Representation
 
-### *4.1* Data Model Overview
+### *5.1* Data Model Overview
 - The **Wall API** uses two ORM models to manage uploaded wall configuration files:  
   - `WallConfig`: Stores unique wall configuration data.  
   💡 *Complete [WallConfig ORM Model breakdown](ORM-Models#21-wallconfig)*
@@ -80,13 +88,16 @@ The following files handle file management operations:
   - `WallConfigReference`: Tracks user file uploads and links them to the corresponding `WallConfig` instance.  
   💡 *Complete [WallConfigReference ORM Model breakdown](ORM-Models#22-wallconfigreference)*
 
-### *4.2* Key Behaviors  
+### *5.2* Key Behaviors  
 
 - A `WallConfigReference` is **always** created for every uploaded file, ensuring user-specific access.  
 
 - If an identical wall configuration already exists, only a `WallConfigReference` is created instead of creating a duplicate `WallConfig`.  
 
 - Each `WallConfigReference` entry contains a **`config_id`**, which is **defined by the user** at the time of upload. This **`config_id`** allows users to manage their own configurations independently, even when referring to the same underlying `WallConfig`.  
+
+- Deleting a file aborts any ongoing user- related task processing for that file.
+💡 *Refer to [TODO]*
 <br>
 
 ---

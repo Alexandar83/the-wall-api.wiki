@@ -1,6 +1,18 @@
 *This page outlines the authentication system in **The Wall API**, which utilizes **Djoser** for token-based authentication, enhanced with custom OpenAPI schema extensions.*  
 <br>
 
+## Table of Contents
+
+1. [Overview](#1-overview)  
+2. [Authentication Endpoints](#2-authentication-endpoints)  
+3. [Custom Djoser Integration](#3-custom-djoser-integration)  
+  - 3.1 [Authentication Handling](#31-authentication-handling)
+  - 3.2 [Throttling Controls](#32-throttling-controls)
+  - 3.3 [OpenAPI Schema Documentation](#33-openapi-schema-documentation)
+  - 3.4 [Key DRF Files](#34-key-drf-files)
+4. [Read The Docs](#4-read-the-docs)  
+<br>
+
 ## *1.* Overview  
 - Djoser is a **lightweight Python library** designed for Django Rest Framework (DRF), providing a **modular and extensible** solution for user authentication.  
 

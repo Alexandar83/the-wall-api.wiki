@@ -32,6 +32,7 @@
 ## *2.* API Requests Flow  
 
 *The following diagram illustrates the API request flow for profiles endpoints queries in The Wall API. It outlines how the system processes requests for cost calculations, handles concurrent tasks, and determines whether to fetch cached results, perform synchronous calculations, or delegate computations to Celery.*  
+<br>
 
 ![Profiles requests flow diagram](assets/images/diagrams/api_requests_flow_profiles_requests.jpg)  
 

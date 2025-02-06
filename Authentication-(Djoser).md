@@ -35,7 +35,7 @@
 
 ### *3.2* Throttling Controls  
 - **Throttling is applied** to prevent excessive authentication requests.  
-- The throttle scope for user-related actions is **user-management**, and for unauthenticated users, it's **anon**.
+- The throttle scope for user-related actions is **User management**, and for unauthenticated users - **Unauthenticated**.
 
 💡 *For more details on throttling implementation, refer to the [API Throttling](API-Throttling) page.*  
 

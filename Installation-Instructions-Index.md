@@ -53,7 +53,7 @@
 
 *2.3 **Production Setup***  
    - [Production Setup (v1, Cross-Platform)](Production-Setup-v1)  
-   - [Production Setup (v2, Linux-Specific)](Linux-Production-Setup-v2)  
+   - [Production Setup (v2, Linux(WSL2)-Specific)](Linux-WSL2-Production-Setup-v2)  
 
 </details><!--/Deployment Options (Linux)-->
 

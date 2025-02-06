@@ -71,7 +71,9 @@
 ### *4.3* Key DRF Files  
 The following files handle file management operations:  
 
-- `the_wall_api/views.py` – Defines file management views, implemented with the *`views.APIView`* class.  
+- `the_wall_api/views.py`  
+  - Defines file management views, implemented with the *`views.APIView`* class.  
+  - Each view utilizes `@extend_schema` from **drf-spectacular**, providing clear and structured documentation tailored to each endpoint.  
 
 - `config/urls.py` – Maps file management API endpoints.  
 

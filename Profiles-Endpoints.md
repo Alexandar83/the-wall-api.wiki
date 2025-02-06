@@ -1,4 +1,4 @@
-*This page details the **Profiles Endpoints** in **The Wall API**, responsible for tracking and managing cost calculations related to wall construction.*  
+*This page details the **Profiles** endpoints in **The Wall API**, responsible for tracking and managing cost calculations related to wall construction.*  
 <br>
 
 ## Table of Contents

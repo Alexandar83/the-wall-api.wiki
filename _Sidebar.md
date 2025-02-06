@@ -8,7 +8,6 @@
 ### 🔷 [Installation Instructions Index](Installation-Instructions-Index)
 <details>
 <summary><i>&ensp;&nbsp;Toggle Index</i></summary>
-<br>
 
 - Cross-Platform
   - [Quick App Setup](Quick-App-Setup)  
@@ -27,7 +26,6 @@
 ### 🔷 [Detailed Functional Specification](Detailed-Functional-Specification)
 <details>
 <summary><i>&ensp;&nbsp;Toggle Index</i></summary>
-<br>
 
 - [User Management](User-Management)  
 - [General Workflow and Swagger-UI Guide](General-Workflow-and-Swagger-UI-Guide)  
@@ -39,7 +37,6 @@
 ### 🔶 [Detailed Technical Specification](Detailed-Technical-Specification)
 <details>
 <summary><i>&ensp;&nbsp;Toggle Index</i></summary>
-<br>
 
 - [System Overview](System-Overview)  
 - [Project Folder Structure](Project-Folder-Structure)  

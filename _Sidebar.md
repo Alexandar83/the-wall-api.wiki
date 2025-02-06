@@ -8,9 +8,9 @@
 ### 🔷 [Installation Instructions Index](Installation-Instructions-Index)
 <details>
 <summary><i>&ensp;&nbsp;Toggle Index</i></summary>
+<br>
 
 - Cross-Platform
-
   - [Quick App Setup](Quick-App-Setup)  
   - [Production Setup v1](Production-Setup-v1)
 - Windows
@@ -39,12 +39,12 @@
 ### 🔶 [Detailed Technical Specification](Detailed-Technical-Specification)
 <details>
 <summary><i>&ensp;&nbsp;Toggle Index</i></summary>
+<br>
 
 - [System Overview](System-Overview)  
 - [Project Folder Structure](Project-Folder-Structure)  
 - [ORM Models](ORM-Models)  
 - Django Rest Framework  
-
   - [DRF Configuration](DRF-Configuration)  
   - [API URL Routing](API-URL-Routing)  
   - [Authentication (Djoser)](Authentication-(Djoser))  

@@ -22,7 +22,7 @@
   ✔ **List** the **`config_id`** values of all uploaded configuration files.  
   ✔ **Delete** one or more configuration files. 
 
-- All operations require authentication and are subject to **rate limits** under the **File Management** throttle scope.  
+- All operations require authentication and are subject to **rate limits**.  
 
 - Files are linked to user accounts, ensuring secure and **user-specific access** to uploaded wall configurations.  
 <br>
@@ -57,7 +57,7 @@
 <br>
 
 ### *4.1* Throttling Controls  
-- **Request limits are enforced** under the **`wallconfig-files-management`** throttle scope to prevent excessive API usage.  
+- **Request limits are enforced** under the **wallconfig-files-management** throttle scope to prevent excessive API usage.  
 - This ensures **fair resource distribution** and protects the API from abuse.  
 
 💡 *For more details on throttling, refer to the [API Throttling](API-Throttling) page.*  

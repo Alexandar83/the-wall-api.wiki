@@ -6,10 +6,28 @@
 ### 🔷 [Dependencies](Dependencies)
 ### 🔷 [Quick Start](Quick-Start)
 ### 🔷 [Installation Instructions Index](Installation-Instructions-Index)
+<details>
+<summary><i>&ensp;&nbsp;Toggle Index</i></summary>
+
+- Cross-Platform
+
+  - [Quick App Setup](Quick-App-Setup)  
+  - [Production Setup v1](Production-Setup-v1)
+- Windows
+  - [Proxy Wall Creation](Windows-Proxy-Wall-Creation)
+  - [Local Development Setup](Windows-Local-Development-Setup)
+  - [Production Setup v2](Windows-Production-Setup-v2)
+- Linux (WSL2)
+  - [Proxy Wall Creation](Linux-Proxy-Wall-Creation)
+  - [Local Development Setup](Linux-WSL2-Local-Development-Setup)
+  - [Production Setup v2](Linux-WSL2-Production-Setup-v2)
+</details>
+
 ### 🔷 [API Access Overview](API-Access-Overview)
 ### 🔷 [Detailed Functional Specification](Detailed-Functional-Specification)
 <details>
-<summary><i>&ensp;&nbsp;DFS Index</i></summary>
+<summary><i>&ensp;&nbsp;Toggle Index</i></summary>
+<br>
 
 - [User Management](User-Management)  
 - [General Workflow and Swagger-UI Guide](General-Workflow-and-Swagger-UI-Guide)  
@@ -20,12 +38,13 @@
 
 ### 🔶 [Detailed Technical Specification](Detailed-Technical-Specification)
 <details>
-<summary><i>&ensp;&nbsp;DTS Index</i></summary>
+<summary><i>&ensp;&nbsp;Toggle Index</i></summary>
 
 - [System Overview](System-Overview)  
 - [Project Folder Structure](Project-Folder-Structure)  
 - [ORM Models](ORM-Models)  
 - Django Rest Framework  
+
   - [DRF Configuration](DRF-Configuration)  
   - [API URL Routing](API-URL-Routing)  
   - [Authentication (Djoser)](Authentication-(Djoser))  

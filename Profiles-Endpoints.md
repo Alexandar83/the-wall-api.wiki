@@ -64,8 +64,8 @@
 
 - **Base Class:** `ProfilesBaseView` (inherits `APIView`)  
 
-  - Centralizes **throttling (`UserRateThrottle`)**, and **request validation**.  
-  - Implements a **shared request processing method (`process_profiles_request`)** to extract query parameters, validate them, and retrieve simulation data.  
+  - Centralizes **throttling** (`UserRateThrottle`), and **request validation**.  
+  - Implements a **shared request processing method** (`process_profiles_request`) to extract query parameters, validate them, and retrieve simulation data.  
   - Provides structured **error handling and response formatting** for all profile-related endpoints.  
 
 - **Derived Views:**  
@@ -98,7 +98,7 @@ The following DRF files manage profiles endpoints-related data:
 
 - `the_wall_api/utils/api_utils.py` – Manages profiles endpoints registration within the **centralized API configuration**.
 
-- `the_wall_api/serializers.py` – Structures and validates profiles-endpoints API requests.  
+- `the_wall_api/serializers.py` – Structures and validates the profiles endpoints API requests.  
 
 - `config/settings.py` – Controls authentication, permissions, and rate-limiting configuration.  
 
@@ -119,15 +119,15 @@ The following DRF files manage profiles endpoints-related data:
 ## *5.* Wall Data ORM Representation  
 
 ### *5.1* Data Model Overview  
-- The **Wall API** uses database models to manage cost-tracking for different construction profiles.  
+- **The Wall API** uses database models to manage cost-tracking for different construction profiles.  
 
-  - **WallConfig:** Stores wall configurations and associated cost parameters.  
+  - `WallConfig`: Stores wall configurations and associated cost parameters.  
     💡 *See [WallConfig ORM Model](ORM-Models#21-wallconfig).*  
 
-  - **Wall:** Represents a simulated build using a `WallConfig`.  
+  - `Wall`: Represents a simulated build using a `WallConfig`.  
     💡 *Check [Wall ORM Model](ORM-Models#23-wall).*  
 
-  - **WallProgress:** Tracks daily progress, costs, and ice usage.  
+  - `WallProgress`: Tracks daily progress, costs, and ice usage.  
     💡 *See [WallProgress ORM Model](ORM-Models#24-wallprogress).*  
 
 ### *5.2* Key Operational Behaviors  

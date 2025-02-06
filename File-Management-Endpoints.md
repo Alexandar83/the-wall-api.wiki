@@ -1,6 +1,20 @@
 *This page outlines the file management system in **The Wall API**, which provides endpoints for uploading, listing, and deleting wall configuration files.*  
 <br>
 
+## Table of Contents
+
+1. [Overview](#1-overview)  
+2. [Initial File Upload Flow Diagram](#2-initial-file-upload-flow-diagram)  
+3. [File Management Endpoints](#3-file-management-endpoints)  
+4. [File Management Views](#4-file-management-views)  
+  - 4.1 [Throttling Controls](#41-throttling-controls)  
+  - 4.2 [OpenAPI Schema Documentation](#42-openapi-schema-documentation)  
+  - 4.3 [Key DRF Files](#43-key-drf-files)  
+5. [File Management and ORM Representation](#5-file-management-and-orm-representation)  
+  - 5.1 [Data Model Overview](#51-data-model-overview)  
+  - 5.2 [Key Behaviors](#52-key-behaviors)  
+<br>
+
 ## *1.* Overview  
 - **File management** is a core functionality in **The Wall API**, allowing users to perform the following operations on wall configuration files:  
 
@@ -13,8 +27,9 @@
 - Files are linked to user accounts, ensuring secure and **user-specific access** to uploaded wall configurations.  
 <br>
 
-## *2.* Initial File Upload
+## *2.* Initial File Upload Flow Diagram
 *The following diagram illustrates the API request flow for initial file uploads in **The Wall API**. It shows how the system processes file uploads, checks for duplicates, manages concurrent tasks, and triggers Celery-based calculations.*  
+<br>
 
 ![Initial file upload flow diagram](assets/images/diagrams/api_requests_flow_initial_file_upload.jpg)
 

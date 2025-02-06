@@ -57,7 +57,7 @@
 <br>
 
 ### *4.1* Throttling Controls  
-- **Request limits are enforced** under the **wallconfig-files-management** throttle scope to prevent excessive API usage.  
+- **Request limits are enforced** under the **File management** throttle scope to prevent excessive API usage.  
 - This ensures **fair resource distribution** and protects the API from abuse.  
 
 💡 *For more details on throttling, refer to the [API Throttling](API-Throttling) page.*  

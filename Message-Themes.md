@@ -1,14 +1,6 @@
 *The **message themes** in **The Wall API** provide structured, reusable messages for various components, including success messages, errors, and API responses. This page outlines the different categories of message themes and their purpose in the system.*  
 <br>
 
-## Table of Contents
-
-1. [Overview](#1-overview)  
-2. [Message Themes Categorization](#2-message-themes-categorization)  
-3. [Message Examples](#3-message-examples)  
-4. [Conclusion](#4-conclusion)  
-<br>
-
 ## *1.* Overview
 
 - The message themes are located in the `message_themes` folder.  

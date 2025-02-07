@@ -5,17 +5,17 @@
 
 1. [ORM Models Diagram](#1-orm-models-diagram)  
 2. [Models Overview](#2-models-overview)  
-   - 2.1 [WallConfig](#21-wallconfig)  
-   - 2.2 [WallConfigReference](#22-wallconfigreference)  
-   - 2.3 [Wall](#23-wall)  
-   - 2.4 [WallProgress](#24-wallprogress)  
+   2.1 [WallConfig](#21-wallconfig)  
+   2.2 [WallConfigReference](#22-wallconfigreference)  
+   2.3 [Wall](#23-wall)  
+   2.4 [WallProgress](#24-wallprogress)  
 3. [Design Reasoning for ORM Architecture](#3-design-reasoning-for-orm-architecture)  
-   - 3.1 [Data Integrity & Consistency](#31-data-integrity--consistency)  
-   - 3.2 [Uniqueness Constraints](#32-uniqueness-constraints)
-   - 3.3 [Efficient Querying & Relationships](#33-efficient-querying--relationships)
-   - 3.4 [Scalability & User Isolation](#34-scalability--user-isolation)
-   - 3.5 [Status Management for Processing Control](#35-status-management-for-processing-control)
-   - 3.6 [Optimized Storage with JSON Fields](#36-optimized-storage-with-json-fields)
+   3.1 [Data Integrity & Consistency](#31-data-integrity--consistency)  
+   3.2 [Uniqueness Constraints](#32-uniqueness-constraints)  
+   3.3 [Efficient Querying & Relationships](#33-efficient-querying--relationships)  
+   3.4 [Scalability & User Isolation](#34-scalability--user-isolation)  
+   3.5 [Status Management for Processing Control](#35-status-management-for-processing-control)  
+   3.6 [Optimized Storage with JSON Fields](#36-optimized-storage-with-json-fields)  
 <br>
 
 ## *1.* ORM Models Diagram

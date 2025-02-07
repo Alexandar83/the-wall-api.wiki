@@ -6,14 +6,16 @@
 1. [Overview](#1-overview)  
 2. [API Requests Flow](#2-api-requests-flow)  
 3. [Profiles Endpoints](#3-profiles-endpoints)  
+
 4. [Profiles Endpoints Views](#4-profiles-endpoints-views)  
-  - 4.1 [Class Architecture](#41-class-architecture)  
-  - 4.2 [Throttling Mechanisms](#42-throttling-mechanisms)  
-  - 4.3 [OpenAPI Schema Documentation](#43-openapi-schema-documentation)  
-  - 4.4 [Core DRF Components](#44-core-drf-components)  
+   4.1 [Class Architecture](#41-class-architecture)  
+   4.2 [Throttling Mechanisms](#42-throttling-mechanisms)  
+   4.3 [OpenAPI Schema Documentation](#43-openapi-schema-documentation)  
+   4.4 [Core DRF Components](#44-core-drf-components)  
+
 5. [Wall Data ORM Representation](#5-wall-data-orm-representation)  
-  - 5.1 [Data Model Overview](#51-data-model-overview)  
-  - 5.2 [Key Operational Behaviors](#52-key-operational-behaviors)  
+   5.1 [Data Model Overview](#51-data-model-overview)  
+   5.2 [Key Operational Behaviors](#52-key-operational-behaviors)  
 <br>
 
 ## *1.* Overview  

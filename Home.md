@@ -52,6 +52,7 @@ This documentation offers a comprehensive guide to **The Wall API**, a container
   - [File Management Endpoints](File-Management-Endpoints)  
   - [Profiles Endpoints](Profiles-Endpoints)  
   - [Error Handling](Error-Handling)  
+  - [Message Themes](Message Themes)  
   - [API Throttling](API-Throttling)  
 - [Environment Variables Index](Environment-Variables-Index)  
 - [PostgreSQL - Database Configuration](PostgreSQL-Database-Configuration)  

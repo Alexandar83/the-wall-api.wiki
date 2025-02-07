@@ -10,17 +10,15 @@
 - Each category contains predefined constants or functions that generate dynamic messages based on input parameters.  
 <br>
 
-## *2.* Message Themes Categorization
+## *2.* Message Themes Categories
 
-The message themes are categorized as follows:
-
-| **Message Theme** | **Description**                                                                                                                |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `base.py`         | General-purpose status responses like `"OK"`, `"NOK"`, and `"Done!"`.                                                          |
-| `errors.py`       | Standardized error messages for validation failures, authentication errors, and API issues.                                    |
-| `info.py`         | Informational messages indicating processing states, such as<br>`"We're processing your request. Please check back shortly."`. |
-| `success.py`      | Confirmation messages for successful operations, (e.g., file uploads and cost retrievals).                                     |
-| `openapi.py`      | Descriptive messages used in API documentation (e.g., endpoint summaries and explanations).                                    |
+| **Theme Name** | **Description**                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `base.py`      | General-purpose status responses like `"OK"`, `"NOK"`, and `"Done!"`.                                                          |
+| `errors.py`    | Standardized error messages for validation failures, authentication errors, and API issues.                                    |
+| `info.py`      | Informational messages indicating processing states, such as<br>`"We're processing your request. Please check back shortly."`. |
+| `success.py`   | Confirmation messages for successful operations, (e.g., file uploads and cost retrievals).                                     |
+| `openapi.py`   | Descriptive messages used in API documentation (e.g., endpoint summaries and explanations).                                    |
 <br>
 
 ## *3.* Message Examples

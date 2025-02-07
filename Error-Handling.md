@@ -1,4 +1,4 @@
-*This page outlines the structured error-handling mechanisms used within **The Wall API**. It covers standardized response formats, logging strategies, and key utility functions that ensure robust error reporting and debugging.*  
+*This page outlines the structured error-handling mechanisms used within the application. It covers standardized response formats, logging strategies, and key utility functions that ensure robust error reporting and debugging.*  
 <br>
 
 ## *1.* Overview

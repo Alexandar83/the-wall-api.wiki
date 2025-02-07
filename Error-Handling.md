@@ -1,6 +1,16 @@
 *This page outlines the structured error-handling mechanisms used within the application. It covers standardized response formats, logging strategies, and key utility functions that ensure robust error reporting and debugging.*  
 <br>
 
+## Table of Contents
+
+1. [Overview](#1-overview)  
+2. [Error Handling Basics](#2-error-handling-basics)  
+   2.1 [Example Error Response Structure](#21-example-error-response-structure)  
+   2.2 [Known Errors](#22-known-errors)  
+   2.3 [Unknown Errors](#23-unknown-errors)  
+   2.4 [Sequential Error Logging with Celery](#24-sequential-error-logging-with-celery)  
+<br>
+
 ## *1.* Overview
 
 **The Wall API** implements a centralized error-handling approach using **DRF response objects**, **structured logging**, and **Celery-based asynchronous error logging**. The goal is to:
@@ -84,7 +94,7 @@
 💡 *For a full reference to all possible error response structures, refer to the [OpenAPI Schema](API-Access-Overview#4-detailed-openapi-documentation).*  
 <br>
 
-### *2.3* Sequential Error Logging with Celery
+### *2.4* Sequential Error Logging with Celery
 
 The error logging is processed asynchronously using **Celery**.  
 

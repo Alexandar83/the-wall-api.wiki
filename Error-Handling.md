@@ -4,6 +4,7 @@
 ## Table of Contents
 
 1. [Overview](#1-overview)  
+
 2. [Error Handling Basics](#2-error-handling-basics)  
    2.1 [Example Error Response Structure](#21-example-error-response-structure)  
    2.2 [Known Errors](#22-known-errors)  

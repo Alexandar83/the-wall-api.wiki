@@ -3,7 +3,7 @@
 
 ## *1.* Overview
 
-- The message themes are located in the `message_themes` folder.  
+- The message themes are located in the `message_themes/` folder.  
 
 - Their purpose is to ensure uniform messaging across all API endpoints, making it easier to maintain clear, structured responses.
 

@@ -49,7 +49,7 @@ This ensures a structured approach to API versioning, allowing seamless transiti
 💡 *More details can be found in the [API Access Overview](API-Access-Overview).*  
 
 ---
-**Next**:&emsp;&nbsp; [***Authentication (Djoser)***](Authentication-Djoser)  
+**Next**:&emsp;&nbsp; [***Authentication (Djoser)***](Authentication-(Djoser))  
 **Back to**: [***DRF Configuration***](DRF-Configuration)  
 
 [*Return to Top*](#)  

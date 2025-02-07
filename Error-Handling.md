@@ -32,7 +32,7 @@
 }
 ```
 
-- ***Explanation of response Keys:***
+- *Explanation of response Keys:*
   - **`error`**: A human-readable description of the issue.
   - **`error_details`** *(optional)*: Additional structured data providing more context.
       - **`request_params`**: Parameters associated with the request that triggered the error.
@@ -57,7 +57,7 @@
 
 - Unexpected failures are captured and logged using `error_utils.handle_unknown_error()`.
 
-- A generic **500** response is returned to avoid exposing internal details.
+- A generic **(500)** response is returned to avoid exposing internal details:
 
     ```json
     {
@@ -74,7 +74,7 @@
         }
     }
     ```
-  - The `tech_info` (optional) field is included to provide additional context about the exception.
+  - The `tech_info` *(optional)* field is included to provide additional context about the exception.
 
 
 - The erros are logged in dedicated error files with additional error tracebacks details.  
@@ -88,7 +88,7 @@
 
 The error logging is processed asynchronously using **Celery**.  
 
-💡 *For detailed design rationale of the background sequential logging, error_id generation and log file consistency, see the dedicated [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing) page.*  
+💡 *For a detailed design rationale of sequential logging and `error_id` generation, see [Asynchronous Error Logging](Celery-Asynchronous-Task-Processing#TODO).*  
 <br>
 
 ---

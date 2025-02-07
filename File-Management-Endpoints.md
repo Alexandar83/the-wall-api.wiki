@@ -7,12 +7,12 @@
 2. [Initial File Upload Flow Diagram](#2-initial-file-upload-flow-diagram)  
 3. [File Management Endpoints](#3-file-management-endpoints)  
 4. [File Management Views](#4-file-management-views)  
-  - 4.1 [Throttling Controls](#41-throttling-controls)  
-  - 4.2 [OpenAPI Schema Documentation](#42-openapi-schema-documentation)  
-  - 4.3 [Key DRF Files](#43-key-drf-files)  
+   4.1 [Throttling Controls](#41-throttling-controls)  
+   4.2 [OpenAPI Schema Documentation](#42-openapi-schema-documentation)  
+   4.3 [Key DRF Files](#43-key-drf-files)  
 5. [File Management and ORM Representation](#5-file-management-and-orm-representation)  
-  - 5.1 [Data Model Overview](#51-data-model-overview)  
-  - 5.2 [Key Behaviors](#52-key-behaviors)  
+   5.1 [Data Model Overview](#51-data-model-overview)  
+   5.2 [Key Behaviors](#52-key-behaviors)  
 <br>
 
 ## *1.* Overview  

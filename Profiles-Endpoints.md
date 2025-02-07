@@ -4,7 +4,7 @@
 ## Table of Contents
 
 1. [Overview](#1-overview)  
-2. [API Requests Flow](#2-api-requests-flow)  
+2. [API Requests Flow Diagram](#2-api-requests-flow-diagram)  
 3. [Profiles Endpoints](#3-profiles-endpoints)  
 4. [Profiles Endpoints Views](#4-profiles-endpoints-views)  
    4.1 [Class Architecture](#41-class-architecture)  

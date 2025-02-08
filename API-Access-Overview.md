@@ -51,6 +51,9 @@
 | Schema     | `/api/v2/schema/`     |
 <br>
 
+💡 *For more details on OpenAPI schema generation, see the [DRF Spectacular](DRF-Spectacular) page.*  
+<br>
+
 ---
 **Next**:&emsp;&nbsp; [***Detailed Functional Specification***](Detailed-Functional-Specification)  
 **Back to**: [***Installation Instructions Index***](Installation-Instructions-Index)  

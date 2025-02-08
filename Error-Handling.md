@@ -89,7 +89,7 @@
 
 
 - The erros are logged in dedicated error files with additional error tracebacks details.  
-💡 *For more details refer to the [Logging Details](Logging-Details) page.*  
+💡 *For further information, see the [Logging Details](Logging-Details) page.*  
 <br>
 
 💡 *For a full reference to all possible error response structures, refer to the [OpenAPI Schema](API-Access-Overview#4-detailed-openapi-documentation).*  

@@ -1,4 +1,4 @@
-*This page serves as an index to sub-pages detailing the functionalities of **The Wall API**.*  
+*This page serves as an **index** to sub-pages detailing the functionalities of **The Wall API**.*  
 <br>
 
 ## Functional Specification Index

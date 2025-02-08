@@ -13,7 +13,7 @@
 
 ## *1.* DRF Core Settings  
 
-The DRF core settings are defined in `config/settings.py` under the `REST_FRAMEWORK` dictionary:  
+The DRF core settings are defined in [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py) under the `REST_FRAMEWORK` dictionary:  
 
 - **Installed Apps:**  
   - `rest_framework`: Core DRF package.  

@@ -32,10 +32,10 @@ This approach provides several benefits:
 
 ## *3.* API Versioning  
 
-The API applies **URL-based versioning**, defined in `config/settings.py`, using **DRF’s `URLPathVersioning`**.  
+The API applies **URL-based versioning**, defined in [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py), using **DRF’s `URLPathVersioning`**.  
 
 - The current supported version is **`v2`**.  
-- Future versions can be added by updating the `ALLOWED_VERSIONS` list in `config/settings.py`.  
+- Future versions can be added by updating the `ALLOWED_VERSIONS` list in [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py).  
 
 ### **Example API Requests**  
 

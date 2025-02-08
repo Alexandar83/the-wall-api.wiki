@@ -27,7 +27,7 @@
 
 ## *2.* Throttling Rules & Rate Limits
 
-- The API defines **throttling rules** in `settings.py`:
+- The API defines **throttling rules** in [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py):
 
     ```python
     REST_FRAMEWORK = {
@@ -91,7 +91,7 @@ graph TD
 - Throttle scopes are applied in API views using `throttling.ScopedRateThrottle` and `UserRateThrottle`:  
 
   - `throttle_classes` → Defines the applied throttling strategy (e.g., user-based, anonymous-based, or scoped).  
-  - `throttle_scope` → Maps the view to a specific rate limit defined in `settings.py`.  
+  - `throttle_scope` → Maps the view to a specific rate limit defined in [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py).  
 
 - All views that use the `ScopedRateThrottle` class explicitly define a `throttle_scope`.  
 
@@ -115,7 +115,7 @@ graph TD
     ```
     <br>
 
-- Scoped throttling allows fine-grained control, where each API view can have custom rate limits defined centrally in `settings.py`.  
+- Scoped throttling allows fine-grained control, where each API view can have custom rate limits defined centrally in [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py).  
 
 <br>
 
@@ -147,7 +147,7 @@ graph TD
 - **Check the response headers** – DRF includes the rate-limit header `retry-after` in throttled responses.
 - **Adjust client request intervals** – Reduce request frequency programmatically.
 
-💡 ***Throttling rules** in `settings.py` should be modified after careful testing to avoid excessive server load.*  
+💡 ***Throttling rules** in [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py) should be modified after careful testing to avoid excessive server load.*  
 <br>
 
 ---

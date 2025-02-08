@@ -1,4 +1,4 @@
-***The Wall API** offers a versatile set of functionalities designed to simulate large-scale construction processes programmatically. Each feature is carefully designed to ensure performance, scalability, and ease of use.*  
+***The Wall API** offers a versatile **set of functionalities** designed to simulate large-scale construction processes programmatically. Each feature is carefully designed to ensure performance, scalability, and ease of use.*  
 <br>
 
 ## Feature Highlights and Details

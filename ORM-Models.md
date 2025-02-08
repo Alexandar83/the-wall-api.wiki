@@ -1,4 +1,4 @@
-*The Object-Relational Mapping (ORM) models of **The Wall API** define the structure of the database and the relationships between different objects. This page describes the key database models, their attributes, and how they interact with each other.*  
+*The **Object-Relational Mapping (ORM) models** of **The Wall API** define the structure of the database and the relationships between different objects. This page describes the key database models, their attributes, and how they interact with each other.*  
 <br>
 
 ## Table of Contents

@@ -1,4 +1,4 @@
-*The message themes in **The Wall API** provide structured, reusable messages for various components, including success messages, errors, API responses, and OpenAPI documentation. This page outlines the different categories of message themes and their purpose in the system.*  
+*The **message themes** in **The Wall API** provide structured, reusable messages for various components, including success messages, errors, API responses, and OpenAPI documentation. This page outlines the different categories of message themes and their purpose in the system.*  
 <br>
 
 ## *1.* Overview

@@ -1,4 +1,4 @@
-*This page outlines the project folder structure, detailing core application code, configurations, utilities, and scripts with concise descriptions.*  
+*This page outlines the project **folder structure**, detailing core application code, configurations, utilities, and scripts with concise descriptions.*  
 <br>
 
 ## Table of Contents

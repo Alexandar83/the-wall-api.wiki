@@ -1,4 +1,4 @@
-*This page outlines the user account management basics in **The Wall API**.*  
+*This page outlines the user **account management** basics in **The Wall API**.*  
 <br>
 
 ## *1.* User Management

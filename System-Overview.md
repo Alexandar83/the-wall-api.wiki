@@ -1,4 +1,4 @@
-*This page provides a high-level overview of the system’s architecture, covering its core components, design principles, and interactions. It serves as a reference point before diving into the detailed technical specifications.*  
+*This page provides a **high-level overview of the system’s architecture**, covering its core components, design principles, and interactions. It serves as a reference point before diving into the detailed technical specifications.*  
 <br>
 
 ## *1.* System Architecture  

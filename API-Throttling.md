@@ -4,10 +4,10 @@
 ## Table of Contents
 
 1. [Introduction](#1-introduction)  
-2. [How Throttling Works](#2-how-throttling-works)  
-   2.1 [Throttle Enforcement Process](#21-throttle-enforcement-process)  
-   2.2 [Throttle Scopes in views](#22-throttle-scopes-in-views)  
-3. [Throttling Rules & Rate Limits](#3-throttling-rules--rate-limits)
+2. [Throttling Rules & Rate Limits](#2-throttling-rules--rate-limits)
+3. [How Throttling Works](#3-how-throttling-works)  
+   3.1 [Throttle Enforcement Process](#31-throttle-enforcement-process)  
+   3.2 [Throttle Scopes in views](#32-throttle-scopes-in-views)  
 4. [Handling a Throttled Request](#4-handling-a-throttled-request)  
    4.1 [Error response](#41-error-response)  
    4.2 [What Should The User Do?](#42-what-should-the-user-do)  
@@ -25,56 +25,7 @@
 - If a user **exceeds the allowed rate**, the system responds with a `429 Too Many Requests` error.
 <br>
 
-## *2.* How Throttling Works
-
-*The Wall API leverages **DRF throttling classes** to manage request rates dynamically.  
-The system assigns a **throttle scope** to each endpoint, allowing fine-grained control over request limits.*  
-<br>
-
-### *2.1* Throttle Enforcement Process
-
-```mermaid
-graph TD
-    A[Request Received] -->|Determine Throttle Scope| B[Throttle Scope Assigned]
-    B -->|Proceed| C[Check Current Usage]
-    C -->|Within Limit| D[Process Request Normally]
-    C -->|Exceeds Limit| E[Block Request]
-    E -->|Return 429 Too Many Requests| F[Notify User]
-
-    style A fill:#8E44AD,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
-    style B fill:#415A77,stroke:#ECF0F1,stroke-width:2,rx:10,ry:10,color:#ECF0F1;
-    style C fill:#1976D2,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
-    style D fill:#27AE60,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
-    style E fill:#F1C40F,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
-    style F fill:#E67E22,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
-```
-<br>
-
-### *2.2* Throttle Scopes in views
-
-- Throttle scopes are enforced directly within **API views** using `throttling.ScopedRateThrottle`.  
-Each view assigns:  
-
-  - `throttle_classes` → Defines how throttling is applied (e.g., user-based, anonymous-based, or scoped).
-  - `throttle_scope` → Maps the view to a specific rate limit defined in `settings.py`.  
-  <br>
-
-- For example, in `WallConfigFileDeleteView`:
-  - `throttle_classes` enables scoped throttling  
-  - and `throttle_scope` assigns the `"wallconfig-files-management"` rate limit:
-
-    ```python
-    class WallConfigFileDeleteView(APIView):
-        throttle_classes = [ScopedRateThrottle]
-        throttle_scope = 'wallconfig-files-management'
-    ```
-    <br>
-
-- Scoped throttling allows fine-grained control, where each API view can have custom rate limits defined centrally in `settings.py`.  
-
-<br>
-
-## *3.* Throttling Rules & Rate Limits
+## *2.* Throttling Rules & Rate Limits
 
 - The API defines **throttling rules** in `settings.py`:
 
@@ -104,10 +55,68 @@ Each view assigns:
 
 🗒️ *If a user **logs in**, their request rate is upgraded to the **authenticated** limit.*  
 
-🗒️ *Throttling does **not reset** when switching between scopes; it dynamically adjusts based on authentication status.*  
+🗒️ *Throttling does **not reset** when switching between scopes. It dynamically adjusts based on authentication status.*  
 
 💡 *Throttle scopes are assigned based on the API endpoint.  
 The full mapping of endpoints to their respective throttle limits can be found in the [API Access Overview](API-Access-Overview#2-endpoints) page.*  
+<br>
+
+## *3.* How Throttling Works
+
+*The Wall API leverages **DRF throttling classes** to manage request rates dynamically.  
+The system assigns a **throttle scope** to each endpoint, allowing fine-grained control over request limits.*  
+<br>
+
+### *3.1* Throttle Enforcement Process
+
+```mermaid
+graph TD
+    A[Request Received] -->|Determine Throttle Scope| B[Throttle Scope Assigned]
+    B -->|Proceed| C[Check Current Usage]
+    C -->|Within Limit| D[Process Request Normally]
+    C -->|Exceeds Limit| E[Block Request]
+    E -->|Return 429 Too Many Requests| F[Notify User]
+
+    style A fill:#8E44AD,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
+    style B fill:#415A77,stroke:#ECF0F1,stroke-width:2,rx:10,ry:10,color:#ECF0F1;
+    style C fill:#1976D2,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
+    style D fill:#27AE60,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
+    style E fill:#F1C40F,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
+    style F fill:#E67E22,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
+```
+<br>
+
+### *3.2* Throttle Scopes in views
+
+- Throttle scopes are applied in API views using `throttling.ScopedRateThrottle` and `UserRateThrottle`:  
+
+  - `throttle_classes` → Defines the applied throttling strategy (e.g., user-based, anonymous-based, or scoped).  
+  - `throttle_scope` → Maps the view to a specific rate limit defined in `settings.py`.  
+
+- All views that use the `ScopedRateThrottle` class explicitly define a `throttle_scope`.  
+
+- Views using the `UserRateThrottle` class have **no defined** `throttle_scope`, which means:  
+
+  - **Authenticated users** are limited to the **Authenticated** scope (*100 requests per minute*).  
+
+  - **Anonymous users** are limited to the **Unauthenticated** scope (*5 requests per minute*).  
+
+    🗒️*Unlike `ScopedRateThrottle`, where omitting a `throttle_scope` results in **no throttling**, `UserRateThrottle` always enforces a rate limit based on authentication status. This effectively acts as a **built-in fallback**, ensuring that requests are still rate-limited even when no explicit scope is assigned.*  
+  <br>
+
+- Example, in `WallConfigFileDeleteView`:
+  - `throttle_classes` enables scoped throttling  
+  - and `throttle_scope` assigns the `wallconfig-files-management` rate limit:
+
+    ```python
+    class WallConfigFileDeleteView(APIView):
+        throttle_classes = [ScopedRateThrottle]
+        throttle_scope = 'wallconfig-files-management'
+    ```
+    <br>
+
+- Scoped throttling allows fine-grained control, where each API view can have custom rate limits defined centrally in `settings.py`.  
+
 <br>
 
 ## **4. Handling a Throttled Request**
@@ -134,8 +143,8 @@ The full mapping of endpoints to their respective throttle limits can be found i
 
 ### *4.3* Troubleshooting Throttling Issues
 
-- **Check the response headers** – DRF includes the rate-limit header `retry-after` in throttled responses.
 - **Monitor API responses** – Look for `429 Too Many Requests` errors.
+- **Check the response headers** – DRF includes the rate-limit header `retry-after` in throttled responses.
 - **Adjust client request intervals** – Reduce request frequency programmatically.
 
 💡 ***Throttling rules** in `settings.py` should be modified after careful testing to avoid excessive server load.*  

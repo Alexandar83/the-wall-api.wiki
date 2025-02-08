@@ -1,4 +1,4 @@
-*This page provides an overview of the general workflow in **The Wall API**, including a visual representation of the process and a step-by-step guide to using the Swagger-UI for API interaction.*  
+*This page provides an **overview of the general workflow** in **The Wall API**, including a visual representation of the process and a step-by-step guide to using the Swagger-UI for API interaction.*  
 <br>
 
 ## General Workflow Diagram

@@ -55,7 +55,7 @@
 
 - Common known errors include:
 
-  - **Validation Errors (400)**: Invalid/missing input parameters, incorrect file formats.
+  - **Validation Errors (400)**: Invalid/missing input parameters, incorrect file formats, invalid wall configurations.
   - **Authentication Errors (401)**: Invalid or missing authentication credentials.
   - **Not Found Errors (404)**: Non-existing wall configuration files or construction progress data.
   - **Conflict Errors (409)**: Ongoing calculations, duplicate uploads, invalid statuses.

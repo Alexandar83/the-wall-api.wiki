@@ -7,10 +7,10 @@
 2. [Throttling Rules & Rate Limits](#2-throttling-rules--rate-limits)
 3. [How Throttling Works](#3-how-throttling-works)  
    3.1 [Throttle Enforcement Process](#31-throttle-enforcement-process)  
-   3.2 [Throttle Scopes in views](#32-throttle-scopes-in-views)  
+   3.2 [Throttle Scopes in Views](#32-throttle-scopes-in-views)  
 4. [Handling a Throttled Request](#4-handling-a-throttled-request)  
-   4.1 [Error response](#41-error-response)  
-   4.2 [What Should The User Do?](#42-what-should-the-user-do)  
+   4.1 [Error Response](#41-error-response)  
+   4.2 [What Should the User Do?](#42-what-should-the-user-do)  
    4.3 [Troubleshooting Throttling Issues](#43-troubleshooting-throttling-issues)  
 <br>
 
@@ -86,7 +86,7 @@ graph TD
 ```
 <br>
 
-### *3.2* Throttle Scopes in views
+### *3.2* Throttle Scopes in Views
 
 - Throttle scopes are applied in API views using `throttling.ScopedRateThrottle` and `UserRateThrottle`:  
 
@@ -121,7 +121,7 @@ graph TD
 
 ## **4. Handling a Throttled Request**
 
-### *4.1* Error response
+### *4.1* Error Response
 
 - When a user **exceeds the limit**, the API responds with a `429 Too Many Requests` error:
 
@@ -132,7 +132,7 @@ graph TD
     ```
     <br>
 
-### *4.2* What Should The User Do?
+### *4.2* What Should the User Do?
 
 &emsp;&ensp;✔ **Space out requests** – Avoid making too many calls in a short period.  
 &emsp;&ensp;✔ **Implement exponential backoff** – If throttled, **wait longer** before retrying.  

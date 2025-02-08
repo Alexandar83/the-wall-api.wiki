@@ -60,7 +60,7 @@
 ---
 
 ### *3.* Comprehensive list of utility scripts
-### [*Application Scripts Index*](Scripts-Index)
+[*Application Scripts Index*](Scripts-Index)
 
 ---
 

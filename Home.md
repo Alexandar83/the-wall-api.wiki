@@ -24,6 +24,7 @@ This documentation offers a comprehensive guide to **The Wall API**, a container
   - [Proxy Wall Creation](Linux-Proxy-Wall-Creation)
   - [Local Development Setup](Linux-WSL2-Local-Development-Setup)
   - [Production Setup v2](Linux-WSL2-Production-Setup-v2)
+- [Application Scripts Index](Scripts-Index)
 </details>
 
 ### 6. [API Access Overview](API-Access-Overview)

@@ -142,6 +142,7 @@ The full mapping of endpoints to their respective throttle limits can be found i
 <br>
 
 ---
+**Next**:&emsp;&nbsp; [***Environment Variables Index***](Environment-Variables-Index)  
 **Back to**: [***Message Themes***](Message-Themes)  
 
 [*Return to Top*](#)  

@@ -18,6 +18,7 @@
 - Standardize API error responses for consistency.
 - Ensure all errors are logged and traceable.
 - Differentiate between **known** and **unknown** errors.  
+- Offload error logging asynchronously, ensuring traceability without delaying API responses.  
 <br>
 
 ## *2.* Error Handling Basics

@@ -1,4 +1,4 @@
-*This page outlines how API URL routing is structured in **The Wall API**. It covers dynamic endpoint management and versioning.*  
+*This page outlines how **API URL routing** is structured in **The Wall API**. It covers dynamic endpoint management and versioning.*  
 <br>
 
 ## *1.* API URL Structure and Configuration  

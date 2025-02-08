@@ -1,4 +1,4 @@
-*This page highlights the operational limits of **The Wall API**, within which the system operates effectively.*  
+*This page highlights the **operational limits** of **The Wall API**, within which the system operates effectively.*  
 <br>
 
 ## System Constraints

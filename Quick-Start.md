@@ -1,4 +1,4 @@
-*This page provides links to express setup guides for **The Wall API**, focusing on the core essentials needed to get started with API usage and interaction.*  
+*This page provides links to express setup guides for **The Wall API**, focusing on the **core essentials needed to get started** with API usage and interaction.*  
 <br>
 
 ## *1.* Installation and Fast-Track Setup  

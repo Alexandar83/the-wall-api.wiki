@@ -1,4 +1,4 @@
-*This page outlines the principles of wall construction , focusing on construction mechanics, crew management, and configuration file handling.*  
+*This page outlines the **principles of wall construction** , focusing on construction mechanics, crew management, and configuration file handling.*  
 <br>
 
 ## *1.* Wall Mechanics

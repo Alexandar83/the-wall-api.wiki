@@ -1,4 +1,4 @@
-***The Wall API** provides tools for authentication, file management, and cost tracking. This page provides a concise reference to its endpoints and rate limits.*
+***The Wall API** provides tools for authentication, file management, and cost tracking. This page provides a concise reference to its **endpoints and rate limits**.*
 
 ## *1.* Base URL
 

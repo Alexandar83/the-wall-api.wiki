@@ -1,4 +1,4 @@
-*This page provides an overview of the Django Rest Framework (DRF) configuration within **The Wall API**. It covers core settings in `config/settings.py` and provides references to dedicated pages for related configurations.*  
+*This page provides an overview of the **Django Rest Framework (DRF) configuration** within **The Wall API**. It covers core settings in `config/settings.py` and provides references to dedicated pages for related configurations.*  
 <br>
 
 # Table of Contents  

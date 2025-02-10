@@ -2,17 +2,107 @@
 <br>
 
 ## Table of Contents
+<!--HTML used instead of Markdown to achieve a desired formatting with collapsible sections-->
 
-1. [Overview](#1-overview)  
+1. [Overview](#1-overview)
 
 2. [Environment Configuration Files](#2-environment-configuration-files)  
-  2.1 [Folder Organization and Purpose](#21-folder-organization-and-purpose)  
-  2.2 [Folder structure:](#22-folder-structure)  
-3. [Complete Index of Environment Variables](#3-complete-index-of-environment-variables)  
+
+   &emsp;2.1 [Folder Organization and Purpose](#21-folder-organization-and-purpose)  
+
+   &emsp;2.2 [Folder structure](#22-folder-structure)  
+
+3. [Complete Index of Environment Variables](#3-complete-index-of-environment-variables)
+
    <details>
    <summary>3.1 <a href="#31-general-application-settings">General Application Settings</a></summary>
+   <span>&#8195;&#8195;&#8195;</span><a href="#allowed_hosts">ALLOWED_HOSTS</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#api_version">API_VERSION</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#debug">DEBUG</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#max_user_wall_configs">MAX_USER_WALL_CONFIGS</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#project_mode">PROJECT_MODE</a>
+   </details>
 
-   [ALLOWED_HOST](#debug)
+   <details>
+   <summary>3.2 <a href="#32-database-configuration">Database Configuration</a></summary>
+   <span>&#8195;&#8195;&#8195;</span><a href="#db_connect_timeout">DB_CONNECT_TIMEOUT</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#db_engine">DB_ENGINE</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#db_host">DB_HOST</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#db_port">DB_PORT</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#db_statement_timeout">DB_STATEMENT_TIMEOUT</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#postgres_db">POSTGRES_DB</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#postgres_password">POSTGRES_PASSWORD</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#postgres_user">POSTGRES_USER</a>
+   </details>
+
+   <details>
+   <summary>3.3 <a href="#33-caching-and-message-queue-configuration">Caching and Message Queue Configuration</a></summary>
+   <span>&#8195;&#8195;&#8195;</span><a href="#redis_cache_transient_data_timeout">REDIS_CACHE_TRANSIENT_DATA_TIMEOUT</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#redis_db_number">REDIS_DB_NUMBER</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#redis_db_number_celery">REDIS_DB_NUMBER_CELERY</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#redis_password">REDIS_PASSWORD</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#redis_socket_connect_timeout">REDIS_SOCKET_CONNECT_TIMEOUT</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#redis_socket_timeout">REDIS_SOCKET_TIMEOUT</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#redis_url">REDIS_URL</a>
+   </details>
+
+   <details>
+   <summary>3.4 <a href="#34-task-processing-configuration">Task Processing Configuration</a></summary>
+   <span>&#8195;&#8195;&#8195;</span><a href="#celery_broker_url">CELERY_BROKER_URL</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#celery_result_backend">CELERY_RESULT_BACKEND</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#celery_result_expires">CELERY_RESULT_EXPIRES</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#celery_task_priority">CELERY_TASK_PRIORITY</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#celery_worker_prefetch_multiplier">CELERY_WORKER_PREFETCH_MULTIPLIER</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#light_celery_config">LIGHT_CELERY_CONFIG</a>
+   </details>
+
+   <details>
+   <summary>3.5 <a href="#35-wall-construction-and-simulation">Wall Construction and Simulation</a></summary>
+   <span>&#8195;&#8195;&#8195;</span><a href="#ice_cost_per_cubic_yard">ICE_COST_PER_CUBIC_YARD</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#ice_per_foot">ICE_PER_FOOT</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#max_section_height">MAX_SECTION_HEIGHT</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#max_wall_length">MAX_WALL_LENGTH</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#max_wall_profile_sections">MAX_WALL_PROFILE_SECTIONS</a>
+   </details>
+
+   <details>
+   <summary>3.6 <a href="#36-concurrency-and-performance">Concurrency and Performance</a></summary>
+   <span>&#8195;&#8195;&#8195;</span><a href="#concurrent_simulation_mode">CONCURRENT_SIMULATION_MODE</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#cpu_threads">CPU_THREADS</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#max_concurrent_num_crews_multiprocessing">MAX_CONCURRENT_NUM_CREWS_MULTIPROCESSING</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#max_concurrent_num_crews_threading">MAX_CONCURRENT_NUM_CREWS_THREADING</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#max_sections_count_concurrent_multiprocessing">MAX_SECTIONS_COUNT_CONCURRENT_MULTIPROCESSING</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#max_sections_count_concurrent_threading">MAX_SECTIONS_COUNT_CONCURRENT_THREADING</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#max_sections_count_full_range_caching">MAX_SECTIONS_COUNT_FULL_RANGE_CACHING</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#max_sections_count_synchronous_response">MAX_SECTIONS_COUNT_SYNCHRONOUS_RESPONSE</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#section_completion_grace_period_multiprocessing">SECTION_COMPLETION_GRACE_PERIOD_MULTIPROCESSING</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#section_completion_grace_period_threading">SECTION_COMPLETION_GRACE_PERIOD_THREADING</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#verbose_multiprocessing_logging">VERBOSE_MULTIPROCESSING_LOGGING</a>
+   </details>
+
+   <details>
+   <summary>3.7 <a href="#37-testing-and-debugging-configuration">Testing and Debugging Configuration</a></summary>
+   <span>&#8195;&#8195;&#8195;</span><a href="#active_testing">ACTIVE_TESTING</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#send_expected_test_suite_errors_to_celery">SEND_EXPECTED_TEST_SUITE_ERRORS_TO_CELERY</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#test_logging_level">TEST_LOGGING_LEVEL</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#test_suite_file_logging_enabled">TEST_SUITE_FILE_LOGGING_ENABLED</a>
+   </details>
+
+   <details>
+   <summary>3.8 <a href="#38-logging-configuration">Logging Configuration</a></summary>
+   <span>&#8195;&#8195;&#8195;</span><a href="#build_sim_logs_archive_retention_days">BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#build_sim_logs_archive_dir">BUILD_SIM_LOGS_ARCHIVE_DIR</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#build_sim_logs_dir">BUILD_SIM_LOGS_DIR</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#build_sim_logs_retention_days">BUILD_SIM_LOGS_RETENTION_DAYS</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#error_logs_dir">ERROR_LOGS_DIR</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#logs_dir_name">LOGS_DIR_NAME</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#test_suite_logs_dir">TEST_SUITE_LOGS_DIR</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#test_suite_logs_file">TEST_SUITE_LOGS_FILE</a>
+   </details>
+
+   <details>
+   <summary>3.9 <a href="#39-linux-dev-environment-specific-variables">Linux Dev Environment-Specific Variables</a></summary>
+   <span>&#8195;&#8195;&#8195;</span><a href="#linux_permission_vars">APP_USER_ID, APP_GROUP_ID, APP_GROUP_NAME</a>
    </details>
 <br>
 
@@ -62,8 +152,9 @@
 <br>
 
 <!--ALLOWED_HOSTS-->
+<a id="allowed_hosts"></a>
 <details>
-<summary id="allowed_hosts">ALLOWED_HOSTS</summary>  
+<summary>ALLOWED_HOSTS</summary>  
 
 - **Description**:  
   
@@ -137,8 +228,9 @@
 ##
 
 <!--API_VERSION-->
+<a id="api_version"></a>
 <details>
-<summary id="debug">API_VERSION</summary>  
+<summary>API_VERSION</summary>  
 
 - **Description**:  
 
@@ -192,8 +284,9 @@
 ##
 
 <!--DEBUG-->
+<a id="debug"></a>
 <details>
-<summary id="debug">DEBUG</summary>  
+<summary>DEBUG</summary>  
 
 - **Description**:  
 
@@ -253,8 +346,9 @@
 ##
 
 <!--MAX_USER_WALL_CONFIGS-->
+<a id="max_user_wall_configs"></a>
 <details>
-<summary id="max_user_wall_configs">MAX_USER_WALL_CONFIGS</summary>  
+<summary>MAX_USER_WALL_CONFIGS</summary>  
 
 - **Description**:  
 
@@ -298,8 +392,9 @@
 ##
 
 <!--PROJECT_MODE-->
+<a id="project_mode"></a>
 <details>
-<summary id="project_mode">PROJECT_MODE</summary>
+<summary>PROJECT_MODE</summary>
 
 - **Description**:  
 
@@ -351,14 +446,19 @@
 </details>
 <!--/PROJECT_MODE-->
 
+##
+
+[*Return to Top*](#)  
+
 ---
 
 ### *3.2* Database Configuration
 <br>
 
 <!--DB_CONNECT_TIMEOUT-->
+<a id="db_connect_timeout"></a>
 <details>
-<summary id="db_connect_timeout">DB_CONNECT_TIMEOUT</summary>
+<summary>DB_CONNECT_TIMEOUT</summary>
 
 - **Description**:  
 
@@ -415,8 +515,9 @@
 ##
 
 <!--DB_ENGINE-->
+<a id="db_engine"></a>
 <details>
-<summary id="db_engine">DB_ENGINE</summary>
+<summary>DB_ENGINE</summary>
 
 - **Description**:  
 
@@ -476,8 +577,9 @@
 ##
 
 <!--DB_HOST-->
+<a id="db_host"></a>
 <details>
-<summary id="db_host">DB_HOST</summary>
+<summary>DB_HOST</summary>
 
 - **Description**:  
 
@@ -535,8 +637,9 @@
 ##
 
 <!--DB_PORT-->
+<a id="db_port"></a>
 <details>
-<summary id="db_port">DB_PORT</summary>
+<summary>DB_PORT</summary>
 
 - **Description**:  
 
@@ -592,8 +695,9 @@
 ##
 
 <!--DB_STATEMENT_TIMEOUT-->
+<a id="db_statement_timeout"></a>
 <details>
-<summary id="db_statement_timeout">DB_STATEMENT_TIMEOUT</summary>
+<summary>DB_STATEMENT_TIMEOUT</summary>
 
 - **Description**:  
 
@@ -650,8 +754,9 @@
 ##
 
 <!--POSTGRES_DB-->
+<a id="postgres_db"></a>
 <details>
-<summary id="postgres_db">POSTGRES_DB</summary>
+<summary>POSTGRES_DB</summary>
 
 - **Description**:  
 
@@ -701,8 +806,9 @@
 ##
 
 <!--POSTGRES_PASSWORD-->
+<a id="postgres_password"></a>
 <details>
-<summary id="postgres_password">POSTGRES_PASSWORD</summary>
+<summary>POSTGRES_PASSWORD</summary>
 
 - **Description**:  
 
@@ -752,8 +858,9 @@
 ##
 
 <!--POSTGRES_USER-->
+<a id="postgres_user"></a>
 <details>
-<summary id="postgres_user">POSTGRES_USER</summary>
+<summary>POSTGRES_USER</summary>
 
 - **Description**:  
 
@@ -799,9 +906,10 @@
 </details>
 <!--/POSTGRES_USER-->
 
-<br>
+##
 
-🌐 *[PostgreSQL - Database Configuration](PostgreSQL-Database-Configuration)*  
+[*Return to Top*](#)  
+[*PostgreSQL - Database Configuration*](PostgreSQL-Database-Configuration)  
 
 ---
 
@@ -809,8 +917,9 @@
 <br>
 
 <!--REDIS_CACHE_TRANSIENT_DATA_TIMEOUT-->
+<a id="redis_cache_transient_data_timeout"></a>
 <details>
-<summary id="redis_cache_transient_data_timeout">REDIS_CACHE_TRANSIENT_DATA_TIMEOUT</summary>
+<summary>REDIS_CACHE_TRANSIENT_DATA_TIMEOUT</summary>
 
 - **Description**:  
 
@@ -858,8 +967,9 @@
 ##
 
 <!--REDIS_DB_NUMBER-->
+<a id="redis_db_number"></a>
 <details>
-<summary id="redis_db_number">REDIS_DB_NUMBER</summary>
+<summary>REDIS_DB_NUMBER</summary>
 
 - **Description**:  
 
@@ -908,8 +1018,9 @@
 ##
 
 <!--REDIS_DB_NUMBER_CELERY-->
+<a id="redis_db_number_celery"></a>
 <details>
-<summary id="redis_db_number_celery">REDIS_DB_NUMBER_CELERY</summary>
+<summary>REDIS_DB_NUMBER_CELERY</summary>
 
 - **Description**:  
 
@@ -953,8 +1064,9 @@
 ##
 
 <!--REDIS_PASSWORD-->
+<a id="redis_password"></a>
 <details>
-<summary id="redis_password">REDIS_PASSWORD</summary>
+<summary>REDIS_PASSWORD</summary>
 
 - **Description**:  
 
@@ -1010,8 +1122,9 @@
 ##
 
 <!--REDIS_SOCKET_CONNECT_TIMEOUT-->
+<a id="redis_socket_connect_timeout"></a>
 <details>
-<summary id="redis_socket_connect_timeout">REDIS_SOCKET_CONNECT_TIMEOUT</summary>
+<summary>REDIS_SOCKET_CONNECT_TIMEOUT</summary>
 
 - **Description**:  
 
@@ -1064,8 +1177,9 @@
 ##
 
 <!--REDIS_SOCKET_TIMEOUT-->
+<a id="redis_socket_timeout"></a>
 <details>
-<summary id="redis_socket_timeout">REDIS_SOCKET_TIMEOUT</summary>
+<summary>REDIS_SOCKET_TIMEOUT</summary>
 
 - **Description**:  
 
@@ -1121,8 +1235,9 @@
 ##
 
 <!--REDIS_URL-->
+<a id="redis_url"></a>
 <details>
-<summary id="redis_url">REDIS_URL</summary>
+<summary>REDIS_URL</summary>
 
 - **Description**:  
 
@@ -1183,9 +1298,11 @@
 </details>
 <!--/REDIS_URL-->
 
-<br>
+##
 
-🌐 *[Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-Celery-Message-Broker)*
+[*Return to Top*](#)  
+
+[*Redis - In-Memory Cache & Celery Message Broker*](Redis-In-Memory-Cache-Celery-Message-Broker)
 
 ---
 
@@ -1193,8 +1310,9 @@
 <br>
 
 <!--CELERY_BROKER_URL-->
+<a id="celery_broker_url"></a>
 <details>
-<summary id="celery_broker_url">CELERY_BROKER_URL</summary>
+<summary>CELERY_BROKER_URL</summary>
 
 - **Description**:  
 
@@ -1257,8 +1375,9 @@
 ##
 
 <!--CELERY_RESULT_BACKEND-->
+<a id="celery_result_backend"></a>
 <details>
-<summary id="celery_result_backend">CELERY_RESULT_BACKEND</summary>
+<summary>CELERY_RESULT_BACKEND</summary>
 
 - **Description**:  
 
@@ -1315,8 +1434,9 @@
 ##
 
 <!--CELERY_RESULT_EXPIRES-->
+<a id="celery_result_expires"></a>
 <details>
-<summary id="celery_result_expires">CELERY_RESULT_EXPIRES</summary>
+<summary>CELERY_RESULT_EXPIRES</summary>
 
 - **Description**:  
 
@@ -1360,8 +1480,9 @@
 ##
 
 <!--CELERY_TASK_PRIORITY-->
+<a id="celery_task_priority"></a>
 <details>
-<summary id="celery_task_priority">CELERY_TASK_PRIORITY</summary>
+<summary>CELERY_TASK_PRIORITY</summary>
 
 - **Description**:  
 
@@ -1402,8 +1523,9 @@
 ##
 
 <!--CELERY_WORKER_PREFETCH_MULTIPLIER-->
+<a id="celery_worker_prefetch_multiplier"></a>
 <details>
-<summary id="celery_worker_prefetch_multiplier">CELERY_WORKER_PREFETCH_MULTIPLIER</summary>
+<summary>CELERY_WORKER_PREFETCH_MULTIPLIER</summary>
 
 - **Description**:  
 
@@ -1440,8 +1562,9 @@
 ##
 
 <!--LIGHT_CELERY_CONFIG-->
+<a id="light_celery_config"></a>
 <details>
-<summary id="light_celery_config">LIGHT_CELERY_CONFIG</summary>
+<summary>LIGHT_CELERY_CONFIG</summary>
 
 - **Description**:  
 
@@ -1479,9 +1602,11 @@
 </details>
 <!--/LIGHT_CELERY_CONFIG-->
 
-<br>
+##
 
-🌐 *[Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing)*
+[*Return to Top*](#)  
+
+[*Celery - Asynchronous Task Processing*](Celery-Asynchronous-Task-Processing)
 
 ---
 
@@ -1489,8 +1614,9 @@
 <br>
 
 <!--ICE_COST_PER_CUBIC_YARD-->
+<a id="ice_cost_per_cubic_yard"></a>
 <details>
-<summary id="ice_cost_per_cubic_yard">ICE_COST_PER_CUBIC_YARD</summary>  
+<summary>ICE_COST_PER_CUBIC_YARD</summary>  
 
 - **Description**:  
 
@@ -1533,8 +1659,9 @@
 ##
 
 <!--ICE_PER_FOOT-->
+<a id="ice_per_foot"></a>
 <details>
-<summary id="ice_per_foot">ICE_PER_FOOT</summary>  
+<summary>ICE_PER_FOOT</summary>  
 
 - **Description**:  
 
@@ -1582,8 +1709,9 @@
 ##
 
 <!--MAX_SECTION_HEIGHT-->
+<a id="max_section_height"></a>
 <details>
-<summary id="max_section_height">MAX_SECTION_HEIGHT</summary>  
+<summary>MAX_SECTION_HEIGHT</summary>  
 
 - **Description**:  
 
@@ -1627,8 +1755,9 @@
 ##
 
 <!--MAX_WALL_LENGTH-->
+<a id="max_wall_length"></a>
 <details>
-<summary id="max_wall_length">MAX_WALL_LENGTH</summary>  
+<summary>MAX_WALL_LENGTH</summary>  
 
 - **Description**:  
 
@@ -1671,8 +1800,9 @@
 ##
 
 <!--MAX_WALL_PROFILE_SECTIONS-->
+<a id="max_wall_profile_sections"></a>
 <details>
-<summary id="max_wall_profile_sections">MAX_WALL_PROFILE_SECTIONS</summary>  
+<summary>MAX_WALL_PROFILE_SECTIONS</summary>  
 
 - **Description**:  
 
@@ -1710,18 +1840,21 @@
 </details>
 <!--/MAX_WALL_PROFILE_SECTIONS-->
 
-<br>
+##
 
-🌐 *[Wall Construction Overview](Wall-Construction-Overview)*
+[*Return to Top*](#)  
+
+[*Wall Construction Overview*](Wall-Construction-Overview)
 
 ---
 
-### *3.6* Concurrency & Performance
+### *3.6* Concurrency and Performance
 <br>
 
 <!--CONCURRENT_SIMULATION_MODE-->
+<a id="concurrent_simulation_mode"></a>
 <details>
-<summary id="concurrent_simulation_mode">CONCURRENT_SIMULATION_MODE</summary>  
+<summary>CONCURRENT_SIMULATION_MODE</summary>  
 
 - **Description**:  
 
@@ -1763,8 +1896,9 @@
 ##
 
 <!--CPU_THREADS-->
+<a id="cpu_threads"></a>
 <details>
-<summary id="cpu_threads">CPU_THREADS</summary>  
+<summary>CPU_THREADS</summary>  
 
 - **Description**:  
 
@@ -1809,8 +1943,9 @@
 ##
 
 <!--MAX_CONCURRENT_NUM_CREWS_MULTIPROCESSING-->
+<a id="max_concurrent_num_crews_multiprocessing"></a>
 <details>
-<summary id="max_concurrent_num_crews_multiprocessing">MAX_CONCURRENT_NUM_CREWS_MULTIPROCESSING</summary>  
+<summary>MAX_CONCURRENT_NUM_CREWS_MULTIPROCESSING</summary>  
 
 - **Description**:  
 
@@ -1875,8 +2010,9 @@
 ##
 
 <!--MAX_CONCURRENT_NUM_CREWS_THREADING-->
+<a id="max_concurrent_num_crews_threading"></a>
 <details>
-<summary id="max_concurrent_num_crews_threading">MAX_CONCURRENT_NUM_CREWS_THREADING</summary>  
+<summary>MAX_CONCURRENT_NUM_CREWS_THREADING</summary>  
 
 - **Description**:  
 
@@ -1929,8 +2065,9 @@
 ##
 
 <!--MAX_SECTIONS_COUNT_CONCURRENT_MULTIPROCESSING-->
+<a id="max_sections_count_concurrent_multiprocessing"></a>
 <details>
-<summary id="max_sections_count_concurrent_multiprocessing">MAX_SECTIONS_COUNT_CONCURRENT_MULTIPROCESSING</summary>  
+<summary>MAX_SECTIONS_COUNT_CONCURRENT_MULTIPROCESSING</summary>  
 
 - **Description**:  
 
@@ -1985,8 +2122,9 @@
 ##
 
 <!--MAX_SECTIONS_COUNT_CONCURRENT_THREADING-->
+<a id="max_sections_count_concurrent_threading"></a>
 <details>
-<summary id="max_sections_count_concurrent_threading">MAX_SECTIONS_COUNT_CONCURRENT_THREADING</summary>  
+<summary>MAX_SECTIONS_COUNT_CONCURRENT_THREADING</summary>  
 
 - **Description**:  
 
@@ -2040,8 +2178,9 @@
 ##
 
 <!--MAX_SECTIONS_COUNT_FULL_RANGE_CACHING-->
+<a id="max_sections_count_full_range_caching"></a>
 <details>
-<summary id="max_sections_count_full_range_caching">MAX_SECTIONS_COUNT_FULL_RANGE_CACHING</summary>  
+<summary>MAX_SECTIONS_COUNT_FULL_RANGE_CACHING</summary>  
 
 - **Description**:  
 
@@ -2089,8 +2228,9 @@
 ##
 
 <!--MAX_SECTIONS_COUNT_SYNCHRONOUS_RESPONSE-->
+<a id="max_sections_count_synchronous_response"></a>
 <details>
-<summary id="max_sections_count_synchronous_response">MAX_SECTIONS_COUNT_SYNCHRONOUS_RESPONSE</summary>  
+<summary>MAX_SECTIONS_COUNT_SYNCHRONOUS_RESPONSE</summary>  
 
 - **Description**:  
 
@@ -2139,8 +2279,9 @@
 ##
 
 <!--SECTION_COMPLETION_GRACE_PERIOD_MULTIPROCESSING-->
+<a id="section_completion_grace_period_multiprocessing"></a>
 <details>
-<summary id="section_completion_grace_period_multiprocessing">SECTION_COMPLETION_GRACE_PERIOD_MULTIPROCESSING</summary>  
+<summary>SECTION_COMPLETION_GRACE_PERIOD_MULTIPROCESSING</summary>  
 
 - **Description**:  
 
@@ -2186,8 +2327,9 @@
 ##
 
 <!--SECTION_COMPLETION_GRACE_PERIOD_THREADING-->
-<details open>
-<summary id="section_completion_grace_period_threading">SECTION_COMPLETION_GRACE_PERIOD_THREADING</summary>  
+<a id="section_completion_grace_period_threading"></a>
+<details>
+<summary>SECTION_COMPLETION_GRACE_PERIOD_THREADING</summary>  
 
 - **Description**:  
 
@@ -2233,8 +2375,9 @@
 ##
 
 <!--VERBOSE_MULTIPROCESSING_LOGGING-->
-<details open>
-<summary id="verbose_multiprocessing_logging">VERBOSE_MULTIPROCESSING_LOGGING</summary>  
+<a id="verbose_multiprocessing_logging"></a>
+<details>
+<summary>VERBOSE_MULTIPROCESSING_LOGGING</summary>  
 
 - **Description**:  
 
@@ -2281,9 +2424,11 @@
 </details>
 <!--/VERBOSE_MULTIPROCESSING_LOGGING-->
 
-<br>
+##
 
-🌐 *[Concurrent Simulation Modes - Multiprocessing / Threading](Concurrent-Simulation-Modes)*
+[*Return to Top*](#)  
+
+[*Concurrent Simulation Modes - Multiprocessing / Threading*](Concurrent-Simulation-Modes)
 
 ---
 
@@ -2291,8 +2436,9 @@
 <br>
 
 <!--ACTIVE_TESTING-->
-<details open>
-<summary id="active_testing">ACTIVE_TESTING</summary>
+<a id="active_testing"></a>
+<details>
+<summary>ACTIVE_TESTING</summary>
 
 - **Description**:  
 
@@ -2360,8 +2506,9 @@
 ##
 
 <!--SEND_EXPECTED_TEST_SUITE_ERRORS_TO_CELERY-->
-<details open>
-<summary id="send_expected_test_suite_errors_to_celery">SEND_EXPECTED_TEST_SUITE_ERRORS_TO_CELERY</summary>
+<a id="send_expected_test_suite_errors_to_celery"></a>
+<details>
+<summary>SEND_EXPECTED_TEST_SUITE_ERRORS_TO_CELERY</summary>
 
 - **Description**:  
 
@@ -2412,8 +2559,9 @@
 ##
 
 <!--TEST_LOGGING_LEVEL-->
-<details open>
-<summary id="test_logging_level">TEST_LOGGING_LEVEL</summary>
+<a id="test_logging_level"></a>
+<details>
+<summary>TEST_LOGGING_LEVEL</summary>
 
 - **Description**:  
 
@@ -2485,8 +2633,9 @@
 ##
 
 <!--TEST_SUITE_FILE_LOGGING_ENABLED-->
-<details open>
-<summary id="test_suite_file_logging_enabled">TEST_SUITE_FILE_LOGGING_ENABLED</summary>  
+<a id="test_suite_file_logging_enabled"></a>
+<details>
+<summary>TEST_SUITE_FILE_LOGGING_ENABLED</summary>  
 
 - **Description**:  
 
@@ -2519,110 +2668,240 @@
 </details>
 <!--/TEST_SUITE_FILE_LOGGING_ENABLED-->
 
-<br>
+##
 
-🌐 *[Test Suite](Test-Suite)*
+[*Return to Top*](#)  
+
+[*Test Suite*](Test-Suite)
 
 ---
 
-### *3.8* Development Environment-Specific Variables
+### *3.8* Logging Configuration
 <br>
 
-<!--APP_USER_ID, APP_GROUP_ID, APP_GROUP_NAME-->
-<details open>
-<summary id="linux_permission_vars">APP_USER_ID, APP_GROUP_ID, APP_GROUP_NAME</summary>  
+<!--BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS-->
+<a id="build_sim_logs_archive_retention_days"></a>
+<details>
+<summary>BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS</summary>  
 
 - **Description**:  
 
-  The environment variables `APP_USER_ID`, `APP_GROUP_ID`, and `APP_GROUP_NAME` are used to define the **user and group settings** for the **Celery Worker 1** and **Celery Beat** containers in **development mode**. They ensure that processes inside these containers run with the correct **non-root user permissions**, allowing proper access to logs and shared resources.  
-
-  ⚠️ *The permission policies described in this section are **Linux-specific** and do not apply to **Windows deployments**.*  
+  Specifies the **number of days** archived build simulation logs are **retained** before being automatically deleted.
 
 - **Usage**:  
-  - **Defined in**: `Dockerfile.dev`
 
-- **Loaded from**:
-  - **Demo**: *(Not used)*
-  - **Development**: `the_wall_api_dev.env`
-  - **Production v1, v2**: *(Not used)*
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-- **Behavior**:
+  - **Loaded from**:
+    - **Demo**: `settings.py` *(defaults to `7`)*
+    - **Development**: `the_wall_api_dev.env`
+    - **Production v1, v2**: `the_wall_api_prod.env`
 
-  1. The [`docker-compose-dev+migrations.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/docker-compose-dev%2Bmigrations.sh) script **loads** the values of `APP_USER_ID`, `APP_GROUP_ID`, and `APP_GROUP_NAME` from `the_wall_api_dev.env` and **exports** them as environment variables.  
-      
-      ℹ️ [*(Script information)*](Script-Docker-Compose-Dev-Migrations)  
-      <br>
+  - **Behavior**:
+    - Used in the **Celery Archive Cleanup Task** to trigger automated deletion of archived logs.
 
-  2. The exported values are **passed as build arguments** in `docker-compose-dev.yml`:  
-      - Ensuring that they are available during the container build process at runtime.  
-
-        ```yaml
-        build:
-          args:
-            APP_USER_ID: ${APP_USER_ID:-5678}
-            APP_GROUP_ID: ${APP_GROUP_ID:-5678}
-            APP_GROUP_NAME: ${APP_GROUP_NAME:-wall_app_group}
-        ```
-        - *The **default values** (`5678`, `wall_app_group`) are used if the variables are not properly exported in p.1.*  
-        <br>
-
-  3. The passed **build arguments** are used inside `Dockerfile.dev` to define a **system user and group** inside the container:
-      - **Passed as** *`ARG`* **values** during the build phase:
-        
-        ```dockerfile
-        ARG APP_USER_ID
-        ARG APP_GROUP_ID
-        ARG APP_GROUP_NAME
-        ```
-
-      - **Used to create a dedicated user and group inside the container**:
-
-        ```dockerfile
-        RUN groupadd --gid ${APP_GROUP_ID} ${APP_GROUP_NAME} && \
-        adduser --uid ${APP_USER_ID} --gid ${APP_GROUP_ID} --disabled-login --gecos "" appuser
-        ```
-
-      - Ensuring that:
-        - **Celery Worker 1** runs under the correct user and retains the necessary **read/write access** to the **host-mounted logs folder**.
-        - **New log files created by Celery Worker 1 inherit the correct group ownership**, allowing both the containerized service and the host system to access them.  
-        <br>
-
-   4. The **Celery Beat schedule** is stored in a dedicated **Docker volume**, where group ownership ensures it remains accessible to the containerized process.  
-   <br>
-   
-- **Dependencies**:   
-
-  - [`LOGS_DIR_NAME`](#logs_dir_name) → Defines the **host-mounted folder** where logs are stored.  
-  <br>
+  - **Dependencies**:
+    - Logs exceeding this retention period are removed from the **simulations log archive folder** ([BUILD_SIM_LOGS_ARCHIVE_DIR](#build_sim_logs_archive_dir)) to free up storage.  
+    <br>
 
 - **Current Setup in Different Environments**:
 
-  | Environment | APP_USER_ID | APP_GROUP_ID |   APP_GROUP_NAME   |
-  | ----------- | :---------: | :----------: | :----------------: |
-  | `demo`      | *Not used*  |  *Not used*  |     *Not used*     |
-  | `dev`       |  *`5678`*   |   *`5678`*   | *`wall_app_group`* |
-  | `prod_v1`   | *Not used*  |  *Not used*  |     *Not used*     |
-  | `prod_v2`   | *Not used*  |  *Not used*  |     *Not used*     |
+  | Environment | BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS Value |
+  | ----------- | :-----------------------------------------: |
+  | `demo`      |                    *`7`*                    |
+  | `dev`       |                    *`7`*                    |
+  | `prod_v1`   |                   *`14`*                    |
+  | `prod_v2`   |                   *`14`*                    |
 
 ##
 
 - **Additional Details**:
-
-  - The **group** defined by `APP_GROUP_ID` and `APP_GROUP_NAME` ensures that both **Celery Worker 1 (inside the container)** and **the application running on the host** can write logs to the **host-mounted logs folder** without permission conflicts.
-
-  - This setup ensures that **files created by either process remain accessible to both**, preventing ownership mismatches when sharing data between the host and container.
-
-  - This approach is specific to **Linux**, as **Windows handles mounted folder permissions differently**.  
+  - Ensures compliance with **storage policies** while preserving recent logs for debugging and audits.  
   <br>
 
 </details>
-<!--/APP_USER_ID, APP_GROUP_ID, APP_GROUP_NAME-->
+<!--/BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS-->
+
+##
+
+<!--BUILD_SIM_LOGS_ARCHIVE_DIR-->
+<a id="build_sim_logs_archive_dir"></a>
+<details>
+<summary>BUILD_SIM_LOGS_ARCHIVE_DIR</summary>  
+
+- **Description**:  
+
+  Defines the **folder path** where **archived build simulation logs** are stored.
+
+- **Usage**:  
+  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+
+  - **Loaded from**:
+    - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
+
+  - **Behavior**:
+    - The **scheduled Celery Archive Task** moves old archived build simulation logs to this folder.
+
+  - **Dependencies**:
+    - The archive task archives logs in the [`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir) and moves them to the archive location, where they are retained based on [`BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS`](#build_sim_logs_archive_retention_days).  
+    - The `logs` folder, defined by [`LOGS_DIR_NAME`](#logs_dir_name), serves as the root folder.  
+    <br>
+
+- **Current Setup in Different Environments**:
+
+  | Environment | BUILD_SIM_LOGS_ARCHIVE_DIR Value |
+  | ----------- | :------------------------------: |
+  | `demo`      |           *`archive`*            |
+  | `dev`       |           *`archive`*            |
+  | `prod_v1`   |           *`archive`*            |
+  | `prod_v2`   |           *`archive`*            |
+
+##  
+
+- **Additional Details**:  
+
+    - Log files in this folder are **compressed** using ***gzip*** to reduce storage usage while keeping them accessible for debugging.  
+  <br>
+
+</details>
+<!--/BUILD_SIM_LOGS_ARCHIVE_DIR-->
+
+##
+
+<!--BUILD_SIM_LOGS_DIR-->
+<a id="build_sim_logs_dir"></a>
+<details>
+<summary>BUILD_SIM_LOGS_DIR</summary>  
+
+- **Description**:  
+
+  Defines the **folder path** where **build simulation logs** are stored.
+
+- **Usage**:  
+
+  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+
+  - **Loaded from**:
+    - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
+
+  - **Behavior**:
+    - Build simulation logs are **generated and stored** in this folder.
+
+
+  - **Dependencies**:
+    - The **scheduled Celery Archive Task** scans this folder and moves logs older than [`BUILD_SIM_LOGS_RETENTION_DAYS`](#build_sim_logs_retention_days) to [`BUILD_SIM_LOGS_ARCHIVE_DIR`](#build_sim_logs_archive_dir).  
+    - The `logs` folder, defined by [`LOGS_DIR_NAME`](#logs_dir_name), serves as the root folder.  
+    <br>
+
+- **Current Setup in Different Environments**:
+
+  | Environment | BUILD_SIM_LOGS_DIR Value |
+  | ----------- | ------------------------ |
+  | `demo`      | *`build_simulations`*    |
+  | `dev`       | *`build_simulations`*    |
+  | `prod_v1`   | *`build_simulations`*    |
+  | `prod_v2`   | *`build_simulations`*    |
+
+##  
+
+- **Additional Details**:  
+
+    - Each log file records timestamps, completed sections, and crew release events.  
+  <br>
+
+</details>
+<!--/BUILD_SIM_LOGS_DIR-->
+
+##
+
+<!--BUILD_SIM_LOGS_RETENTION_DAYS-->
+<a id="build_sim_logs_retention_days"></a>
+<details>
+<summary>BUILD_SIM_LOGS_RETENTION_DAYS</summary>  
+
+- **Description**:  
+
+  Specifies the **number of days** build simulation logs are **retained** before being archived.
+
+- **Usage**:  
+
+  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+
+  - **Loaded from**:
+    - **Demo**: `settings.py`
+    - **Development**: `the_wall_api_dev.env`
+    - **Production v1, v2**: `the_wall_api_prod.env`
+
+  - **Behavior**:
+    - Build simulation logs are stored for the duration of this retention period.
+
+  - **Dependencies**:
+    - Any logs that have exceeded the retention period are archived by the **scheduled Celery Archive Task** and moved from [`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir) to [`BUILD_SIM_LOGS_ARCHIVE_DIR`](#build_sim_logs_archive_dir).  
+    <br>
+
+- **Current Setup in Different Environments**:
+
+  | Environment | BUILD_SIM_LOGS_RETENTION_DAYS Value |
+  | ----------- | :---------------------------------: |
+  | `demo`      |                *`1`*                |
+  | `dev`       |                *`1`*                |
+  | `prod_v1`   |                *`7`*                |
+  | `prod_v2`   |                *`7`*                |
+
+##  
+
+- **Additional Details**:  
+
+  - Logs in ***`dev`*** are retained for a shorter period (*`1 day`*) to minimize storage usage while ensuring fresh logs for debugging, whereas in ***`prod_v1,2`***, they are kept longer (*`7 days`*) to maintain a **longer audit trail** for deeper analysis and operational monitoring, balancing storage constraints across environments.  
+  <br>
+
+</details>
+<!--/BUILD_SIM_LOGS_RETENTION_DAYS-->
+
+##
+
+<!--ERROR_LOGS_DIR-->
+<a id="error_logs_dir"></a>
+<details>
+<summary>ERROR_LOGS_DIR</summary>  
+
+- **Description**:  
+
+  Defines the **folder path** where application error logs are stored.
+
+- **Usage**:  
+
+  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+
+  - **Loaded from**:
+    - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
+
+  - **Behavior**:
+    - The **logging system** dynamically writes error logs to categorized subfolders of this folder.
+
+  - **Dependencies**:
+    - The `logs` folder, defined by [`LOGS_DIR_NAME`](#logs_dir_name), serves as the root folder.  
+    <br>
+
+- **Current Setup in Different Environments**:
+
+  | Environment | ERROR_LOGS_DIR Value |
+  | ----------- | :------------------: |
+  | `demo`      |      *`errors`*      |
+  | `dev`       |      *`errors`*      |
+  | `prod_v1`   |      *`errors`*      |
+  | `prod_v2`   |      *`errors`*      |
+  <br>
+
+</details>
+<!--/ERROR_LOGS_DIR-->
 
 ##
 
 <!--LOGS_DIR_NAME-->
-<details open>
-<summary id="logs_dir_name">LOGS_DIR_NAME</summary>
+<a id="logs_dir_name"></a>
+<details>
+<summary>LOGS_DIR_NAME</summary>
 
 - **Description**:  
 
@@ -2718,230 +2997,12 @@
 </details>
 <!--/LOGS_DIR_NAME-->
 
-<br>
-
----
-
-### *3.9* Logging Configuration
-<br>
-
-<!--BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS-->
-<details open>
-<summary id="build_sim_logs_archive_retention_days">BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS</summary>  
-
-- **Description**:  
-
-  Specifies the **number of days** archived build simulation logs are **retained** before being automatically deleted.
-
-- **Usage**:  
-
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
-
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `7`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
-
-  - **Behavior**:
-    - Used in the **Celery Archive Cleanup Task** to trigger automated deletion of archived logs.
-
-  - **Dependencies**:
-    - Logs exceeding this retention period are removed from the **simulations log archive folder** ([BUILD_SIM_LOGS_ARCHIVE_DIR](#build_sim_logs_archive_dir)) to free up storage.  
-    <br>
-
-- **Current Setup in Different Environments**:
-
-  | Environment | BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS Value |
-  | ----------- | :-----------------------------------------: |
-  | `demo`      |                    *`7`*                    |
-  | `dev`       |                    *`7`*                    |
-  | `prod_v1`   |                   *`14`*                    |
-  | `prod_v2`   |                   *`14`*                    |
-
-##
-
-- **Additional Details**:
-  - Ensures compliance with **storage policies** while preserving recent logs for debugging and audits.  
-  <br>
-
-</details>
-<!--/BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS-->
-
-##
-
-<!--BUILD_SIM_LOGS_ARCHIVE_DIR-->
-<details open>
-<summary id="build_sim_logs_archive_dir">BUILD_SIM_LOGS_ARCHIVE_DIR</summary>  
-
-- **Description**:  
-
-  Defines the **folder path** where **archived build simulation logs** are stored.
-
-- **Usage**:  
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
-
-  - **Loaded from**:
-    - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
-
-  - **Behavior**:
-    - The **scheduled Celery Archive Task** moves old archived build simulation logs to this folder.
-
-  - **Dependencies**:
-    - The archive task archives logs in the [`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir) and moves them to the archive location, where they are retained based on [`BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS`](#build_sim_logs_archive_retention_days).  
-    - The `logs` folder, defined by [`LOGS_DIR_NAME`](#logs_dir_name), serves as the root folder.  
-    <br>
-
-- **Current Setup in Different Environments**:
-
-  | Environment | BUILD_SIM_LOGS_ARCHIVE_DIR Value |
-  | ----------- | :------------------------------: |
-  | `demo`      |           *`archive`*            |
-  | `dev`       |           *`archive`*            |
-  | `prod_v1`   |           *`archive`*            |
-  | `prod_v2`   |           *`archive`*            |
-
-##  
-
-- **Additional Details**:  
-
-    - Log files in this folder are **compressed** using ***gzip*** to reduce storage usage while keeping them accessible for debugging.  
-  <br>
-
-</details>
-<!--/BUILD_SIM_LOGS_ARCHIVE_DIR-->
-
-##
-
-<!--BUILD_SIM_LOGS_DIR-->
-<details open>
-<summary id="build_sim_logs_dir">BUILD_SIM_LOGS_DIR</summary>  
-
-- **Description**:  
-
-  Defines the **folder path** where **build simulation logs** are stored.
-
-- **Usage**:  
-
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
-
-  - **Loaded from**:
-    - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
-
-  - **Behavior**:
-    - Build simulation logs are **generated and stored** in this folder.
-
-
-  - **Dependencies**:
-    - The **scheduled Celery Archive Task** scans this folder and moves logs older than [`BUILD_SIM_LOGS_RETENTION_DAYS`](#build_sim_logs_retention_days) to [`BUILD_SIM_LOGS_ARCHIVE_DIR`](#build_sim_logs_archive_dir).  
-    - The `logs` folder, defined by [`LOGS_DIR_NAME`](#logs_dir_name), serves as the root folder.  
-    <br>
-
-- **Current Setup in Different Environments**:
-
-  | Environment | BUILD_SIM_LOGS_DIR Value |
-  | ----------- | ------------------------ |
-  | `demo`      | *`build_simulations`*    |
-  | `dev`       | *`build_simulations`*    |
-  | `prod_v1`   | *`build_simulations`*    |
-  | `prod_v2`   | *`build_simulations`*    |
-
-##  
-
-- **Additional Details**:  
-
-    - Each log file records timestamps, completed sections, and crew release events.  
-  <br>
-
-</details>
-<!--/BUILD_SIM_LOGS_DIR-->
-
-##
-
-<!--BUILD_SIM_LOGS_RETENTION_DAYS-->
-<details open>
-<summary id="build_sim_logs_retention_days">BUILD_SIM_LOGS_RETENTION_DAYS</summary>  
-
-- **Description**:  
-
-  Specifies the **number of days** build simulation logs are **retained** before being archived.
-
-- **Usage**:  
-
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
-
-  - **Loaded from**:
-    - **Demo**: `settings.py`
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
-
-  - **Behavior**:
-    - Build simulation logs are stored for the duration of this retention period.
-
-  - **Dependencies**:
-    - Any logs that have exceeded the retention period are archived by the **scheduled Celery Archive Task** and moved from [`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir) to [`BUILD_SIM_LOGS_ARCHIVE_DIR`](#build_sim_logs_archive_dir).  
-    <br>
-
-- **Current Setup in Different Environments**:
-
-  | Environment | BUILD_SIM_LOGS_RETENTION_DAYS Value |
-  | ----------- | :---------------------------------: |
-  | `demo`      |                *`1`*                |
-  | `dev`       |                *`1`*                |
-  | `prod_v1`   |                *`7`*                |
-  | `prod_v2`   |                *`7`*                |
-
-##  
-
-- **Additional Details**:  
-
-  - Logs in ***`dev`*** are retained for a shorter period (*`1 day`*) to minimize storage usage while ensuring fresh logs for debugging, whereas in ***`prod_v1,2`***, they are kept longer (*`7 days`*) to maintain a **longer audit trail** for deeper analysis and operational monitoring, balancing storage constraints across environments.  
-  <br>
-
-</details>
-<!--/BUILD_SIM_LOGS_RETENTION_DAYS-->
-
-##
-
-<!--ERROR_LOGS_DIR-->
-<details open>
-<summary id="error_logs_dir">ERROR_LOGS_DIR</summary>  
-
-- **Description**:  
-
-  Defines the **folder path** where application error logs are stored.
-
-- **Usage**:  
-
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
-
-  - **Loaded from**:
-    - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
-
-  - **Behavior**:
-    - The **logging system** dynamically writes error logs to categorized subfolders of this folder.
-
-  - **Dependencies**:
-    - The `logs` folder, defined by [`LOGS_DIR_NAME`](#logs_dir_name), serves as the root folder.  
-    <br>
-
-- **Current Setup in Different Environments**:
-
-  | Environment | ERROR_LOGS_DIR Value |
-  | ----------- | :------------------: |
-  | `demo`      |      *`errors`*      |
-  | `dev`       |      *`errors`*      |
-  | `prod_v1`   |      *`errors`*      |
-  | `prod_v2`   |      *`errors`*      |
-  <br>
-
-</details>
-<!--/ERROR_LOGS_DIR-->
-
 ##
 
 <!--TEST_SUITE_LOGS_DIR-->
-<details open>
-<summary id="test_suite_logs_dir">TEST_SUITE_LOGS_DIR</summary>  
+<a id="test_suite_logs_dir"></a>
+<details>
+<summary>TEST_SUITE_LOGS_DIR</summary>  
 
 - **Description**:  
 
@@ -2979,8 +3040,9 @@
 ##
 
 <!--TEST_SUITE_LOGS_FILE-->
-<details open>
-<summary id="test_suite_logs_file">TEST_SUITE_LOGS_FILE</summary>  
+<a id="test_suite_logs_file"></a>
+<details>
+<summary>TEST_SUITE_LOGS_FILE</summary>  
 
 - **Description**:  
 
@@ -3014,9 +3076,107 @@
 </details>
 <!--/TEST_SUITE_LOGS_FILE-->
 
+##
+
+[*Return to Top*](#)  
+
+[*Logging Details*](Logging-Details)
+
+---
+
+### *3.9* Linux DEV Environment-Specific Variables
 <br>
 
-🌐 *[Logging Details](Logging-Details)*
+<!--APP_USER_ID, APP_GROUP_ID, APP_GROUP_NAME-->
+<a id="linux_permission_vars"></a>
+<details>
+<summary>APP_USER_ID, APP_GROUP_ID, APP_GROUP_NAME</summary>  
+
+- **Description**:  
+
+  The environment variables `APP_USER_ID`, `APP_GROUP_ID`, and `APP_GROUP_NAME` are used to define the **user and group settings** for the **Celery Worker 1** and **Celery Beat** containers in **development mode**. They ensure that processes inside these containers run with the correct **non-root user permissions**, allowing proper access to logs and shared resources.  
+
+  ⚠️ *The permission policies described in this section are **Linux-specific** and do not apply to **Windows deployments**.*  
+
+- **Usage**:  
+  - **Defined in**: `Dockerfile.dev`
+
+- **Loaded from**:
+  - **Demo**: *(Not used)*
+  - **Development**: `the_wall_api_dev.env`
+  - **Production v1, v2**: *(Not used)*
+
+- **Behavior**:
+
+  1. The [`docker-compose-dev+migrations.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/docker-compose-dev%2Bmigrations.sh) script **loads** the values of `APP_USER_ID`, `APP_GROUP_ID`, and `APP_GROUP_NAME` from `the_wall_api_dev.env` and **exports** them as environment variables.  
+      
+      ℹ️ [*(Script information)*](Script-Docker-Compose-Dev-Migrations)  
+      <br>
+
+  2. The exported values are **passed as build arguments** in `docker-compose-dev.yml`:  
+      - Ensuring that they are available during the container build process at runtime.  
+
+        ```yaml
+        build:
+          args:
+            APP_USER_ID: ${APP_USER_ID:-5678}
+            APP_GROUP_ID: ${APP_GROUP_ID:-5678}
+            APP_GROUP_NAME: ${APP_GROUP_NAME:-wall_app_group}
+        ```
+        - *The **default values** (`5678`, `wall_app_group`) are used if the variables are not properly exported in p.1.*  
+        <br>
+
+  3. The passed **build arguments** are used inside `Dockerfile.dev` to define a **system user and group** inside the container:
+      - **Passed as** *`ARG`* **values** during the build phase:
+        
+        ```dockerfile
+        ARG APP_USER_ID
+        ARG APP_GROUP_ID
+        ARG APP_GROUP_NAME
+        ```
+
+      - **Used to create a dedicated user and group inside the container**:
+
+        ```dockerfile
+        RUN groupadd --gid ${APP_GROUP_ID} ${APP_GROUP_NAME} && \
+        adduser --uid ${APP_USER_ID} --gid ${APP_GROUP_ID} --disabled-login --gecos "" appuser
+        ```
+
+      - Ensuring that:
+        - **Celery Worker 1** runs under the correct user and retains the necessary **read/write access** to the **host-mounted logs folder**.
+        - **New log files created by Celery Worker 1 inherit the correct group ownership**, allowing both the containerized service and the host system to access them.  
+        <br>
+
+   4. The **Celery Beat schedule** is stored in a dedicated **Docker volume**, where group ownership ensures it remains accessible to the containerized process.  
+   <br>
+   
+- **Dependencies**:   
+
+  - [`LOGS_DIR_NAME`](#logs_dir_name) → Defines the **host-mounted folder** where logs are stored.  
+  <br>
+
+- **Current Setup in Different Environments**:
+
+  | Environment | APP_USER_ID | APP_GROUP_ID |   APP_GROUP_NAME   |
+  | ----------- | :---------: | :----------: | :----------------: |
+  | `demo`      | *Not used*  |  *Not used*  |     *Not used*     |
+  | `dev`       |  *`5678`*   |   *`5678`*   | *`wall_app_group`* |
+  | `prod_v1`   | *Not used*  |  *Not used*  |     *Not used*     |
+  | `prod_v2`   | *Not used*  |  *Not used*  |     *Not used*     |
+
+##
+
+- **Additional Details**:
+
+  - The **group** defined by `APP_GROUP_ID` and `APP_GROUP_NAME` ensures that both **Celery Worker 1 (inside the container)** and **the application running on the host** can write logs to the **host-mounted logs folder** without permission conflicts.
+
+  - This setup ensures that **files created by either process remain accessible to both**, preventing ownership mismatches when sharing data between the host and container.
+
+  - This approach is specific to **Linux**, as **Windows handles mounted folder permissions differently**.  
+  <br>
+
+</details>
+<!--/APP_USER_ID, APP_GROUP_ID, APP_GROUP_NAME-->
 
 <br>
 

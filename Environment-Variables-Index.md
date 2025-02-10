@@ -11,7 +11,8 @@
 3. [Complete Index of Environment Variables](#3-complete-index-of-environment-variables)  
    <details>
    <summary>3.1 <a href="#31-general-application-settings">General Application Settings</a></summary>
-   <span>&#8195;&#8195;</span><a href="#allowed_hosts">ALLOWED_HOSTS</a>
+
+   [ALLOWED_HOST](#allowed_hosts)
    </details>
 <br>
 

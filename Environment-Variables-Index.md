@@ -12,7 +12,7 @@
    <details>
    <summary>3.1 <a href="#31-general-application-settings">General Application Settings</a></summary>
 
-   [ALLOWED_HOST](#allowed_hosts)
+   [ALLOWED_HOST](#debug)
    </details>
 <br>
 

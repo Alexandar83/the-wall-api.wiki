@@ -24,7 +24,7 @@
    </details>
 
    <details>
-   <summary>3.2 <a href="#32-database-configuration">Database Configuration</a></summary>
+   <summary>3.2 <a href="#32-postgresql-database-configuration">PostgreSQL Database Configuration</a></summary>
    <span>&#8195;&#8195;&#8195;</span><a href="#db_connect_timeout">DB_CONNECT_TIMEOUT</a><br>
    <span>&#8195;&#8195;&#8195;</span><a href="#db_engine">DB_ENGINE</a><br>
    <span>&#8195;&#8195;&#8195;</span><a href="#db_host">DB_HOST</a><br>
@@ -36,7 +36,7 @@
    </details>
 
    <details>
-   <summary>3.3 <a href="#33-caching-and-message-queue-configuration">Caching and Message Queue Configuration</a></summary>
+   <summary>3.3 <a href="#33-redis-caching-and-message-queue-configuration">Redis Caching and Message Queue Configuration</a></summary>
    <span>&#8195;&#8195;&#8195;</span><a href="#redis_cache_transient_data_timeout">REDIS_CACHE_TRANSIENT_DATA_TIMEOUT</a><br>
    <span>&#8195;&#8195;&#8195;</span><a href="#redis_db_number">REDIS_DB_NUMBER</a><br>
    <span>&#8195;&#8195;&#8195;</span><a href="#redis_db_number_celery">REDIS_DB_NUMBER_CELERY</a><br>
@@ -47,7 +47,7 @@
    </details>
 
    <details>
-   <summary>3.4 <a href="#34-task-processing-configuration">Task Processing Configuration</a></summary>
+   <summary>3.4 <a href="#34-celery-task-processing-configuration">Celery Task Processing Configuration</a></summary>
    <span>&#8195;&#8195;&#8195;</span><a href="#celery_broker_url">CELERY_BROKER_URL</a><br>
    <span>&#8195;&#8195;&#8195;</span><a href="#celery_result_backend">CELERY_RESULT_BACKEND</a><br>
    <span>&#8195;&#8195;&#8195;</span><a href="#celery_result_expires">CELERY_RESULT_EXPIRES</a><br>
@@ -101,7 +101,7 @@
    </details>
 
    <details>
-   <summary>3.9 <a href="#39-linux-dev-environment-specific-variables">Linux Dev Environment-Specific Variables</a></summary>
+   <summary>3.9 <a href="#39-linux-development-configuration-variables">Linux Development Configuration Variables</a></summary>
    <span>&#8195;&#8195;&#8195;</span><a href="#linux_permission_vars">APP_USER_ID, APP_GROUP_ID, APP_GROUP_NAME</a>
    </details>
 <br>
@@ -452,7 +452,7 @@
 
 ---
 
-### *3.2* Database Configuration
+### *3.2* PostgreSQL Database Configuration
 <br>
 
 <!--DB_CONNECT_TIMEOUT-->
@@ -913,7 +913,7 @@
 
 ---
 
-### *3.3* Caching and Message Queue Configuration
+### *3.3* Redis Caching and Message Queue Configuration
 <br>
 
 <!--REDIS_CACHE_TRANSIENT_DATA_TIMEOUT-->
@@ -1306,7 +1306,7 @@
 
 ---
 
-### *3.4* Task Processing Configuration
+### *3.4* Celery Task Processing Configuration
 <br>
 
 <!--CELERY_BROKER_URL-->
@@ -3084,7 +3084,7 @@
 
 ---
 
-### *3.9* Linux DEV Environment-Specific Variables
+### *3.9* Linux Development Configuration Variables
 <br>
 
 <!--APP_USER_ID, APP_GROUP_ID, APP_GROUP_NAME-->
@@ -3177,8 +3177,6 @@
 
 </details>
 <!--/APP_USER_ID, APP_GROUP_ID, APP_GROUP_NAME-->
-
-<br>
 
 ---
 **Next**:&emsp;&nbsp; [***PostgreSQL - Database Configuration***](PostgreSQL-Database-Configuration)  

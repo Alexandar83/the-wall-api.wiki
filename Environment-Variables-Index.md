@@ -108,10 +108,10 @@
 
 ## *1.* Overview
 - Environment variables are stored in `.env` and `.conf` files inside the `config/envs/` directory.  
+- In some cases, certain variables are defined only in the application code *(e.g., `settings.py`, `env_utils.py`)*.  
 - **Sensitive credentials** (e.g., database passwords) are never hardcoded in the source code but are securely stored in these configuration files.
 - **Example configuration files** (*`*.example`*) are included in the repository for reference.  
 
-🗒️ *In rare cases, certain variables are defined only in the application code (e.g., [REDIS_CACHE_TRANSIENT_DATA_TIMEOUT](#redis_cache_transient_data_timeout)).*  
 <br>
 
 ## *2.* Environment Configuration Files
@@ -158,16 +158,11 @@
 
 - **Description**:  
   
-  Defines a **list of host/domain names** that the Django application will serve.  
-  It is a security measure that prevents HTTP Host header attacks by rejecting requests from untrusted origins.
+  Defines a **list of host/domain names** that the Django application will serve.
 
 - **Usage**:  
 
   - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
-
-    ```python
-    ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
-    ```
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `localhost,127.0.0.1`)*
@@ -201,27 +196,9 @@
 
   - *`127.0.0.1`* is included alongside *`localhost`* in `ALLOWED_HOSTS` to ensure compatibility across operating systems, as some resolve *`localhost`* differently.
 
-  - The wildcard (`*`) can allow all hosts but **is not recommended in production** due to security risks.
+  - The wildcard (`*`) can allow all hosts but **is not recommended in production** due to security risks.  
+  <br>
 
-  - **Example configurations**:
-    - Single domain:  
-
-      ```env
-      ALLOWED_HOSTS=example.com
-      ```
-    - Multiple domains:  
-      ```env
-      ALLOWED_HOSTS=example.com,www.example.com,api.example.com
-      ```
-    - Local development:  
-      ```env
-      ALLOWED_HOSTS=localhost,127.0.0.1
-      ```
-    - Allow all hosts (⚠️ **not recommended** in production):  
-      ```env
-      ALLOWED_HOSTS=*
-      ```
-      <br>
 </details>
 <!--/ALLOWED_HOSTS-->
 
@@ -247,7 +224,6 @@
 
   - **Behavior**:
     - Used to dynamically construct API paths within `api_utils.exposed_endpoints`.
-    - API versioning is **URL-based**, meaning clients must explicitly include the version in their requests, e.g., *`/api/v2/`*.
     - Enables API documentation generation via `drf-spectacular`, ensuring that OpenAPI schemas reflect the current API version.  
     <br>
 
@@ -264,6 +240,7 @@
 
 - **Additional Details**:  
 
+  - API versioning is **URL-based**, meaning clients must explicitly include the version in their requests, e.g., *`/api/v2/`*.
   - The variable allows **seamless upgrades** between API versions while maintaining backward compatibility.
   - If a new API version is introduced, it must be added to the `ALLOWED_VERSIONS` list in `config/settings.py`:  
 
@@ -274,9 +251,9 @@
         'DEFAULT_VERSION': 'v2',
     }
     ```
-  - `DEFAULT_VERSIONING_CLASS`: Specifies how DRF extracts the API version, e.g, *`URLPathVersioning`* requires the version in the request URL - *`/api/v2/`*.  
-  - `DEFAULT_VERSION`: The fallback API version when none is provided.  
-  <br>
+    - `DEFAULT_VERSIONING_CLASS`: Specifies how DRF extracts the API version, e.g, *`URLPathVersioning`* requires the version in the request URL - *`/api/v2/`*.  
+    - `DEFAULT_VERSION`: The fallback API version when none is provided.  
+    <br>
 
 </details>
 <!--/API_VERSION-->
@@ -290,17 +267,11 @@
 
 - **Description**:  
 
-  Controls whether Django runs in **debug mode**.  
-  When set to *`True`*, Django provides detailed error messages and stack traces, useful for development.  
-  When set to *`False`*, Django hides error details and applies stricter security settings.
+  Controls whether Django runs in **debug mode**.
 
 - **Usage**:  
 
   - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
-
-    ```python
-    DEBUG = os.getenv('DEBUG', 'False') == 'True'
-    ```
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `True`)*
@@ -308,10 +279,8 @@
     - **Production v1, v2**: `the_wall_api_prod.env`
 
   - **Behavior**:
-    - Controls:  
-      -Whether Django’s **detailed error pages** are displayed.  
-      -Whether static files are served by Django (`DEBUG`=*`True`* allows this in development).  
-      -Log verbosity: `DEBUG`=*`True`* increases logging details.
+    - When set to *`True`*, Django provides detailed error messages and stack traces, useful for development.  
+    - When set to *`False`*, Django hides error details and applies stricter security settings.  
 
   - **Dependencies**:
     - If `DEBUG`=*`False`*, [`ALLOWED_HOSTS`](#allowed_hosts) **must be set**, or Django raises a **DisallowedHost error**.  
@@ -330,13 +299,8 @@
 
 - **Additional Details**:  
 
-  - In **development environments**, `DEBUG`=*`True`* enables features like:
-    - Displaying detailed error pages with full traceback.
-    - More verbose logging output.
   - In **production environments**, `DEBUG`=*`False`* ensures:
     - Sensitive error details are hidden from users.
-    - Errors are logged instead of displayed.
-    - **Only requests from defined hosts are allowed** ([`ALLOWED_HOSTS`](#allowed_hosts) must be set).
     - Certain security-related settings (e.g., HTTPS-only cookies, XSS protection) are automatically enforced.  
     <br>
 
@@ -382,7 +346,7 @@
 
 - **Additional Details**:  
   - This setting ensures fairness in resource allocation among users.
-  - Administrators may adjust the value depending on server capacity and performance constraints.
+  - The value may be adjusted depending on server capacity and performance constraints.
   - If increased significantly, database query performance should be monitored for potential slowdowns.  
   <br>
 
@@ -411,16 +375,16 @@
     - **Production v2**: `docker-compose-prod-v2.yml`
 
   - **Behavior**:
-    - Used in [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py) to:  
+    - Used in `settings.py` to:  
       - Dynamically determine which `.env` file is loaded using `load_dotenv`, affecting all environment variables.
       - Configure database connections:
         - ***`dev`***, ***`prod_v1`***, and ***`demo`*** modes load credentials from `.env` files.
-        - *`prod_v2`* reads credentials from Docker secrets.
+        - ***`prod_v2`*** reads credentials from Docker secrets.
     - Defines the deployment mode for different environments (***`dev`***, ***`demo`***, ***`prod_v1`***, ***`prod_v2`***) in Docker Compose files.  
     - **Testing**:
       - In the `test_celery_concurrent_tasks.py` embedded Celery worker configuration:
         - Uses **thread-based execution** for ***`dev`*** mode.
-        - Uses **multiprocessing (prefork)** in containerized environments (***`prod_v1`***, ***`prod_v2`***).  
+        - Uses **multiprocessing (prefork)** in containerized environments (***`demo`***, ***`prod_v1`***, ***`prod_v2`***).  
       - In `test_celery_sequential_tasks.py` ***on Linux***:
         - Controls **file permission handling** when Celery workers create log folders.
 
@@ -487,6 +451,9 @@
       ```
 
     - Ensures **fast failure** if the database is unreachable, avoiding unnecessary delays in request processing.
+
+  - **Dependencies**:
+    - Works in combination with [`DB_STATEMENT_TIMEOUT`](#db_statement_timeout), which limits the execution time of SQL queries.  
     <br>
 
 - **Current Setup in Different Environments**:
@@ -504,8 +471,7 @@
 
   - This setting applies **only** to the initial connection attempt and does not impact long-running queries.
   - Can be adjusted to fine-tune connection performance in different environments.  
-  A **lower value** is beneficial in environments where a database outage should be detected quickly.
-  - Works in combination with [`DB_STATEMENT_TIMEOUT`](#db_statement_timeout), which limits the execution time of SQL queries.  
+  A **lower value** is beneficial in environments where a database outage should be detected quickly.  
   <br>
 
 
@@ -521,7 +487,7 @@
 
 - **Description**:  
 
-  Defines the driver responsible for database communication.
+  Defines the **driver** responsible for database communication.
 
 - **Usage**:  
 
@@ -542,11 +508,7 @@
           }
       }
       ```
-    - Controls how Django interacts with the database, influencing:
-      - **Query execution**: Determines the SQL dialect and optimizations used.
-      - **Transaction handling**: Affects features like atomic operations and rollback support.
-      - **Schema management**: Controls migration behavior and database-specific constraints.  
-    <br>
+      <br>
 
 - **Current Setup in Different Environments**:
 
@@ -647,7 +609,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `5432`)*
@@ -674,11 +636,11 @@
 - **Current Setup in Different Environments**:
 
   | Environment | DB_PORT Value |
-  | ----------- | ------------- |
-  | `demo`      | `5432`        |
-  | `dev`       | `5432`        |
-  | `prod_v1`   | `5432`        |
-  | `prod_v2`   | `5432`        |
+  | ----------- | :-----------: |
+  | `demo`      |    `5432`     |
+  | `dev`       |    `5432`     |
+  | `prod_v1`   |    `5432`     |
+  | `prod_v2`   |    `5432`     |
 
 ##
 
@@ -705,7 +667,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `5000`)*
@@ -733,11 +695,11 @@
 - **Current Setup in Different Environments**:
 
   | Environment | DB_STATEMENT_TIMEOUT Value |
-  | ----------- | -------------------------- |
-  | `demo`      | *5000* (ms)                |
-  | `dev`       | *5000* (ms)                |
-  | `prod_v1`   | *5000* (ms)                |
-  | `prod_v2`   | *5000* (ms)                |
+  | ----------- | :------------------------: |
+  | `demo`      |        *5000* (ms)         |
+  | `dev`       |        *5000* (ms)         |
+  | `prod_v1`   |        *5000* (ms)         |
+  | `prod_v2`   |        *5000* (ms)         |
 
 ##
 
@@ -764,7 +726,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `docker-compose-demo.yml` *(postgres service)*, `Dockerfile.demo` *(app and Celery Beat + workers images)*
@@ -790,16 +752,6 @@
   💡 *Refer to the [TODO]() for a visual representation of `POSTGRES_DB` usage.*  
   <br>
 
-- **Current Setup in Different Environments**:
-
-  | Environment | POSTGRES_DB Value |
-  | ----------- | ----------------- |
-  | `demo`      | *`db_name_prod`*  |
-  | `dev`       | *`db_name_dev`*   |
-  | `prod_v1`   | *`db_name_prod`*  |
-  | `prod_v2`   | *`db_name_prod`*  |
-  <br>
-
 </details>
 <!--/POSTGRES_DB-->
 
@@ -816,7 +768,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `docker-compose-demo.yml` *(postgres service)*, `Dockerfile.demo` *(app and Celery Beat + workers images)*
@@ -842,16 +794,6 @@
   💡 *Refer to the [TODO]() for a visual representation of `POSTGRES_PASSWORD` usage.*  
   <br>
 
-- **Current Setup in Different Environments**:
-
-  | Environment | POSTGRES_PASSWORD Value |
-  | ----------- | ----------------------- |
-  | `demo`      | *`db_password_prod`*    |
-  | `dev`       | *`db_password_dev`*     |
-  | `prod_v1`   | *`db_password_prod`*    |
-  | `prod_v2`   | *`db_password_prod`*    |
-  <br>
-
 </details>
 <!--/POSTGRES_PASSWORD-->
 
@@ -868,7 +810,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `docker-compose-demo.yml` *(postgres service)*, `Dockerfile.demo` *(app and Celery Beat + workers images)*
@@ -891,16 +833,6 @@
       ```
       <br>
   💡 *Refer to the [TODO]() for a visual representation of `POSTGRES_USER` usage.*  
-  <br>
-
-- **Current Setup in Different Environments**:
-
-  | Environment | POSTGRES_USER Value |
-  | ----------- | ------------------- |
-  | `demo`      | *`db_user_prod`*    |
-  | `dev`       | *`db_user_dev`*     |
-  | `prod_v1`   | *`db_user_prod`*    |
-  | `prod_v2`   | *`db_user_prod`*    |
   <br>
 
 </details>
@@ -927,7 +859,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
@@ -949,11 +881,11 @@
 - **Current Setup in Different Environments**:
 
   | Environment | REDIS_CACHE_TRANSIENT_DATA_TIMEOUT Value |
-  | ----------- | ---------------------------------------- |
-  | `demo`      | *`604800`* (7 days)                      |
-  | `dev`       | *`604800`* (7 days)                      |
-  | `prod_v1`   | *`604800`* (7 days)                      |
-  | `prod_v2`   | *`604800`* (7 days)                      |
+  | ----------- | :--------------------------------------: |
+  | `demo`      |           *`604800`* (7 days)            |
+  | `dev`       |           *`604800`* (7 days)            |
+  | `prod_v1`   |           *`604800`* (7 days)            |
+  | `prod_v2`   |           *`604800`* (7 days)            |
 
 ##
 
@@ -977,7 +909,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`env_utils.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Loaded from**:
     - **Demo**: `env_utils.py` *(Defaults to `0`)*
@@ -989,7 +921,7 @@
     - Ensures testing is isolated from production data.  
     
   - **Dependencies**:
-    - The **Redis database index** in the [`REDIS_URL`](#redis_url) is dynamically set in `env_utils.py` based on [ACTIVE_TESTING](#active_testing) evaluation:  
+    - The **Redis database index** in the [`REDIS_URL`](#redis_url) is dynamically set in `env_utils.py` based on [`ACTIVE_TESTING`](#active_testing) evaluation:  
 
         ```python
         if not ACTIVE_TESTING:
@@ -1028,7 +960,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`env_utils.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Loaded from**:
     - **Demo**: `env_utils.py` *(Defaults to `2`)*
@@ -1074,11 +1006,11 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`env_utils.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Loaded from**:
-    - **Demo**: *(Not used, default Redis runs without a password)*
-    - **Development**: *(Not used, default Redis runs without a password)*
+    - **Demo**: *(Not used)*
+    - **Development**: *(Not used)*
     - **Production v1**: `redis_prod.env`
     - **Production v2**: *Docker secrets file*
 
@@ -1098,22 +1030,18 @@
     - In ***`prod_v2`***, the value is loaded from a **Docker secrets file** instead of an environment variable.
 
   - **Dependencies**:
-    - There is a password placeholder in the [REDIS_URL](#redis_url) env. variable, which is dynamically replaced with the actual password, based on the [PROJECT_MODE](#project_mode) value.  
+    - There is a password placeholder in the [`REDIS_URL`](#redis_url) env. variable, which is dynamically replaced with the actual password, based on the [`PROJECT_MODE`](#project_mode) value.  
 
-    - The utilization of `REDIS_PASSWORD` depends on whether the Redis service in docker-compose is started with the *`--requirepass`* flag. If this flag is set, authentication is enforced, requiring the password in [REDIS_URL](#redis_url).  
+    - The utilization of `REDIS_PASSWORD` depends on whether the Redis service in docker-compose is started with the *`--requirepass`* flag. If this flag is set, authentication is enforced, requiring the password in [`REDIS_URL`](#redis_url).  
     <br>
 
   💡 *Refer to the [TODO]() for a visual representation of `REDIS_PASSWORD` usage.*  
-  <br>
 
-- **Current Setup in Different Environments**:
+##
 
-  | Environment | REDIS_PASSWORD Value                  |
-  | ----------- | ------------------------------------- |
-  | `demo`      | *(Not used, Redis runs without auth)* |
-  | `dev`       | *(Not used, Redis runs without auth)* |
-  | `prod_v1`   | *`redis_pass_prod`*                   |
-  | `prod_v2`   | *`redis_pass_prod`*                   |
+- **Additional Details**:
+
+  - The `REDIS_PASSWORD` is optional - the default Redis configuration allows connections without credentials.
   <br>
 
 </details>
@@ -1132,7 +1060,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(Defaults to `2`)*
@@ -1154,16 +1082,19 @@
       }
       ```
     - Sets the **maximum duration** (in seconds) the system waits when attempting to connect to Redis.  
+
+  - **Dependencies**:
+    - This timeout applies **only to the initial connection attempt**, while **read/write operation timeouts** are managed separately via [`REDIS_SOCKET_TIMEOUT`](#redis_socket_timeout).  
     <br>
 
 - **Current Setup in Different Environments**:
 
   | Environment | REDIS_SOCKET_CONNECT_TIMEOUT Value |
-  | ----------- | ---------------------------------- |
-  | `demo`      | *`2`*                              |
-  | `dev`       | *`1`*                              |
-  | `prod_v1`   | *`1`*                              |
-  | `prod_v2`   | *`1`*                              |
+  | ----------- | :--------------------------------: |
+  | `demo`      |               *`2`*                |
+  | `dev`       |               *`1`*                |
+  | `prod_v1`   |               *`1`*                |
+  | `prod_v2`   |               *`1`*                |
 
 ##
 
@@ -1187,7 +1118,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(Defaults to `2`)*
@@ -1209,6 +1140,9 @@
       }
       ```
     - Defines the maximum time Redis waits when performing **read/write operations** before timing out.  
+
+  - **Dependencies**:
+    - This timeout applies **only to read/write operations**, while **connection timeouts** are managed separately via [`REDIS_SOCKET_CONNECT_TIMEOUT`](#redis_socket_connect_timeout).  
     <br>
 
 - **Current Setup in Different Environments**:
@@ -1216,15 +1150,14 @@
   | Environment | REDIS_SOCKET_TIMEOUT Value |
   | ----------- | :------------------------: |
   | `demo`      |           *`2`*            |
-  | `dev`       |           *`2`*            |
-  | `prod_v1`   |           *`2`*            |
-  | `prod_v2`   |           *`2`*            |
+  | `dev`       |           *`1`*            |
+  | `prod_v1`   |           *`1`*            |
+  | `prod_v2`   |           *`1`*            |
 
 ##
 
 - **Additional Details**:  
   - Helps prevent **hanging connections** when Redis is under high load or facing network issues.
-  - This timeout applies **only to read/write operations**, while **connection timeouts** are managed separately via [`REDIS_SOCKET_CONNECT_TIMEOUT`](#redis_socket_connect_timeout).
   - A **higher value** may be needed for long-running Redis commands, but it can also increase delays in handling failures.
   - Lowering this value may help detect **unresponsive Redis instances** more quickly but could lead to premature timeouts in high-latency networks.  
   <br>
@@ -1245,7 +1178,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`env_utils.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Loaded from**:
     - **Demo**: `Dockerfile.demo` *(app and Celery workers images)*
@@ -1267,10 +1200,10 @@
       ```
 
     - Ensures **secure Redis access in production** while allowing **local development without authentication**.
-    - In ***`prod_v2`***, the value is loaded from a **Docker secrets file** instead of an environment variable.
 
   - **Dependencies**:
     - **Dynamically configures database numbers** for caching and Celery tasks using [`REDIS_DB_NUMBER`](#redis_db_number) and [`REDIS_DB_NUMBER_CELERY`](#redis_db_number_celery).  
+    - **Supports optional authentication** via [`REDIS_PASSWORD`](#redis_password).  
     <br>
 
   💡 *Refer to the [TODO]() for a visual representation of `REDIS_URL` usage.*  
@@ -1281,7 +1214,7 @@
   | Environment | REDIS_URL Value                                        |
   | ----------- | ------------------------------------------------------ |
   | `demo`      | *`redis://redis:6379/REDIS_DB_NUMBER`*                 |
-  | `dev`       | *`REDIS_URL=redis://localhost:6379/REDIS_DB_NUMBER`*   |
+  | `dev`       | *`redis://localhost:6379/REDIS_DB_NUMBER`*             |
   | `prod_v1`   | *`redis://:REDIS_PASSWORD@redis:6379/REDIS_DB_NUMBER`* |
   | `prod_v2`   | *`redis://:REDIS_PASSWORD@redis:6379/REDIS_DB_NUMBER`* |
 
@@ -1289,9 +1222,9 @@
 
 - **Additional Details**:  
 
-  - The **Redis URL format** follows `redis://[:password]@host:port/db_number`, where `password` is optional depending on the authentication setup.
-  - In **production**, authentication is required if Redis is started with `--requirepass`, and the password must be included in the URL.
-  - For **local development**, Redis typically runs without authentication, allowing a simpler `redis://localhost:6379/0` format.
+  - The **Redis URL format** follows *`redis://[:password]@host:port/db_number`*, where *`password`* is optional depending on the authentication setup.
+  - In **production**, authentication is required if Redis is started with *`--requirepass`*, and the password must be included in the URL.
+  - For **local development**, Redis typically runs without authentication, allowing a simpler *`redis://localhost:6379/0`* format.
   - The **database number** (*`db_number`*) in the URL determines logical isolation within a single Redis instance.  
   <br>
 
@@ -1320,7 +1253,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`env_utils.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Loaded from**:
     - **Demo**, **Development**, and **Production v1, v2**: `env_utils.py` *(Transforms the [`REDIS_URL`](#redis_url))*
@@ -1340,33 +1273,35 @@
     - **Celery’s message broker connection** is derived from [`REDIS_URL`](#redis_url), ensuring consistent Redis-based task queuing.
 
     - [`PROJECT_MODE`](#project_mode) & service resolution:  
-      - In **local development *(`dev`)***, the broker URL uses *`localhost`*, assuming Redis runs on the same machine.  
-      - In **Dockerized environments(*`demo`, `prod_v1`, `prod_v2`)***, *`localhost`* is dynamically replaced with *`redis`* to correctly reference the Redis service inside Docker Compose.  
+      - In **local development** (***`dev`***), the broker URL uses *`localhost`*, assuming Redis is running **inside a Docker container on the local machine**.  
+      - In **dockerized environments** (***`demo`***, ***`prod_v1`***, ***`prod_v2`***), *`localhost`* is dynamically replaced with *`redis`* to correctly reference the Redis service **inside the Docker network**.  
 
     - [`REDIS_DB_NUMBER_CELERY`](#redis_db_number_celery):  
       - Ensures Celery tasks use a dedicated Redis database (*`db=2`*), avoiding conflicts with caching.  
 
     - [`LIGHT_CELERY_CONFIG`](#light_celery_config):
-      - The `CELERY_BROKER_URL` is also dynamically set in `config/celery.py` when **lightweight Celery configuration** is enabled:
+      - The `CELERY_BROKER_URL` is dynamically set in `config/celery.py` when **lightweight Celery configuration** is enabled:
       
         ```python
         if LIGHT_CELERY_CONFIG:
             connections_settings = configure_connections_settings()
             os.environ['CELERY_BROKER_URL'] = connections_settings['CELERY_BROKER_URL']
         ```
-        <br>
 
-  💡 *For a visual representation of how `CELERY_BROKER_URL` (derived from [`REDIS_URL`](#redis_url)) is utilized, refer to the [TODO]().*  
+    - **Supports optional authentication** via [`REDIS_PASSWORD`](#redis_password).  
+    <br>
+
+  💡 *For a visual representation of how `CELERY_BROKER_URL` is utilized, refer to the [TODO]().*  
   <br>
 
 - **Current Setup in Different Environments**:
 
-  | Environment | CELERY_BROKER_URL Value                   |
-  | ----------- | ----------------------------------------- |
-  | `demo`      | *`redis://redis:6379/2`*                  |
-  | `dev`       | *`redis://localhost:6379/2`*              |
-  | `prod_v1`   | *`redis://:redis_pass_prod@redis:6379/2`* |
-  | `prod_v2`   | *`redis://:redis_pass_prod@redis:6379/2`* |
+  | Environment | CELERY_BROKER_URL Value                  |
+  | ----------- | ---------------------------------------- |
+  | `demo`      | *`redis://redis:6379/2`*                 |
+  | `dev`       | *`redis://localhost:6379/2`*             |
+  | `prod_v1`   | *`redis://:REDIS_PASSWORD@redis:6379/2`* |
+  | `prod_v2`   | *`redis://:REDIS_PASSWORD@redis:6379/2`* |
   <br>
 
 </details>
@@ -1385,10 +1320,10 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`env_utils.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Loaded from**:
-    - **Demo**, **Development**, and **Production v1, v2**: `env_utils.py` *(Takes the value of [`REDIS_URL`](#redis_url]))*
+    - **Demo**, **Development**, and **Production v1, v2**: `env_utils.py` *(Takes the value of [`REDIS_URL`](#redis_url))*
 
   - **Behavior**:
     - Used in the **Celery configuration** inside `env_utils.py`:
@@ -1397,8 +1332,7 @@
       CELERY_RESULT_BACKEND = CELERY_BROKER_URL
       ```
 
-    - Configured to store task results in **Redis**, using the same database as the Celery broker.
-    - Enables **temporary task result storage** for internal processing and debugging.  
+    - Enables **temporary storage of Celery task results in Redis**, using the same database as the broker (*`Redis DB2`*). It allows the application to retrieve task outcomes and supports **graceful abort signals** for wall construction tasks.  
 
 - **Dependencies**:
   - Task results in Redis are temporary and expire based on [`CELERY_RESULT_EXPIRES`](#celery_result_expires), preventing unnecessary memory usage.  
@@ -1413,12 +1347,12 @@
 
 - **Current Setup in Different Environments**:
 
-  | Environment | CELERY_RESULT_BACKEND Value                     |
-  | ----------- | ----------------------------------------------- |
-  | `demo`      | *Takes the value of [`REDIS_URL`](#redis_url])* |
-  | `dev`       | *Takes the value of [`REDIS_URL`](#redis_url])* |
-  | `prod_v1`   | *Takes the value of [`REDIS_URL`](#redis_url])* |
-  | `prod_v2`   | *Takes the value of [`REDIS_URL`](#redis_url])* |
+  | Environment | CELERY_RESULT_BACKEND Value                    |
+  | ----------- | ---------------------------------------------- |
+  | `demo`      | *Takes the value of [`REDIS_URL`](#redis_url)* |
+  | `dev`       | *Takes the value of [`REDIS_URL`](#redis_url)* |
+  | `prod_v1`   | *Takes the value of [`REDIS_URL`](#redis_url)* |
+  | `prod_v2`   | *Takes the value of [`REDIS_URL`](#redis_url)* |
 
 ##
 
@@ -1440,11 +1374,11 @@
 
 - **Description**:  
 
-  Defines the expiration time (in seconds) for Celery task results stored in the result backend.
+  Defines the **expiration time** (in seconds) for Celery task results stored in the result backend.
 
 - **Usage**:  
 
-  - **Defined in**: [`env_utils.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Behavior**:
     - Used in the **Celery configuration** inside `env_utils.py`:
@@ -1457,20 +1391,21 @@
     - Ensures completed task metadata does not persist indefinitely, preventing unnecessary storage usage.
 
   - **Dependencies**:
-    - `CELERY_RESULT_BACKEND` is assigned dynamically in `config/celery.py` when **lightweight Celery configuration** is enabled via [`LIGHT_CELERY_CONFIG`](#light_celery_config).  
+    - `CELERY_RESULT_EXPIRES` is assigned dynamically in `config/celery.py` when **lightweight Celery configuration** is enabled via [`LIGHT_CELERY_CONFIG`](#light_celery_config).  
 
       ```python
       if LIGHT_CELERY_CONFIG:
           connections_settings = configure_connections_settings()
           os.environ['CELERY_RESULT_EXPIRES'] = connections_settings['CELERY_RESULT_EXPIRES']
       ```
-      <br>
+      
+    - Works alongside [`CELERY_RESULT_BACKEND`](#celery_result_backend), defining how long stored results are retained.  
+    <br>
 
 ##
 
 - **Additional Details**:  
 
-  - Works alongside [`CELERY_RESULT_BACKEND`](#celery_result_backend), defining how long stored results are retained.
   - The expiration time should be balanced based on **task retrieval needs** and **storage constraints**.  
   <br>
 
@@ -1490,7 +1425,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Behavior**:
     - Used in **Celery task execution** inside `settings.py`:
@@ -1533,7 +1468,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Behavior**:
     - Used in the **Celery worker configuration** inside `settings.py`:
@@ -1542,7 +1477,9 @@
       CELERY_WORKER_PREFETCH_MULTIPLIER = 1
       ```
 
-    - Determines how many tasks a worker preloads **before** executing any of them.
+      - Determines how many tasks a worker preloads **before** executing any of them.
+
+  - **Dependencies**:
     - Works alongside [`CELERY_TASK_PRIORITY`](#celery_task_priority), influencing actual task execution order.  
     <br>
 
@@ -1550,8 +1487,8 @@
 
 - **Additional Details**:  
 
-  - If set to **`1`**, each worker fetches only one task at a time, reducing the risk of priority inversion.
-  - If set to `0`, prefetching is disabled, and workers fetch tasks dynamically when available.
+  - If set to *`1`*, each worker fetches only one task at a time, reducing the risk of priority inversion.
+  - If set to *`0`*, prefetching is disabled, and workers fetch tasks dynamically when available.
   - Higher values can be beneficial for **high-throughput workloads** but may lead to task starvation in priority-based queues.
   - In Redis-based brokers, this setting influences how task priority is **handled in practice**, as prefetched tasks are executed **before** newly available higher-priority tasks.  
   <br>
@@ -1572,7 +1509,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`celery.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/celery.py)  
+  - **Defined in**: [**`celery.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/celery.py)  
 
   - **Loaded from**:
     - **Demo**: `docker-compose-demo.yml`
@@ -1620,7 +1557,7 @@
 
 - **Description**:  
 
-  Defines the **cost per cubic yard of ice** (in Gold Dragon coins) used in wall construction simulations. This value is dynamically applied during cost calculations without altering previously stored simulation data.
+  Defines the **cost per cubic yard of ice** (in Gold Dragon coins) used in wall construction simulations.
 
 - **Usage**:  
 
@@ -1680,8 +1617,8 @@
     - Used in **wall construction simulations** to calculate the total ice volume based on the wall’s height.
     - The total ice required for a given wall is computed as:  
       
-      ```python
-      total_ice_volume = (sum of all section height increases) * ICE_PER_FOOT
+      ```
+      total_ice_volume = (Sum of all section height increases) * ICE_PER_FOOT
       ```
       
     - **Ice volume calculations** are stored in the database, meaning changes to this value affect only new simulations and do not modify previously stored results.  
@@ -1699,7 +1636,7 @@
 ##  
 
 - **Additional Details**:
-  - **Adjusting `ICE_PER_FOOT` does not impact historical simulation data** — stored ice volume values remain unchanged.
+  - **Adjusting** `ICE_PER_FOOT` **does not impact historical simulation data** — stored ice volume values remain unchanged.
   - Any modifications influence **newly created simulations only**, preserving consistency in previously calculated results.  
   <br>
 
@@ -1745,7 +1682,6 @@
 
 - **Additional Details**:
   - This constraint ensures **realistic construction progress**, preventing sections from exceeding the configured structural limits.
-  - Changing this value affects **new simulations only** — previously stored section heights remain unchanged.
   - Any increase in `MAX_SECTION_HEIGHT` would also increase **total ice amounts** per section.  
   <br>
 
@@ -1789,7 +1725,7 @@
 ##  
 
 - **Additional Details**:
-  - **Changing `MAX_WALL_LENGTH` does not affect existing stored wall profiles** — only new configurations are validated against the updated value.  
+  - **Changing** `MAX_WALL_LENGTH` **does not affect existing stored wall profiles** — only new configurations are validated against the updated value.  
   - Increasing this value may impact **performance**, as longer walls require more processing power and storage.
   - Used to **ensure system stability**, preventing excessive resource consumption from extremely large simulations.  
   <br>
@@ -1869,11 +1805,11 @@
     - **Production v1, v2**: `the_wall_api_prod.env`
 
   - **Behavior**:
-    - Controls whether wall construction simulations execute using **threading** or **multiprocessing**.
-
     - Evaluated in `wall_construction.py` to:
       - Determine the `simulation_type` (*`SEQUENTIAL`* or *`CONCURRENT`*), based on the provided *`num_crews`* value.
       - Determine the appropriate build simulation calculation method.
+
+    - Controls whether wall construction simulations execute using **threading** or **multiprocessing** in *`CONCURRENT`* `simulation_type`.
 
     - **Impacts the synchronization mechanisms**, as different execution modes alter how progress updates are managed:
       - Uses ***Events*** or ***Conditions*** depending on the concurrency mode to coordinate build progress between the separate crews.
@@ -1965,7 +1901,7 @@
 
   - **Dependencies**:
 
-    - The value is calculated based on [CPU_THREADS](#cpu_threads) using the formula:
+    - The value is calculated based on [`CPU_THREADS`](#cpu_threads) using the formula:
 
       ```python
       MAX_CONCURRENT_NUM_CREWS_MULTIPROCESSING = CPU_THREADS - 2
@@ -1974,7 +1910,7 @@
         - This ensures that **two CPU threads remain reserved** for system tasks.  
         <br>
 
-    - Evaluated in `wall_construction.py` alongside [`MAX_SECTIONS_COUNT_CONCURRENT_MULTIPROCESSING`](#max_sections_count_concurrent_multiprocessing) to determine whether multiprocessing mode can be used in the current simulation:
+    - Evaluated in `wall_construction.py` alongside [`MAX_SECTIONS_COUNT_CONCURRENT_MULTIPROCESSING`](#max_sections_count_concurrent_multiprocessing) to determine whether *`CONCURRENT`* mode can be used in the current simulation:
       
       ```python
       if (
@@ -2031,7 +1967,7 @@
       - Controls the **maximum threads allocation** for threading wall construction.
 
   - **Dependencies**:
-    - Evaluated in `wall_construction.py` alongside [`MAX_SECTIONS_COUNT_CONCURRENT_THREADING`](#max_sections_count_concurrent_threading) to determine whether threading mode can be used in the current simulation:
+    - Evaluated in `wall_construction.py` alongside [`MAX_SECTIONS_COUNT_CONCURRENT_THREADING`](#max_sections_count_concurrent_threading) to determine whether *`CONCURRENT`* mode can be used in the current simulation:
 
       ```python
       if (
@@ -2087,7 +2023,7 @@
     - Ensures that simulations do not overload system resources by limiting **parallel section processing**.  
 
   - **Dependencies**:
-    - Applied in `wall_construction.py` alongside [`MAX_CONCURRENT_NUM_CREWS_MULTIPROCESSING`](#max_concurrent_num_crews_multiprocessing) to determine whether multiprocessing mode can be used in the current simulation:
+    - Applied in `wall_construction.py` alongside [`MAX_CONCURRENT_NUM_CREWS_MULTIPROCESSING`](#max_concurrent_num_crews_multiprocessing) to determine whether *`CONCURRENT`* mode can be used in the current simulation:
 
       ```python
       if (
@@ -2143,7 +2079,7 @@
       - Controls the **maximum threads allocation** for threading wall construction.
 
   - **Dependencies**:
-    - Evaluated in `wall_construction.py` alongside [`MAX_CONCURRENT_NUM_CREWS_THREADING`](#max_concurrent_num_crews_threading) to determine whether threading mode can be used in the current simulation:
+    - Evaluated in `wall_construction.py` alongside [`MAX_CONCURRENT_NUM_CREWS_THREADING`](#max_concurrent_num_crews_threading) to determine whether *`CONCURRENT`* mode can be used in the current simulation:
 
       ```python
       if (
@@ -2191,14 +2127,14 @@
   - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `2000`)*  
+    - **Demo**: `settings.py` *(defaults to `100`)*  
     - **Development**: `the_wall_api_dev.env`
     - **Production v1, v2**: `the_wall_api_prod.env`
 
   - **Behavior**:
     - **On wall configuration upload**:
 
-      - If the sections count is within this limit, the system **precomputes simulations for all `num_crews` values within the defined range** and **stores the results in the DB** for fast retrieval.
+      - If the sections count is within this limit, the system **precomputes simulations for all** `num_crews` **values within the defined range** and **stores the results in the DB** for fast retrieval.
 
       - If the sections count is above this limit, simulations are triggered **on-demand** per API request for the specified `num_crews`. Once computed, the result is **cached in both Redis and the DB**,  
       *but only for that specific `num_crews` value*.  
@@ -2238,7 +2174,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `10000`)*
@@ -2289,7 +2225,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `0.05`)*
@@ -2337,7 +2273,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `0.04`)*
@@ -2385,7 +2321,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `False`)*
@@ -2396,7 +2332,7 @@
     - Applied in `concurrency_utils/multiprocessing_utils.py` and `concurrency_utils/threading_utils.py`.
 
     - If **enabled** (*`True`*):
-      - Logs **detailed section progress updates**, including height, assigned crews, and day tracking, as part of the build simulation logs.
+      - Logs **detailed section progress updates**, including daily height increments, assigned crews, and day tracking, as part of the build simulation logs.
       - Introduces a **small log delay** (*`0.01 - 0.02`* sec) to ensure proper log sequencing for the verbose records in concurrent execution.  
       <br>
 
@@ -2446,7 +2382,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`env_utils.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py) *(Dynamically set based on application execution).*
+  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py) *(Dynamically set based on application execution).*
 
   - **Behavior**:
     - Set to *`True`* in `env_utils.py` if *`'test'`* is detected in the command-line arguments (`sys.argv`):
@@ -2456,7 +2392,7 @@
       ```
       <br>
 
-    - In `utils/celery_task_utils.py` when `ACTIVE_TESTING`=*`True`*, Celery tasks use **test-specific task implementations** instead of their standard counterparts:  
+    - In `utils/celery_task_utils.py` when `ACTIVE_TESTING`=*`True`*, Celery tasks use **test-specific aliases**:  
 
       ```python
       def import_wall_task(active_testing: bool):
@@ -2465,6 +2401,11 @@
           else:
               from the_wall_api.tasks import create_wall_task_test as create_wall_task
       ```
+
+      - This remaps imports to test-specific wrappers.  
+      The core task logic remains unchanged.  
+      Allows controlled task execution in tests without modifying production behavior.
+
 
       - Used additionally in:
         - `celery_task_utils.import_wall_config_deletion_task()`
@@ -2497,7 +2438,6 @@
   - When Django's test suite runs (e.g., via `manage.py test`), it adds *`'test'`* to the command-line arguments, activating `ACTIVE_TESTING`. This ensures the application runs in an isolated test environment with separate configurations.
   - Ensures that **test executions do not modify real application data**.
   - When running automated tests, the application **automatically switches to testing mode** without requiring manual configuration.
-  - Helps **simulate concurrency-related scenarios** by introducing **controlled execution delays**.
   - Disables or modifies certain application features to create a controlled test environment.
 
 </details>
@@ -2512,11 +2452,11 @@
 
 - **Description**:  
 
-  Controls whether expected errors from the **test suite** are sent to Celery Worker 2 to prevent excessive log clutter.
+  Controls whether expected errors from the **test suite** are sent to Celery Worker 2 for background logging.
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `False`)*
@@ -2524,12 +2464,6 @@
     - **Production v1, v2**: `the_wall_api_prod.env`
 
   - **Behavior**:
-    - Used in the **logging configuration** inside `settings.py`:
-
-      ```python
-      SEND_EXPECTED_TEST_SUITE_ERRORS_TO_CELERY = os.getenv('SEND_EXPECTED_TEST_SUITE_ERRORS_TO_CELERY', 'False') == 'True'
-      ```
-
     - When disabled (*`False`*), expected test suite errors:
       - **Are not sent to Celery Worker 2**.
       - **Do not appear in logs or console output**.
@@ -2550,7 +2484,6 @@
 - **Additional Details**:  
   - Helps maintain **cleaner logs** by preventing test-related errors from polluting primary worker logs.
   - Reducing log noise makes it easier to spot **real failures** in Celery tasks.
-  - Particularly useful when running large-scale automated tests where many expected errors occur.  
   <br>
 
 </details>
@@ -2569,7 +2502,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `docker-compose-demo.yml`
@@ -2577,23 +2510,17 @@
     - **Production v1, v2**: `the_wall_api_prod.env`
 
   - **Behavior**:
-  - Used in the **logging configuration** inside `settings.py`:
+    - Used in `test_utils.py` to determine which test results get logged:
 
-    ```python
-    TEST_LOGGING_LEVEL = os.getenv('TEST_LOGGING_LEVEL', 'NO-LOGGING')
-    ```
-  
-  - Used in `test_utils.py` to determine which test results get logged:
-
-    ```python
-    if (
-        TEST_LOGGING_LEVEL == 'ALL' or
-        (TEST_LOGGING_LEVEL == 'PASSED' and passed) or
-        (TEST_LOGGING_LEVEL in ['FAILED', 'SUMMARY'] and not passed) or
-        (TEST_LOGGING_LEVEL in ['ERROR', 'SUMMARY'] and error_occurred)
-    ):
-        self.logger.info(f'Test method: {test_case_source}')
-    ```
+      ```python
+      if (
+          TEST_LOGGING_LEVEL == 'ALL' or
+          (TEST_LOGGING_LEVEL == 'PASSED' and passed) or
+          (TEST_LOGGING_LEVEL in ['FAILED', 'SUMMARY'] and not passed) or
+          (TEST_LOGGING_LEVEL in ['ERROR', 'SUMMARY'] and error_occurred)
+      ):
+          self.logger.info(f'Test method: {test_case_source}')
+      ```
 
     - Configures **logging verbosity** during test execution:
       - `ALL`: Logs **every test case**.
@@ -2651,7 +2578,11 @@
     - **Production v1, v2**: `the_wall_api_prod.env`
 
   - **Behavior**:
-    - If `True`, logs generated during test runs are stored in the [TEST_SUITE_LOGS_DIR](#test_suite_logs_dir) folder.  
+    - If `True`, logs generated during test runs are persisted to a **separate log file**.
+
+  - **Dependencies**:
+    - [`TEST_LOGGING_LEVEL`](#test_logging_level) controls the **verbosity** of test logging.
+    - Test suite logs are stored in the [`TEST_SUITE_LOGS_DIR`](#test_suite_logs_dir) folder.  
     <br>
 
 
@@ -2701,7 +2632,7 @@
     - Used in the **Celery Archive Cleanup Task** to trigger automated deletion of archived logs.
 
   - **Dependencies**:
-    - Logs exceeding this retention period are removed from the **simulations log archive folder** ([BUILD_SIM_LOGS_ARCHIVE_DIR](#build_sim_logs_archive_dir)) to free up storage.  
+    - Logs exceeding this retention period are removed from the **simulations log archive folder** ([`BUILD_SIM_LOGS_ARCHIVE_DIR`](#build_sim_logs_archive_dir)) to free up storage.  
     <br>
 
 - **Current Setup in Different Environments**:
@@ -2734,7 +2665,7 @@
   Defines the **folder path** where **archived build simulation logs** are stored.
 
 - **Usage**:  
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
@@ -2743,18 +2674,17 @@
     - The **scheduled Celery Archive Task** moves old archived build simulation logs to this folder.
 
   - **Dependencies**:
-    - The archive task archives logs in the [`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir) and moves them to the archive location, where they are retained based on [`BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS`](#build_sim_logs_archive_retention_days).  
-    - The `logs` folder, defined by [`LOGS_DIR_NAME`](#logs_dir_name), serves as the root folder.  
+    - The archive task archives logs from the [`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir) and moves them to this directory, where they are retained for [`BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS`](#build_sim_logs_archive_retention_days).  
     <br>
 
 - **Current Setup in Different Environments**:
 
-  | Environment | BUILD_SIM_LOGS_ARCHIVE_DIR Value |
-  | ----------- | :------------------------------: |
-  | `demo`      |           *`archive`*            |
-  | `dev`       |           *`archive`*            |
-  | `prod_v1`   |           *`archive`*            |
-  | `prod_v2`   |           *`archive`*            |
+  | Environment | BUILD_SIM_LOGS_ARCHIVE_DIR Value |                                        *Full path*                                         |
+  | ----------- | :------------------------------: | :----------------------------------------------------------------------------------------: |
+  | `demo`      |           *`archive`*            | [`LOGS_DIR_NAME`](#logs_dir_name)/[`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir)/*`archive`*/ |
+  | `dev`       |           *`archive`*            | [`LOGS_DIR_NAME`](#logs_dir_name)/[`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir)/*`archive`*/ |
+  | `prod_v1`   |           *`archive`*            | [`LOGS_DIR_NAME`](#logs_dir_name)/[`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir)/*`archive`*/ |
+  | `prod_v2`   |           *`archive`*            | [`LOGS_DIR_NAME`](#logs_dir_name)/[`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir)/*`archive`*/ |
 
 ##  
 
@@ -2779,7 +2709,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
@@ -2790,17 +2720,16 @@
 
   - **Dependencies**:
     - The **scheduled Celery Archive Task** scans this folder and moves logs older than [`BUILD_SIM_LOGS_RETENTION_DAYS`](#build_sim_logs_retention_days) to [`BUILD_SIM_LOGS_ARCHIVE_DIR`](#build_sim_logs_archive_dir).  
-    - The `logs` folder, defined by [`LOGS_DIR_NAME`](#logs_dir_name), serves as the root folder.  
     <br>
 
 - **Current Setup in Different Environments**:
 
-  | Environment | BUILD_SIM_LOGS_DIR Value |
-  | ----------- | ------------------------ |
-  | `demo`      | *`build_simulations`*    |
-  | `dev`       | *`build_simulations`*    |
-  | `prod_v1`   | *`build_simulations`*    |
-  | `prod_v2`   | *`build_simulations`*    |
+  | Environment | BUILD_SIM_LOGS_DIR Value |                      *Full path*                      |
+  | ----------- | ------------------------ | :---------------------------------------------------: |
+  | `demo`      | *`build_simulations`*    | [`LOGS_DIR_NAME`](#logs_dir_name)/`build_simulations` |
+  | `dev`       | *`build_simulations`*    | [`LOGS_DIR_NAME`](#logs_dir_name)/`build_simulations` |
+  | `prod_v1`   | *`build_simulations`*    | [`LOGS_DIR_NAME`](#logs_dir_name)/`build_simulations` |
+  | `prod_v2`   | *`build_simulations`*    | [`LOGS_DIR_NAME`](#logs_dir_name)/`build_simulations` |
 
 ##  
 
@@ -2825,7 +2754,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py`
@@ -2852,7 +2781,8 @@
 
 - **Additional Details**:  
 
-  - Logs in ***`dev`*** are retained for a shorter period (*`1 day`*) to minimize storage usage while ensuring fresh logs for debugging, whereas in ***`prod_v1,2`***, they are kept longer (*`7 days`*) to maintain a **longer audit trail** for deeper analysis and operational monitoring, balancing storage constraints across environments.  
+  - Logs in ***`dev`*** are retained for a shorter period (*`1 day`*) to minimize storage usage while ensuring fresh logs are available for debugging.
+  - In ***`prod_v1,2`***, the logs are kept longer (*`7 days`*) to maintain a **longer audit trail** for deeper analysis and operational monitoring, balancing storage constraints across environments.  
   <br>
 
 </details>
@@ -2871,26 +2801,27 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
 
   - **Behavior**:
-    - The **logging system** dynamically writes error logs to categorized subfolders of this folder.
-
-  - **Dependencies**:
-    - The `logs` folder, defined by [`LOGS_DIR_NAME`](#logs_dir_name), serves as the root folder.  
-    <br>
+    - The **logging system** dynamically writes error logs to categorized subfolders of this folder:
+      - `/caching/`
+      - `/celery_tasks/`
+      - `/wall_configuration/`
+      - `/wall_creation/`
+      <br>
 
 - **Current Setup in Different Environments**:
 
-  | Environment | ERROR_LOGS_DIR Value |
-  | ----------- | :------------------: |
-  | `demo`      |      *`errors`*      |
-  | `dev`       |      *`errors`*      |
-  | `prod_v1`   |      *`errors`*      |
-  | `prod_v2`   |      *`errors`*      |
+  | Environment | ERROR_LOGS_DIR Value |                *Full path*                 |
+  | ----------- | :------------------: | :----------------------------------------: |
+  | `demo`      |      *`errors`*      | [`LOGS_DIR_NAME`](#logs_dir_name)/`errors` |
+  | `dev`       |      *`errors`*      | [`LOGS_DIR_NAME`](#logs_dir_name)/`errors` |
+  | `prod_v1`   |      *`errors`*      | [`LOGS_DIR_NAME`](#logs_dir_name)/`errors` |
+  | `prod_v2`   |      *`errors`*      | [`LOGS_DIR_NAME`](#logs_dir_name)/`errors` |
   <br>
 
 </details>
@@ -2910,7 +2841,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `Dockerfile.demo`
@@ -2928,9 +2859,9 @@
 
     - In the ***`demo`*** and ***`prod_v1,2`*** environments the environment variable:
 
-      - Is used in `Dockerfile.demo` and `Dockerfile.prod` for log folder creation.
+      - Is used in `Dockerfile.demo` and `Dockerfile.prod` for logs folder creation.
 
-      - Ensures that the logs folder is created and has correct ownership:
+      - Ensures that the logs folder is created iside the container and has correct ownership:
 
         ```dockerfile
         ENV LOGS_DIR_NAME=logs
@@ -2948,11 +2879,11 @@
         ```
         <br>
 
-    - In the ***`dev`*** environment the environment variable:
+    - In the ***`dev`*** environment this variable:
 
       - Is loaded from `the_wall_api_dev.env` in the [`docker-compose-dev+migrations.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/docker-compose-dev%2Bmigrations.sh) script to be:
 
-        - Used in the creation of the **log folder** if not existing.
+        - Used in the creation of the **logs folder** if not existing.
         - Exported as an environment variable, to be used in the `docker-compose-dev.yml`.
 
         ℹ️ [*(Script information)*](Script-Docker-Compose-Dev-Migrations)  
@@ -2971,11 +2902,11 @@
 
 - **Dependencies**:
 
-  - [`APP_USER_ID`](#linux_permission_vars), [`APP_GROUP_NAME`](#linux_permission_vars), and [`APP_GROUP_ID`](#linux_permission_vars):
-    - Ensure the logs folder remains accessible to both the **host application** and **Celery Worker 1 (inside the container)**.  
-
   - [`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir), [`BUILD_SIM_LOGS_ARCHIVE_DIR`](#build_sim_logs_archive_dir), [`ERROR_LOGS_DIR`](#error_logs_dir), and [`TEST_SUITE_LOGS_DIR`](#test_suite_logs_dir):
     - Subfolders created under `LOGS_DIR_NAME` for different types of logs.  
+
+  - [`APP_USER_ID`](#linux_permission_vars), [`APP_GROUP_ID`](#linux_permission_vars), and[`APP_GROUP_NAME`](#linux_permission_vars) ***(Linux deployment)***:
+    - Ensure the logs folder remains accessible to both the **host application** and **Celery Worker 1 (inside the container)**.  
   <br>
 
 - **Current Setup in Different Environments**:
@@ -2991,7 +2922,7 @@
 
 - **Additional Details**:  
 
-  - The logs folder is **host-mounted**, meaning that logs persist even when the container is restarted.  
+  - **On Linux development environment *(`dev`)***  the logs folder is **host-mounted**, meaning that logs persist even when the container is restarted.  
   <br>
 
 </details>
@@ -3010,7 +2941,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
@@ -3021,17 +2952,16 @@
   - **Dependencies**:
     - The [`TEST_SUITE_LOGS_FILE`](#test_suite_logs_file) is stored in this folder.
     - Works alongside [`TEST_SUITE_FILE_LOGGING_ENABLED`](#test_suite_file_logging_enabled) which controls whether logs are written to disk or only displayed in the console.  
-    - The `logs` folder, defined by [`LOGS_DIR_NAME`](#logs_dir_name), serves as the root folder.  
     <br>
 
 - **Current Setup in Different Environments**:
 
-  | Environment | TEST_SUITE_LOGS_DIR Value |
-  | ----------- | :-----------------------: |
-  | `demo`      |      *`test_suite`*       |
-  | `dev`       |      *`test_suite`*       |
-  | `prod_v1`   |      *`test_suite`*       |
-  | `prod_v2`   |      *`test_suite`*       |
+  | Environment | TEST_SUITE_LOGS_DIR Value |                  *Full path*                   |
+  | ----------- | :-----------------------: | :--------------------------------------------: |
+  | `demo`      |      *`test_suite`*       | [`LOGS_DIR_NAME`](#logs_dir_name)/`test_suite` |
+  | `dev`       |      *`test_suite`*       | [`LOGS_DIR_NAME`](#logs_dir_name)/`test_suite` |
+  | `prod_v1`   |      *`test_suite`*       | [`LOGS_DIR_NAME`](#logs_dir_name)/`test_suite` |
+  | `prod_v2`   |      *`test_suite`*       | [`LOGS_DIR_NAME`](#logs_dir_name)/`test_suite` |
   <br>
 
 </details>
@@ -3050,7 +2980,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
@@ -3065,12 +2995,12 @@
 
 - **Current Setup in Different Environments**:
 
-  | Environment | TEST_SUITE_LOGS_FILE Value |
-  | ----------- | :------------------------: |
-  | `demo`      |     *`test_suite.log`*     |
-  | `dev`       |     *`test_suite.log`*     |
-  | `prod_v1`   |     *`test_suite.log`*     |
-  | `prod_v2`   |     *`test_suite.log`*     |
+  | Environment | TEST_SUITE_LOGS_FILE Value |                                           *Full path*                                            |
+  | ----------- | :------------------------: | :----------------------------------------------------------------------------------------------: |
+  | `demo`      |     *`test_suite.log`*     | [`LOGS_DIR_NAME`](#logs_dir_name)/[`TEST_SUITE_LOGS_DIR`](#test_suite_logs_dir)/`test_suite.log` |
+  | `dev`       |     *`test_suite.log`*     | [`LOGS_DIR_NAME`](#logs_dir_name)/[`TEST_SUITE_LOGS_DIR`](#test_suite_logs_dir)/`test_suite.log` |
+  | `prod_v1`   |     *`test_suite.log`*     | [`LOGS_DIR_NAME`](#logs_dir_name)/[`TEST_SUITE_LOGS_DIR`](#test_suite_logs_dir)/`test_suite.log` |
+  | `prod_v2`   |     *`test_suite.log`*     | [`LOGS_DIR_NAME`](#logs_dir_name)/[`TEST_SUITE_LOGS_DIR`](#test_suite_logs_dir)/`test_suite.log` |
   <br>
 
 </details>
@@ -3123,7 +3053,7 @@
             APP_GROUP_ID: ${APP_GROUP_ID:-5678}
             APP_GROUP_NAME: ${APP_GROUP_NAME:-wall_app_group}
         ```
-        - *The **default values** (`5678`, `wall_app_group`) are used if the variables are not properly exported in p.1.*  
+        - *The **default values** (`5678`, `wall_app_group`) are used if the variables are not properly exported in the script referenced above.*  
         <br>
 
   3. The passed **build arguments** are used inside `Dockerfile.dev` to define a **system user and group** inside the container:
@@ -3177,6 +3107,8 @@
 
 </details>
 <!--/APP_USER_ID, APP_GROUP_ID, APP_GROUP_NAME-->
+
+<br>
 
 ---
 **Next**:&emsp;&nbsp; [***PostgreSQL - Database Configuration***](PostgreSQL-Database-Configuration)  

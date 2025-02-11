@@ -1,4 +1,4 @@
-*This page provides a detailed overview of how PostgreSQL is configured, optimized, and used within **The Wall API**.*  
+*This page provides a detailed overview of how PostgreSQL is configured, optimized, and utilized within **The Wall API**.*  
 <br>
 
 ## Table of Contents
@@ -9,17 +9,15 @@
   3.1 [ORM Models Diagram](#31-orm-models-diagram)  
   3.2 [Models Overview](#32-models-overview)  
   &emsp; 3.2.1 [WallConfig](#321-wallconfig)  
-  &emsp; 3.2.2 [WallConfigStatusEnum](#322-wallconfigstatusenum)  
-  &emsp; 3.2.3 [WallConfigReference](#323-wallconfigreference)  
-  &emsp; 3.2.4 [WallConfigReferenceStatusEnum](#324-wallconfigreferencestatusenum)  
-  &emsp; 3.2.5 [Wall](#325-wall)  
-  &emsp; 3.2.6 [WallProgress](#326-wallprogress)  
+  &emsp; 3.2.2 [WallConfigReference](#322-wallconfigreference)  
+  &emsp; 3.2.3 [Wall](#323-wall)  
+  &emsp; 3.2.4 [WallProgress](#324-wallprogress)  
   3.3 [Design Reasoning for ORM Architecture](#33-design-reasoning-for-orm-architecture)  
 4. [Database Concurrency Control](#4-database-concurrency-control)  
   4.1 [PostgreSQL Advisory Locks](#41-postgresql-advisory-locks)  
   4.2 [Transaction Management](#42-transaction-management)  
   4.3 [Row-Level Locking](#43-row-level-locking)  
-
+<br>
 
 ## *1.* Overview
 
@@ -50,7 +48,7 @@
     ```
     <br>
 
-- The values of these settings are loaded from `.env` files stored inside the `config/envs/` folder.
+- The values of these settings are loaded from `.env` files stored in the `config/envs/` folder.
   | Variable                                                                   | Description                                            |
   | -------------------------------------------------------------------------- | ------------------------------------------------------ |
   | [`DB_ENGINE`](Environment-Variables-Index#db_engine)                       | Database driver                                        |
@@ -85,7 +83,9 @@ The **ORM models** are implemented using Django's `models.Model` class.
 <br>
 
 #### *3.2.1* WallConfig
-*This model is the foundation for all wall objects and stores the uploaded wall configurations.*
+<details>
+<summary><i>This model is the foundation for all wall objects and stores the uploaded wall configurations.</i></summary>
+
 - Attributes:
   - `wall_config_hash (CharField)`: Unique hash of the wall configuration.
   - `status (CharField)`: Tracks the status of the configuration (`initialized`, `calculated`, `error`, etc.).
@@ -94,20 +94,21 @@ The **ORM models** are implemented using Django's `models.Model` class.
   - `date_created (DateTimeField)`: Timestamp for when the configuration was created.  
   <br>
 
-#### *3.2.2* WallConfigStatusEnum
-*Enumeration defining the possible statuses for a `WallConfig`*.
-- Values:
-  - `initialized`: Created and pending for processing; may be precomputed if it meets ***full-range*** caching criteria.
-  - `celery_calculation`: The configuration is being processed asynchronously by Celery.
-  - `error`: A failure occurred during processing, preventing simulation completion.
-  - `calculated`: Fully computed for the ***full-range*** of all possible [`num_crews`](Wall-Construction-Overview#2-number-of-crews-query-parameter) values and stored in the DB.
-  - `partially_calculated`: Processed and stored in the DB for specific [`num_crews`](Wall-Construction-Overview#2-number-of-crews-query-parameter), but not precomputed for all possible cases.
-  - `ready_for_deletion`: Any existing calculations related to the `WallConfig` are aborted, and the object is marked for deletion.
+- WallConfigStatusEnum  
+  *Enumeration defining the possible statuses for a `WallConfig`*.
+  - Values:
+    - `initialized`: Created and pending for processing; may be precomputed if it meets ***full-range*** caching criteria.
+    - `celery_calculation`: The configuration is being processed asynchronously by Celery.
+    - `error`: A failure occurred during processing, preventing simulation completion.
+    - `calculated`: Fully computed for the ***full-range*** of all possible [`num_crews`](Wall-Construction-Overview#2-number-of-crews-query-parameter) values and stored in the DB.
+    - `partially_calculated`: Processed and stored in the DB for specific [`num_crews`](Wall-Construction-Overview#2-number-of-crews-query-parameter), but not precomputed for all possible cases.
+    - `ready_for_deletion`: Any existing calculations related to the `WallConfig` are aborted, and the object is marked for deletion.
+    <br>
+</details>
 
-##
-
-#### *3.2.3* WallConfigReference
-*Tracks user uploads of wall configuration files and links them to a `WallConfig` instance.*
+#### *3.2.2* WallConfigReference
+<details>
+<summary><i>Tracks user uploads of wall configuration files and links them to a <b>WallConfig</b> instance.</i></summary>
 
 - Behavior:
   - *If a different user uploads the same configuration file, a new `WallConfigReference` instance is created, linking to the existing `WallConfig`.*
@@ -121,20 +122,22 @@ The **ORM models** are implemented using Django's `models.Model` class.
   - `date_created (DateTimeField)`: Timestamp for when the file was uploaded.  
   <br>
 
-#### *3.2.4* WallConfigReferenceStatusEnum
-*Enumeration defining the possible statuses for a `WallConfigReference`*:
-- Values:
-  - `available`: No calculations are in progress for this reference.
-  - `celery_calculation`: Processing via Celery is in progress.
-  - `sync_calculation`: Processing is happening synchronously.
+- WallConfigReferenceStatusEnum  
+  *Enumeration defining the possible statuses for a `WallConfigReference`*:
+  - Values:
+    - `available`: No calculations are in progress for this reference.
+    - `celery_calculation`: Processing via Celery is in progress.
+    - `sync_calculation`: Processing is happening synchronously.
 
 - Uniqueness Constraint:
   - `unique_together`: (user, config_id)
 
-##
+</details>
 
-#### *3.2.5* Wall
-*Each `Wall` instance represents a build simulation using a specific `WallConfig`.*
+#### *3.2.3* Wall
+<details>
+<summary><i>Each <b>Wall</b> instance represents a build simulation using a specific <b>WallConfig</b>>.</i></summary>
+
 
 - Attributes:
   - `wall_config (ForeignKey)`: Links to the associated `WallConfig`.
@@ -147,10 +150,11 @@ The **ORM models** are implemented using Django's `models.Model` class.
 - Uniqueness Constraint:
   - `unique_together`: (wall_config_hash, num_crews)
 
-##
+</details>
 
-#### *3.2.6* WallProgress
-*Stores the daily progress of a `Wall` simulation.*
+#### *3.2.4* WallProgress
+<details>
+<summary><i>Stores the daily progress of a <b>Wall</b> simulation.</i></summary>
 
 - Attributes:
   - `wall (ForeignKey)`: Links to the related `Wall`.
@@ -161,6 +165,8 @@ The **ORM models** are implemented using Django's `models.Model` class.
 - Uniqueness Constraint:
   - `unique_together`: (wall, day)
   <br>
+
+</details>
 
 ##
 

@@ -143,7 +143,7 @@
   </i>
 
 
-💡 *These files are loaded dynamically based on the **deployment environment**.*  
+🗒️ *These files are loaded dynamically based on the **deployment environment**.*  
 <br>
 
 ## *3.* Complete Index of Environment Variables

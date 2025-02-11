@@ -261,7 +261,7 @@
 <br>
 
 ---
-**Next**:&emsp;&nbsp; [***ORM Models***](ORM-Models)  
+**Next**:&emsp;&nbsp; [***DRF Configuration***](DRF-Configuration)  
 **Back to**: [***System Overview***](System-Overview)  
 
 [*Return to Top*](#)  

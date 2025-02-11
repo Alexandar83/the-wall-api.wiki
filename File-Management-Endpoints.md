@@ -102,10 +102,10 @@ The following files handle file management operations:
 ### *5.1* Data Model Overview
 - The **Wall API** uses two ORM models to manage uploaded wall configuration files:  
   - `WallConfig`: Stores unique wall configuration data.  
-  💡 *Complete [WallConfig ORM Model breakdown](ORM-Models#21-wallconfig)*
+  💡 *Complete [WallConfig ORM Model breakdown](PostgreSQL-Database-Configuration#321-wallconfig)*
 
   - `WallConfigReference`: Tracks user file uploads and links them to the corresponding `WallConfig` instance.  
-  💡 *Complete [WallConfigReference ORM Model breakdown](ORM-Models#22-wallconfigreference)*
+  💡 *Complete [WallConfigReference ORM Model breakdown](PostgreSQL-Database-Configuration#322-wallconfigreference)*
 
 ### *5.2* Key Behaviors  
 

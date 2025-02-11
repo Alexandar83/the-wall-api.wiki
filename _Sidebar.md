@@ -41,7 +41,6 @@
 
 - [System Overview](System-Overview)  
 - [Project Folder Structure](Project-Folder-Structure)  
-- [ORM Models](ORM-Models)  
 - Django Rest Framework  
   - [DRF Configuration](DRF-Configuration)  
   - [API URL Routing](API-URL-Routing)  

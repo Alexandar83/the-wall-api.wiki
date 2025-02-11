@@ -7,9 +7,7 @@
 
 #### 2. [Project Folder Structure](Project-Folder-Structure)  
 
-#### 3. [ORM Models](ORM-Models)  
-
-#### 4. Django Rest Framework  
+#### 3. Django Rest Framework  
 - [DRF Configuration](DRF-Configuration)  
 - [API URL Routing](API-URL-Routing)  
 - [Authentication (Djoser)](Authentication-Djoser)  
@@ -18,15 +16,15 @@
 - [Error Handling](Error-Handling)  
 - [API Throttling](API-Throttling)  
 
-#### 5. [Environment Variables Index](Environment-Variables-Index)  
-#### 6. [PostgreSQL - Database Configuration](PostgreSQL-Database-Configuration)  
-#### 7. [Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-Celery-Message-Broker)  
-#### 8. [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing)  
-#### 9. [Concurrent Simulation Modes - Multiprocessing / Threading](Concurrent-Simulation-Modes)  
-#### 10. [Logging Details](Logging-Details)  
-#### 11. [Test Suite](Test-Suite)  
-#### 12. [Docker](Docker)  
-#### 13. [DRF Spectacular](DRF-Spectacular)
+#### 4. [Environment Variables Index](Environment-Variables-Index)  
+#### 5. [PostgreSQL - Database Configuration](PostgreSQL-Database-Configuration)  
+#### 6. [Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-Celery-Message-Broker)  
+#### 7. [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing)  
+#### 8. [Concurrent Simulation Modes - Multiprocessing / Threading](Concurrent-Simulation-Modes)  
+#### 9. [Logging Details](Logging-Details)  
+#### 10. [Test Suite](Test-Suite)  
+#### 11. [Docker](Docker)  
+#### 12. [DRF Spectacular](DRF-Spectacular)
 
 ---
 **Back to**: [***Detailed Functional Specification***](Detailed-Functional-Specification)  

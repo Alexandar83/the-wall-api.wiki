@@ -122,13 +122,13 @@ The following DRF files manage profiles endpoints-related data:
 - **The Wall API** uses database models to manage cost-tracking for different construction profiles.  
 
   - `WallConfig`: Stores wall configurations and associated cost parameters.  
-    💡 *See [WallConfig ORM Model](ORM-Models#21-wallconfig).*  
+    💡 *See [WallConfig ORM Model](PostgreSQL-Database-Configuration#321-wallconfig).*  
 
   - `Wall`: Represents a simulated build using a `WallConfig`.  
-    💡 *Check [Wall ORM Model](ORM-Models#23-wall).*  
+    💡 *Check [Wall ORM Model](PostgreSQL-Database-Configuration#323-wall).*  
 
   - `WallProgress`: Tracks daily progress, costs, and ice usage.  
-    💡 *See [WallProgress ORM Model](ORM-Models#24-wallprogress).*  
+    💡 *See [WallProgress ORM Model](PostgreSQL-Database-Configuration#324-wallprogress).*  
 
 ### *5.2* Key Operational Behaviors  
 - **Each `Wall` instance represents a complete construction simulation**, tracking costs and resource consumption.  

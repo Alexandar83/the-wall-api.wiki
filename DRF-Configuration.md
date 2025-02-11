@@ -110,7 +110,7 @@ These settings are managed in various `.env` files:
 
 ---
 **Next**:&emsp;&nbsp; [***API URL Routing***](API-URL-Routing)  
-**Back to**: [***ORM Models***](ORM-Models)  
+**Back to**: [***Project Folder Structure***](Project-Folder-Structure)  
 
 [*Return to Top*](#)  
 [*DTS Index*](Detailed-Technical-Specification)  

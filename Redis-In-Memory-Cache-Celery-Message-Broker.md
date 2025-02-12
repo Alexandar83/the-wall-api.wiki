@@ -61,6 +61,8 @@
         REDIS_PASSWORD = open(os.environ['REDIS_PASSWORD_FILE']).read().strip()
         REDIS_URL = REDIS_URL.replace('REDIS_PASSWORD', REDIS_PASSWORD)
     
+    CELERY_BROKER_URL = REDIS_URL.replace('REDIS_DB_NUMBER', REDIS_DB_NUMBER_CELERY)
+
     if not ACTIVE_TESTING:
         REDIS_URL = REDIS_URL.replace('REDIS_DB_NUMBER', REDIS_DB_NUMBER)
     else:
@@ -75,7 +77,8 @@
   | Variable                                                                                               | Description                                   |
   | ------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
   | [`REDIS_CACHE_TRANSIENT_DATA_TIMEOUT`](Environment-Variables-Index#redis_cache_transient_data_timeout) | Redis TTL (*Time To Live*) for transient data |
-  | [`REDIS_DB_NUMBER`](Environment-Variables-Index#redis_db_number)                                       | Redis database number                         |
+  | [`REDIS_DB_NUMBER`](Environment-Variables-Index#redis_db_number)                                       | In-memory caching database number             |
+  | [`REDIS_DB_NUMBER_CELERY`](Environment-Variables-Index#redis_db_number_celery)                         | Celery database number                        |
   | [`REDIS_PASSWORD`](Environment-Variables-Index#redis_password)                                         | Redis password                                |
   | [`REDIS_SOCKET_CONNECT_TIMEOUT`](Environment-Variables-Index#redis_socket_connect_timeout)             | Connection timeout in seconds                 |
   | [`REDIS_SOCKET_TIMEOUT`](Environment-Variables-Index#redis_socket_timeout)                             | Redis request timeout                         |

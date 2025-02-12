@@ -269,6 +269,9 @@ In **The Wall API**, concurrent database access from **user interactions** and *
   - Uses **xxhash** to generate a **64-bit integer digest**, which is then split into two **31-bit integers** (`lock_id1`, `lock_id2`) to fit within PostgreSQL’s **signed 32-bit integer range**. 
   - Ensures that different processes derive the **same lock key for the same object**, maintaining synchronization across operations.  
 
+  🗒️ *The input `cache_lock_key` is generated reusing the [*Redis Cache Keys Construction Logic*](Redis-In-Memory-Cache-Celery-Message-Broker#42-redis-cache-keys-construction-logic).*  
+  <br>
+
 - **Lock Acquisition** (`acquire_db_lock`)  
   - Uses `pg_try_advisory_lock(%s, %s)` to attempt acquiring a lock **without blocking execution**.  
   - Returns `True` **if the lock is acquired**, `False` otherwise.  

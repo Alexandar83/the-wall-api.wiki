@@ -62,7 +62,9 @@
 
   🗒️ *For the **Production v2** environment, the values of `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` are stored in **Docker secrets files** instead of `.env` files.*  
 
-  💡 *For a detailed breakdown of each environment variable, refer to the [PostgreSQL Database Configuration](Environment-Variables-Index#32-postgresql-database-configuration) section of the **Environment Variables Index** page.*  
+  💡 *`config/envs/` folder breakdown → [Environment Configuration Files Folder Structure](Environment-Variables-Index#2-environment-configuration-files).*  
+  
+  💡 *Detailed description of the DB environment variables → **Environment Variables Index** - [PostgreSQL Database Configuration](Environment-Variables-Index#32-postgresql-database-configuration).*  
   <br>
 
 ## *3.* ORM Models

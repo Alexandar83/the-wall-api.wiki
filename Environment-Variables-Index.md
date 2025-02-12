@@ -118,11 +118,11 @@
 
 ### *2.1.* Folder Organization and Purpose
 
-- **Common settings** are defined in the `config/envs/common/` folder and are shared across all environments.  
+- *Common settings* are defined in the `config/envs/common/` folder and are shared across all environments.  
 
-- **Development-specific settings** are stored in `config/envs/dev/`.  
+- *Development-specific settings* are stored in `config/envs/dev/`.  
 
-- **Production-specific settings** are located in `config/envs/prod/`.  
+- *Production-specific settings* are located in `config/envs/prod/`.  
 
 ### *2.2* Folder structure:
 

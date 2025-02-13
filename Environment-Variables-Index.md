@@ -53,7 +53,8 @@
    <span>&#8195;&#8195;&#8195;</span><a href="#celery_result_expires">CELERY_RESULT_EXPIRES</a><br>
    <span>&#8195;&#8195;&#8195;</span><a href="#celery_task_priority">CELERY_TASK_PRIORITY</a><br>
    <span>&#8195;&#8195;&#8195;</span><a href="#celery_worker_prefetch_multiplier">CELERY_WORKER_PREFETCH_MULTIPLIER</a><br>
-   <span>&#8195;&#8195;&#8195;</span><a href="#light_celery_config">LIGHT_CELERY_CONFIG</a>
+   <span>&#8195;&#8195;&#8195;</span><a href="#light_celery_config">LIGHT_CELERY_CONFIG</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#started_from_celery_service">STARTED_FROM_CELERY_SERVICE</a><br>
    </details>
 
    <details>
@@ -1538,6 +1539,53 @@
 
 </details>
 <!--/LIGHT_CELERY_CONFIG-->
+
+##
+
+<!--STARTED_FROM_CELERY_SERVICE-->
+<a id="started_from_celery_service"></a>
+<details>
+<summary>STARTED_FROM_CELERY_SERVICE</summary>
+
+- **Description**:  
+
+  Identifies whether the application is **started from the Celery service**.
+
+- **Usage**:  
+
+  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+
+  - **Loaded from**:
+    - **Demo**: *(Not used)*
+    - **Development**: `docker-compose-dev.yml`
+    - **Production v1, v2**: *(Not used)*
+
+  - **Behavior**:
+    - Used in `env_utils.py` to ensure proper service resolution for the **PostgreSQL** and **Celery** services in ***`dev`*** mode:
+
+      ```python
+      STARTED_FROM_CELERY_SERVICE = os.getenv('STARTED_FROM_CELERY_SERVICE', 'False') == 'True'
+      ```
+      
+      - PosgreSQL
+      
+        ```python
+        if PROJECT_MODE == 'dev' and STARTED_FROM_CELERY_SERVICE and DATABASES:
+          DATABASES['default']['HOST'] = 'postgres'
+        ```
+
+      - Celery
+      
+        ```python
+        if PROJECT_MODE == 'dev' and STARTED_FROM_CELERY_SERVICE:
+            CELERY_BROKER_URL = CELERY_BROKER_URL.replace('localhost', 'redis')
+        ```
+
+    - These settings ensure the PostgreSQL and Celery services are accessible both from the local machine and within the Docker network.
+    <br>
+
+</details>
+<!--/STARTED_FROM_CELERY_SERVICE-->
 
 ##
 

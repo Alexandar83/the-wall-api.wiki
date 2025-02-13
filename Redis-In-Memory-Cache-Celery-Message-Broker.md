@@ -69,8 +69,8 @@
         REDIS_URL = REDIS_URL.replace('REDIS_DB_NUMBER', '1')
     ```
 
-    </details>
-    <br>
+  </details>
+  <br>
 
 - The values of these settings are loaded from `.env` files stored in the `config/envs/` folder.
 

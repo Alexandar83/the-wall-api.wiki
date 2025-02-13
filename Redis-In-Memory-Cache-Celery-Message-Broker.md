@@ -23,7 +23,7 @@
 - Redis is configured in:
   <details>
   <summary>
-  <a href="https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py"><strong>settings.py</strong></a>
+  <a href="https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py"><b>settings.py</b></a>
   </summary>
   <br>
         
@@ -49,7 +49,7 @@
 
   <details>
   <summary>
-  <a href="https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py"><strong>env_utils.py</strong></a>
+  <a href="https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py"><b>env_utils.py</b></a>
   </summary>
   <br>
 

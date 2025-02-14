@@ -20,7 +20,8 @@
    <span>&#8195;&#8195;&#8195;</span><a href="#api_version">API_VERSION</a><br>
    <span>&#8195;&#8195;&#8195;</span><a href="#debug">DEBUG</a><br>
    <span>&#8195;&#8195;&#8195;</span><a href="#max_user_wall_configs">MAX_USER_WALL_CONFIGS</a><br>
-   <span>&#8195;&#8195;&#8195;</span><a href="#project_mode">PROJECT_MODE</a>
+   <span>&#8195;&#8195;&#8195;</span><a href="#project_mode">PROJECT_MODE</a><br>
+   <span>&#8195;&#8195;&#8195;</span><a href="#secret_key">SECRET_KEY</a>
    </details>
 
    <details>
@@ -410,6 +411,65 @@
 
 </details>
 <!--/PROJECT_MODE-->
+
+##
+
+<!--SECRET_KEY-->
+<details>
+<summary id="secret_key">SECRET_KEY</summary>
+
+- **Description**:  
+
+  Defines the **cryptographic key** used by Django.  
+  It must be **kept secret** and should never be hardcoded in the repository.
+
+- **Usage**:  
+
+  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+
+  - **Loaded from**:
+    - **Demo**: `Dockerfile.demo`
+    - **Development**: `the_wall_api_dev.env`
+    - **Production v1**: `django_secret_key_prod.env`
+    - **Production v2**: *Docker secrets file*
+
+  - **Behavior**:
+    - Used in `settings.py`:
+
+      ```python
+      if PROJECT_MODE in ['dev', 'prod_v1', 'demo']:
+          SECRET_KEY = os.getenv('SECRET_KEY')
+      else:
+          SECRET_KEY = ''
+      
+      if not SECRET_KEY:
+        raise ImproperlyConfigured('The SECRET_KEY setting must not be empty. Set it in your environment variables.')
+      ```
+
+    - Required for:
+      - **Django cryptographic signing** (e.g., password hashing, CSRF tokens, session management).
+      - **Ensuring application security** by preventing certain types of attacks.
+      - **Generating cryptographic hashes** used in various security mechanisms.
+
+    - In `prod_v2`, the value is loaded from a **Docker secrets file** instead of an environment variable → `settings.py`:
+
+      ```python
+      elif PROJECT_MODE == 'prod_v2':
+          SECRET_KEY = open(os.environ['DJANGO_SECRET_KEY_FILE']).read().strip()
+      ```
+
+  - **Dependencies**:
+    - The value is managed, based on [`PROJECT_MODE`](#project_mode).
+##
+
+- **Additional Details**:  
+
+  - **Must never be exposed** in logs, error messages, or public repositories.
+  - In **production**, should be generated dynamically and stored securely.
+  - Changing the `SECRET_KEY` **invalidates all Django sessions** and can impact password hashes.
+
+</details>
+<!--/SECRET_KEY-->
 
 ##
 

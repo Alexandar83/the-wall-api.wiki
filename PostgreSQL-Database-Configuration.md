@@ -117,8 +117,8 @@ The **ORM models** are implemented using Django's `models.Model` class.
   - *Each user maintains an independent reference (`config_id`) to a `WallConfig`. This allows controlled access while avoiding data duplication.*
 
 - Attributes:
-  - `user (ForeignKey)`: The owner of the uploaded file.
-  - `wall_config (ForeignKey)`: Links to the associated `WallConfig`.
+  - `user (ForeignKey)`: The owner of the uploaded file. ***Cascade deletion*** is configured on `User` deletion.
+  - `wall_config (ForeignKey)`: Links to the associated `WallConfig`. ***Cascade deletion*** is configured on `WallConfig` deletion.
   - `config_id (CharField)`: A user-defined identifier for their wall configuration.
   - `status (CharField)`: Tracks the processing state (`available`, `sync_calculation`, etc.).
   - `date_created (DateTimeField)`: Timestamp for when the file was uploaded.  
@@ -142,7 +142,7 @@ The **ORM models** are implemented using Django's `models.Model` class.
 
 
 - Attributes:
-  - `wall_config (ForeignKey)`: Links to the associated `WallConfig`.
+  - `wall_config (ForeignKey)`: Links to the associated `WallConfig`. ***Cascade deletion*** is configured on `WallConfig` deletion.
   - `wall_config_hash (CharField)`: Stores the hash of the used configuration.
   - `num_crews (IntegerField)`: Number of crews assigned to the construction.
   - `total_ice_amount (BigIntegerField)`: Total ice required for the build.
@@ -159,7 +159,7 @@ The **ORM models** are implemented using Django's `models.Model` class.
 <summary><i>Stores the daily progress of a <b>Wall</b> simulation.</i></summary>
 
 - Attributes:
-  - `wall (ForeignKey)`: Links to the related `Wall`.
+  - `wall (ForeignKey)`: Links to the related `Wall`. ***Cascade deletion*** is configured on `Wall` deletion.
   - `day (IntegerField)`: Day number in the construction timeline.
   - `ice_amount_data (JSONField)`: Records the ice used on that day.
   - `date_created (DateTimeField)`: Timestamp for when the progress was recorded.  
@@ -179,6 +179,19 @@ The **ORM models** are implemented using Django's `models.Model` class.
   - `WallConfigReference` ensures that each user maintains a unique reference to a configuration without creating redundant data.  
 
   ✔ *This approach minimizes database storage overhead while maintaining individual user access to shared configurations.*  
+  <br>
+
+- ***Automatic Cleanup & Referential Integrity***
+
+  - Cascade deletion is enforced, ensuring that when an instance is removed, all related entries are deleted as well.
+  - The `on_delete=models.CASCADE` rule is applied to `WallConfigReference`, `Wall`, and `WallProgress` objects.
+
+  ✔ *This approach enforces strict data integrity while keeping the database clean and efficient.*  
+  *It ensures no orphaned references remain after deletion and eliminates the need for explicit deletions of dependent objects.*  
+
+  ⚠️ ***Exception:** Cascade deletion is not applied to `WallConfig` when a user is deleted, as multiple users may reference the same configuration.*  
+  🔄 *If the last user associated with a `WallConfig` deletes their account, the system attempts to delete the `WallConfig`. If an unexpected error occurs, it may remain orphaned.*  
+  ✔ *To handle such cases, a scheduled DB cleanup task runs via Celery Beat, ensuring orphaned configurations are periodically cleaned up.*  
   <br>
 
 - ***Uniqueness Constraints***

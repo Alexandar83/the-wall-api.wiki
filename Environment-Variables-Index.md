@@ -415,8 +415,9 @@
 ##
 
 <!--SECRET_KEY-->
+<a id="secret_key"></a>
 <details>
-<summary id="secret_key">SECRET_KEY</summary>
+<summary>SECRET_KEY</summary>
 
 - **Description**:  
 

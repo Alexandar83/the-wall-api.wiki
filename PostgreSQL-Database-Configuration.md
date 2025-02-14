@@ -198,7 +198,7 @@ The **ORM models** are implemented using Django's `models.Model` class.
   ✔ *To handle such cases, a scheduled DB cleanup task runs via Celery Beat, ensuring orphaned configurations are periodically cleaned up.*  
   <br>
 
-  💡 *For more details on the Celery `delete_unused_wall_configs_task`, refer to the dedicated [Concurrent Tasks](Celery-Asynchronous-Task-Processing#41-concurrent-tasks) section in the **Celery Asynchronous Task Processing** page.*  
+  💡 *For more details on the Celery `delete_unused_wall_configs_task`, refer to the dedicated [Concurrent Tasks](Celery-Asynchronous-Task-Processing#412-list-of-concurrent-tasks) section in the **Celery Asynchronous Task Processing** page.*  
   <br>
 
 - ***Uniqueness Constraints***

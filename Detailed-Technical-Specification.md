@@ -1,4 +1,4 @@
-*The **Detailed Technical Specification (DTS) Index** provides a structured navigation guide to the core technical documentation of the system. It serves as a reference point for understanding the architecture, configuration, and implementation details of various components. Each section below links to a dedicated page that elaborates on specific aspects of the system.*  
+*The **Detailed Technical Specification (DTS) Index** provides a structured navigation guide to the core technical documentation of the system. It serves as a reference point for understanding the architecture, configuration, and implementation details of various components. Each section below links to a dedicated page that elaborates on specific aspects of the system, including **detailed explanations of the design reasoning** behind each component.*  
 <br>
 
 ## Technical Specification Index

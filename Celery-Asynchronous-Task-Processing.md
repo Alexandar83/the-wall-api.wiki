@@ -21,12 +21,13 @@
   &emsp; 4.1.3 [Abort Signals](#413-abort-signals)  
   4.2 [Sequential Tasks](#42-sequential-tasks)  
   4.3 [Test Task Wrappers](#43-test-task-wrappers)
+  <br>
 
 ## *1.* Overview
 
 In **The Wall API**, Celery is configured to work with **Redis** as a message broker. It runs **multiple task workers**, each optimized for handling different types of workloads:
-- **Celery Worker 1** handles **sequential tasks**, ensuring ordered execution.
-- **Celery Worker 2** manages **concurrent tasks**, enabling parallel execution for high-throughput workloads.
+- **Celery Worker 1** manages **concurrent tasks**, enabling parallel execution for high-throughput workloads.
+- **Celery Worker 2** handles **sequential tasks**, ensuring ordered execution.
 - **Celery Beat** schedules **periodic tasks**, such as cleanup and archival jobs.  
 <br>
 
@@ -80,7 +81,7 @@ In **The Wall API**, Celery is configured to work with **Redis** as a message br
 
   </details>
 
-    - ✔ *`configure_connections_settings()` isolates connection setup and supports the **lightweight Celery Beat mode**, allowing Beat to start without full Django initialization. It is reused across all services in the app.*  
+    - ✔ *`configure_connections_settings()` isolates connection setup and supports the **lightweight Celery Beat mode**, allowing Beat to start without full Django initialization. It is reused in the `postgres` and `redis` services' connection setup.*  
     <br>
 
 - The values of these settings are loaded from `.env` files stored in the `config/envs/` folder.
@@ -156,7 +157,7 @@ The Celery setup in **The Wall API** consists of **two workers** and **a periodi
 - Spins up dynamically during test execution and shuts down afterward.
 - Used in `test_celery_concurrent_tasks.ConcurrentCeleryTasksTestBase`, where it is started via the `start_worker()` API from `celery.contrib.testing.worker`.
 
-✔ *The Embedded Celery Worker allows test cases to execute real Celery tasks without requiring a full Celery worker instance, minimizing resource usage while maintaining execution fidelity.*  
+✔ *The Embedded Celery Test Worker allows test cases to execute real Celery tasks without requiring a full Celery worker instance, minimizing resource usage while maintaining execution fidelity.*  
 ✔ *By isolating test-related tasks, it guarantees a reliable testing environment without affecting production operations.*  
 <br>
 
@@ -199,7 +200,7 @@ Concurrent tasks allow **parallel execution**, improving performance for compute
 - *Trigger type:*
   - Normal App Use
 - *Sent from:*
-  - Direct Task Call from initial upload full-range simulations or during subsequent on-demand requests.
+  - Directly sent from the application on initial upload full-range simulations or during subsequent on-demand requests.
 - *Description:*
   - Orchestrates the creation of multiple wall configurations.
   - Listens for deletion signals and aborts execution if needed.  
@@ -234,7 +235,7 @@ Concurrent tasks allow **parallel execution**, improving performance for compute
 - *Trigger type:*
   - Beat or Normal App Use
 - *Sent from:*
-  - Direct Task Call from `Delete File` or `Delete User` requests.
+  - Directly sent from the application when a file or user deletion occurs.
   - Beat Scheduler - DB cleanup task.
 - *Description:* Initiates the deletion of wall configurations orphaned by:
   - On-demand deletion of uploaded files.
@@ -295,7 +296,7 @@ Test task wrappers facilitate **sending tasks to the** `test_queue`, ensuring th
 
 - **Wrap actual Celery tasks** in `tasks.py` with `@shared_task(queue='test_queue')` to redirect execution to the `test queue`.  
 - **Enable integration testing** of Celery tasks, ensuring proper execution without interfering with the main workers.  
-- **Executed within the embedded Celery worker**, which runs only during test execution.  
+- **Executed within the Embedded Celery Test worker**, which runs only during test execution and ensures that test-related Celery tasks remain fully isolated from production processing.
 - **Ensure behavior validation** by mirroring actual task execution conditions while keeping test data separate.  
 
 ✔ *By using dedicated test wrappers, the system verifies Celery execution under real conditions while maintaining strict test isolation.*  

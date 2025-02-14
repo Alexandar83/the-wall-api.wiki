@@ -160,19 +160,19 @@
 ---
 
 ### *3.* Configuration
-|                                       |                                                                                                      |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| ***config/***                         | **Contains configuration files for Docker, environments,<br>scripts, and application settings.**     |
-| &emsp;├── *docker/*                   | Docker-related files for creating containerized environments.                                        |
-| &emsp;├── *envs/*                     | Environment-specific configuration files.                                                            |
-| &emsp;&emsp;&emsp;&emsp;├── *common/* | Common environment configurations.                                                                   |
-| &emsp;&emsp;&emsp;&emsp;├── *dev/*    | Development environment configuration files.                                                         |
-| &emsp;&emsp;&emsp;&emsp;└── *prod/*   | Production environment configuration files.                                                          |
-| &emsp;├── *scripts/*                  | Various utility and startup scripts.                                                                 |
-| &emsp;&emsp;&emsp;&emsp;├── *common/* | Common scripts shared across environments and platforms.                                             |
-| &emsp;&emsp;&emsp;&emsp;├── *docker/* | Docker-specific scripts.                                                                             |
-| &emsp;&emsp;&emsp;&emsp;└── *linux/*  | Linux-specific scripts.                                                                              |
-| &emsp;└── *secrets/*                  | Stores files used for Docker Swarm secrets management<br>*(e.g., PostgreSQL and Redis credentials).* |
+|                                       |                                                                                                                             |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| ***config/***                         | **Contains configuration files for Docker, environments,<br>scripts, and application settings.**                            |
+| &emsp;├── *docker/*                   | Docker-related files for creating containerized environments.                                                               |
+| &emsp;├── *envs/*                     | Environment-specific configuration files.                                                                                   |
+| &emsp;&emsp;&emsp;&emsp;├── *common/* | Common environment configurations.                                                                                          |
+| &emsp;&emsp;&emsp;&emsp;├── *dev/*    | Development environment configuration files.                                                                                |
+| &emsp;&emsp;&emsp;&emsp;└── *prod/*   | Production environment configuration files.                                                                                 |
+| &emsp;├── *scripts/*                  | Various utility and startup scripts.                                                                                        |
+| &emsp;&emsp;&emsp;&emsp;├── *common/* | Common scripts shared across environments and platforms.                                                                    |
+| &emsp;&emsp;&emsp;&emsp;├── *docker/* | Docker-specific scripts.                                                                                                    |
+| &emsp;&emsp;&emsp;&emsp;└── *linux/*  | Linux-specific scripts.                                                                                                     |
+| &emsp;└── *secrets/*                  | Stores files used for Docker Swarm secrets management<br>*(e.g., PostgreSQL and Redis credentials, and Django SECRET_KEY).* |
 <br>
 
 
@@ -209,17 +209,18 @@
 
 <br>
 
-|                          |                                                              |
-| ------------------------ | ------------------------------------------------------------ |
-| **Common (`common/`)**   |                                                              |
-| `redis.conf`             | Base Redis configuration shared across all environments.     |
-| **Development (`dev/`)** |                                                              |
-| `postgres_dev.env`       | PostgreSQL credentials for the development environment.      |
-| `the_wall_api_dev.env`   | Environment variables for **`The Wall API`** in development. |
-| **Production (`prod/`)** |                                                              |
-| `postgres_prod.env`      | PostgreSQL credentials for the prod v1 environment.          |
-| `redis_prod.env`         | Redis credentials for the prod v1 environment.               |
-| `the_wall_api_prod.env`  | Environment variables for **`The Wall API`** in production.  |
+|                              |                                                              |
+| ---------------------------- | ------------------------------------------------------------ |
+| **Common (`common/`)**       |                                                              |
+| `redis.conf`                 | Base Redis configuration shared across all environments.     |
+| **Development (`dev/`)**     |                                                              |
+| `postgres_dev.env`           | PostgreSQL credentials for the development environment.      |
+| `the_wall_api_dev.env`       | Environment variables for **`The Wall API`** in development. |
+| **Production (`prod/`)**     |                                                              |
+| `django_secret_key_prod.env` | Django secret key for the prod v1 environment.               |
+| `postgres_prod.env`          | PostgreSQL credentials for the prod v1 environment.          |
+| `redis_prod.env`             | Redis credentials for the prod v1 environment.               |
+| `the_wall_api_prod.env`      | Environment variables for **`The Wall API`** in production.  |
 
 </details>
 <br>
@@ -251,6 +252,7 @@
 
 | *Used in prod v2 environment* |                                                 |
 | ----------------------------- | ----------------------------------------------- |
+| `django_secret_key.txt`       | Django secret key Docker Swarm secret.          |
 | `postgres_db.txt`             | DB name Docker Swarm secret for PostgreSQL.     |
 | `postgres_password.txt`       | DB password Docker Swarm secret for PostgreSQL. |
 | `postgres_user.txt`           | DB user Docker Swarm  secret for PostgreSQL.    |

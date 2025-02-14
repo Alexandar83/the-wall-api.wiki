@@ -15,6 +15,7 @@
     - ***`config/envs/prod/the_wall_api_prod.env`***
     
   - Docker secrets files *(containing the PostgreSQL and Redis credentials)*:
+    - ***`config/secrets/django_secret_key.txt`***
     - ***`config/secrets/postgres_db.txt`***
     - ***`config/secrets/postgres_password.txt`***
     - ***`config/secrets/postgres_user.txt`***
@@ -34,6 +35,7 @@ docker swarm init
 **3.** Create the host machine docker secrets for the PostgreSQL and Redis passwords:
 
 ```bash
+docker secret create django_secret_key config/secrets/django_secret_key.txt
 docker secret create postgres_db config/secrets/postgres_db.txt
 docker secret create postgres_password config/secrets/postgres_password.txt
 docker secret create postgres_user config/secrets/postgres_user.txt

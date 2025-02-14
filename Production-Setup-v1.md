@@ -11,6 +11,7 @@
 - Ensure the following folder structure and files are placed in a folder of your choice:  
 
   - ***`config/envs/common/redis.conf`***
+  - ***`config/envs/prod/django_secret_key_prod.env`***
   - ***`config/envs/prod/postgres_prod.env`***
   - ***`config/envs/prod/redis_prod.env`***
   - ***`config/envs/prod/the_wall_api_prod.env`***  

@@ -87,8 +87,8 @@ In **The Wall API**, Celery is configured to work with **Redis** as a message br
 - The values of these settings are loaded from `.env` files stored in the `config/envs/` folder.
   | Variable                                                                                             | Description                                                 |
   | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-  | [`CELERY_BROKER_URL`](Environment-Variables-Index#celery_broker_url)                                 | Message broker URL                                          |
-  | [`CELERY_RESULT_BACKEND`](Environment-Variables-Index#celery_result_backend)                         | Redis URL for Celery task results storage                   |
+  | [`CELERY_BROKER_URL`](Environment-Variables-Index#celery_broker_url)                                 | Message broker main URL                                     |
+  | [`CELERY_RESULT_BACKEND`](Environment-Variables-Index#celery_result_backend)                         | Message broker URL for Celery task results storage          |
   | [`CELERY_RESULT_EXPIRES`](Environment-Variables-Index#celery_result_expires)                         | Duration (in seconds) before task results expire            |
   | [`CELERY_TASK_PRIORITY`](Environment-Variables-Index#celery_task_priority)                           | Task priority level                                         |
   | [`CELERY_WORKER_PREFETCH_MULTIPLIER`](Environment-Variables-Index#celery_worker_prefetch_multiplier) | Number of prefetched tasks before workers processing starts |
@@ -103,13 +103,20 @@ In **The Wall API**, Celery is configured to work with **Redis** as a message br
 ### *2.2* Celery Application Setup
 
 - **[celery.py](https://github.com/Alexandar83/the-wall-api/blob/main/config/celery.py) - Celery Initialization**  
+  
   - **Initializes** Celery in:
-    - ***Full mode (Workers)*** – Loads Django settings and auto-discovers tasks across registered apps.
-    - ***Lightweight mode (Beat)*** – Skips full Django initialization, using [`LIGHT_CELERY_CONFIG`](Environment-Variables-Index#light_celery_config) and `env_utils.configure_connections_settings()` to reduce resource usage.
+    - ***Full mode (Workers)***
+      - Loads Django settings.
+      - Auto-discovers tasks across registered apps.
+    
+    - ***Lightweight mode (Beat)***
+      - Skips the full load of the Django settings, using [`LIGHT_CELERY_CONFIG`](Environment-Variables-Index#light_celery_config) and `env_utils.configure_connections_settings()` to reduce resource usage.
+      - Imports the scheduled tasks manually.
+    
+      ✔ *The lightweight mode is specifically designed to optimize Celery Beat, reducing memory usage and startup time by avoiding full Django initialization.*  
+      <br>
 
-  - **Configures** the periodic task scheduler (***Celery Beat***), enabling scheduled executions. 
-
-  ✔ *The lightweight mode is specifically designed to optimize Celery Beat, reducing memory usage and startup time by avoiding full Django initialization.*  
+  - **Configures** the periodic task scheduler (***Celery Beat***), enabling scheduled executions.  
   <br>
 
 - **[apps.py](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/apps.py) - Celery Tasks Discovery**  
@@ -120,7 +127,7 @@ In **The Wall API**, Celery is configured to work with **Redis** as a message br
 
 ## *3.* Celery System Architecture
 
-The Celery setup in **The Wall API** consists of **two workers** and **a periodic task scheduler (Celery Beat)**.  
+The Celery setup in **The Wall API** consists of **two main workers**, **a periodic task scheduler (Celery Beat)**, and an **embedded Celery test worker**.  
 <br>
 
 ### *3.1* Celery Workers and Beat Scheduler   
@@ -198,12 +205,12 @@ Concurrent tasks allow **parallel execution**, improving performance for compute
 <br>
 
 - *Trigger type:*
-  - Normal App Use
+  - Normal App Use.
 - *Sent from:*
-  - Directly sent from the application on initial upload full-range simulations or during subsequent on-demand requests.
+  - Directly sent from the application on initial upload involving full-range simulations, or during subsequent on-demand requests.
 - *Description:*
-  - Orchestrates the creation of multiple wall configurations.
-  - Listens for deletion signals and aborts execution if needed.  
+  - Orchestrates the creation of multiple [*Walls*](PostgreSQL-Database-Configuration#323-wall), by sending a task group of multiple `create_wall_task`.
+  - Listens for deletion signals and [*aborts*](#413-abort-signals) execution if needed.  
 
 ✔ *A centralized orchestration task ensures proper tracking of task execution, handling failures, and managing retries in a structured way.*  
 ✔ *State management prevents duplicate processing by locking `WallConfig.status = CELERY_CALCULATION` before task execution begins.*  
@@ -217,11 +224,11 @@ Concurrent tasks allow **parallel execution**, improving performance for compute
 <br>
 
 - *Trigger type:*
-  - Normal App Use
+  - Normal App Use.
 - *Sent from:*
-  - Task Group Execution from ***orchestrate_wall_config_processing_task***
+  - Task Group Execution from ***orchestrate_wall_config_processing_task***.
 - *Description:* 
-  - Processes and stores an individual [Wall](PostgreSQL-Database-Configuration#323-wall).  
+  - Processes and stores an individual [*Wall*](PostgreSQL-Database-Configuration#323-wall).  
 
 ✔ *Encapsulates the core logic for processing a wall.*
 </details><!--/create_wall_task-->
@@ -233,17 +240,18 @@ Concurrent tasks allow **parallel execution**, improving performance for compute
 <br>
 
 - *Trigger type:*
-  - Beat or Normal App Use
+  - Beat or Normal App Use.
 - *Sent from:*
-  - Directly sent from the application when a file or user deletion occurs.
+  - Directly sent from the application when a user deletes the last wall configuration file, related to a `WallConfig`.
   - Beat Scheduler - DB cleanup task.
-- *Description:* Initiates the deletion of wall configurations orphaned by:
-  - On-demand deletion of uploaded files.
-  - Cascading deletion of uploaded files during user account deletion.  
+- *Description:*
+  - Initiates the deletion of `WallConfig` instances orphaned by:
+    - On-demand deletion of the last wall configuration file associated with a `WallConfig` (*triggered by the application*).
+    - Cascading deletion of uploaded files when a user deletes their account without explicitly removing their files (*scheduled cleanup*).
+  - Sends a task chain of multiple `wall_config_deletion_task`.
 
-✔ *Ensures automatic cleanup of unused wall configurations, preventing database bloat and improving performance.*  
 ✔ *Triggered by both on-demand deletion requests and scheduled cleanup, ensuring timely removal of orphaned data.*  
-✔ *Uses task chaining with `wall_config_deletion_task` to ensure controlled and sequential deletion of related objects.*  
+✔ *Uses task chaining to ensure controlled and sequential deletion of related objects.*  
 </details><!--/delete_unused_wall_configs_task-->
 
 ##
@@ -253,9 +261,9 @@ Concurrent tasks allow **parallel execution**, improving performance for compute
 <br>
 
 - *Trigger type:*
-  - Beat or Normal App Use
+  - Beat or Normal App Use.
 - *Sent from:*
-  - Task Chain Execution from ***delete_unused_wall_configs_task***
+  - Task Chain Execution from ***delete_unused_wall_configs_task***.
 - *Description:*
   - Deletes a single wall configuration instance.  
 
@@ -266,12 +274,13 @@ Concurrent tasks allow **parallel execution**, improving performance for compute
 
 #### *4.1.3* Abort Signals  
 
-The **`orchestrate_wall_config_processing_task`** includes an abort mechanism to **prevent unnecessary computation** and ensure **clean termination** when a deletion request is detected.  
+An abort mechanism is implemented to **prevent unnecessary computation** and ensure **clean termination** when a deletion request is detected.  
+The ***orchestrate_wall_config_processing_task*** task:  
 
 - **Monitors for deletion signals** (`WallConfig.deletion_initiated` flag) to determine if an active processing task should be stopped.  
 - In case of a deletion signal during orchestration task execution, **sends an abort signal to running** `create_wall_task` tasks, ensuring that ongoing computations do not proceed unnecessarily.  
 - **Ensures *`graceful`* termination**, waiting for in-progress tasks to stop cleanly and log meaningful abort messages rather than forcefully interrupting execution.  
-- **Returns structured abort states** (`OK_0`, `OK_1`, `OK_2`), providing detailed insight into when and why a task was interrupted.  
+- **Returns structured abort states** (`OK_0`, `OK_1`, `OK_2`), indicating the specific stage at which a task was interrupted.  
 
 ✔ *This mechanism prevents wasted computation, ensures consistency, and keeps the system responsive to real-time changes in processing needs.*  
 <br>
@@ -286,8 +295,9 @@ Sent to the `sequential_tasks` queue to be processed by **worker 2**
 | `clean_old_archives_task` | **Beat Schedule**          | Deletes outdated archived files.  |
 | `log_error_task`          | **Normal Application Use** | Logs system errors for debugging. |
 
-
 ✔ *Sequential execution prevents race conditions when handling file operations and log management tasks.*  
+
+💡 *Envionment variables, for fine-grained control over the file maintenance and logging tasks → Environment Variables Index - [Logging Configuration](Environment-Variables-Index#38-logging-configuration)*  
 <br>
 
 ### *4.3* Test Task Wrappers  

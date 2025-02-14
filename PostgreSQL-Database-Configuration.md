@@ -185,13 +185,20 @@ The **ORM models** are implemented using Django's `models.Model` class.
 
   - Cascade deletion is enforced, ensuring that when an instance is removed, all related entries are deleted as well.
   - The `on_delete=models.CASCADE` rule is applied to `WallConfigReference`, `Wall`, and `WallProgress` objects.
+  - In addition, during on-demand `Delete File` requests, if the last reference to a `WallConfig` is deleted, the `WallConfig` is deleted via the dedicated `delete_unused_wall_configs_task`.
 
   ✔ *This approach enforces strict data integrity while keeping the database clean and efficient.*  
   *It ensures no orphaned references remain after deletion and eliminates the need for explicit deletions of dependent objects.*  
+  <br>
 
-  ⚠️ ***Exception:** Cascade deletion is not applied to `WallConfig` when a user is deleted, as multiple users may reference the same configuration.*  
-  🔄 *If the last user associated with a `WallConfig` deletes their account, the system attempts to delete the `WallConfig`. If an unexpected error occurs, it may remain orphaned.*  
+  ⚠️ ***Exception:** Cascade deletion is not applied to a `WallConfig` when a user is deleted, as multiple users may reference the same configuration.*  
+  *If the last user associated with a `WallConfig` deletes their account, without explicitly deleting all of their uploaded files,*  
+  *the files are deleted by the cascading deletion rule, but the related `WallConfig` objects remain orphaned.*  
+
   ✔ *To handle such cases, a scheduled DB cleanup task runs via Celery Beat, ensuring orphaned configurations are periodically cleaned up.*  
+  <br>
+
+  💡 *For more details on the Celery `delete_unused_wall_configs_task`, refer to the dedicated [Concurrent Tasks](Celery-Asynchronous-Task-Processing#41-concurrent-tasks) section in the **Celery Asynchronous Task Processing** page.*  
   <br>
 
 - ***Uniqueness Constraints***

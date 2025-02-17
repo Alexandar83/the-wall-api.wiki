@@ -1,4 +1,4 @@
-This page describes the **sequential and concurrent modes** used in the wall construction simulation process, detailing their execution models, synchronization mechanisms, and the rationale behind multiple concurrency implementations. It explains how **threading and multiprocessing** are used to simulate real-world crew coordination while showcasing different approaches to **task distribution, inter-process communication (IPC), and logging consistency** across execution modes.  
+*This page describes the **sequential and concurrent modes** used in the wall construction simulation process, detailing their execution models, synchronization mechanisms, and the rationale behind multiple concurrency implementations. It explains how **threading and multiprocessing** are used to simulate real-world crew coordination while showcasing different approaches to **task distribution, inter-process communication (IPC), and logging consistency** across execution modes.*  
 <br>
 
 ## Table of Contents

@@ -5,10 +5,13 @@
 
 1. [Overview](#1-overview)  
 2. [Error Handling Basics](#2-error-handling-basics)  
-   2.1 [Example Error Response Structure](#21-example-error-response-structure)  
-   2.2 [Known Errors](#22-known-errors)  
-   2.3 [Unknown Errors](#23-unknown-errors)  
-   2.4 [Sequential Error Logging with Celery](#24-sequential-error-logging-with-celery)  
+  2.1 [Example Error Response Structure](#21-example-error-response-structure)  
+  2.2 [Known Errors](#22-known-errors)  
+  2.3 [Unknown Errors](#23-unknown-errors)  
+  2.4 [Error Logging](#24-error-logging)  
+  &emsp;2.4.1 [Folder Structure](#241-folder-structure)  
+  &emsp;2.4.2 [Django's Built-in Logging System](#242-djangos-built-in-logging-system)  
+  2.5 [Sequential Error Logging with Celery](#25-sequential-error-logging-with-celery)  
 <br>
 
 ## *1.* Overview
@@ -88,18 +91,108 @@
   - The `tech_info` *(optional)* field is included to provide additional context about the exception.
 
 
-- The erros are logged in dedicated error files with additional error tracebacks details.  
-💡 *For further information, see the [Logging Details](Logging-Details) page.*  
+- The erros are logged in dedicated error files with additional error traceback details.  
 <br>
 
 💡 *For a full reference to all possible error response structures, refer to the [OpenAPI Schema](API-Access-Overview#4-detailed-openapi-documentation).*  
 <br>
 
-### *2.4* Sequential Error Logging with Celery
+## *2.4* Error Logging
 
-The error logging is processed asynchronously using **Celery**.  
+Error logging is configured in [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-💡 *For a detailed design rationale of sequential logging and `error_id` generation, see [Asynchronous Error Logging](Celery-Asynchronous-Task-Processing#TODO).*  
+### *2.4.1* Folder Structure
+
+- The `ERROR_LOG_FILES_CONFIG` dictionary in [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py) defines the complete folder structure for error logging, mapping each error category to its designated directory and log file.
+
+    | Folder Structure                                                               | Description                                           |
+    | ------------------------------------------------------------------------------ | ----------------------------------------------------- |
+    | &emsp;├── `logs/`                                                              | Root directory for all logs.                          |
+    | &emsp;&emsp;&emsp;&emsp;├── `caching/`                                         | Stores caching-related error logs.                    |
+    | &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;└── `caching_errors.log`       | Logs issues related to Redis caching failures.        |
+    | &emsp;&emsp;&emsp;&emsp;├── `celery_tasks/`                                    | Stores Celery task-related error logs.                |
+    | &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;└── `celery_tasks_errors.log`  | Captures errors from background Celery tasks.         |
+    | &emsp;&emsp;&emsp;&emsp;├── `wall_configuration/`                              | Stores wall configuration error logs.                 |
+    | &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;└── `wall_config_errors.log`   | Logs issues related to wall configuration processing. |
+    | &emsp;&emsp;&emsp;&emsp;├── `wall_creation/`                                   | Stores wall construction error logs.                  |
+    | &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;└── `wall_creation_errors.log` | Captures failures in wall construction processes.     |
+    <br>
+
+- Environment variables controlling the error logs folder structure:
+  - [`LOGS_DIR_NAME`](Environment-Variables-Index#logs_dir_name) - Name of the **main logs folder** inside the application.  
+  - [`ERROR_LOGS_DIR`](Environment-Variables-Index#error_logs_dir) - Root directory where all **error** logs are stored.  
+
+##
+
+### *2.4.2* Django's Built-in Logging System  
+
+- The `LOGGING` dictionary in [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py) configures Django’s built-in logging framework to facilitate **error logging**.  
+
+  | Logger Name          | Handlers                                      | Log Level |
+  | -------------------- | --------------------------------------------- | --------- |
+  | *caching*            | `caching_errors_file`, `console_logger`       | `ERROR`   |
+  | *celery_tasks*       | `celery_tasks_errors_file`, `console_logger`  | `ERROR`   |
+  | *wall_configuration* | `wall_config_errors_file`, `console_logger`   | `ERROR`   |
+  | *wall_creation*      | `wall_creation_errors_file`, `console_logger` | `ERROR`   |
+  <br>
+
+- **Log Handlers**
+
+  - Multiple handlers are defined in the `LOGGING` configuration to manage log output.
+  - All log files are managed using `logging.handlers.RotatingFileHandler`, ensuring that logs are automatically rotated when they reach a predefined size limit.  
+
+    | Handler Name                | Type                  | Target Destination                     | Rotation       | Formatter     |
+    | --------------------------- | --------------------- | -------------------------------------- | -------------- | ------------- |
+    | *caching_errors_file*       | `RotatingFileHandler` | `logs/errors/caching_errors.log`       | 5MB, 4 backups | `json`        |
+    | *celery_tasks_errors_file*  | `RotatingFileHandler` | `logs/errors/celery_tasks_errors.log`  | 5MB, 4 backups | `json`        |
+    | *wall_config_errors_file*   | `RotatingFileHandler` | `logs/errors/wall_config_errors.log`   | 5MB, 4 backups | `json`        |
+    | *wall_creation_errors_file* | `RotatingFileHandler` | `logs/errors/wall_creation_errors.log` | 5MB, 4 backups | `json`        |
+    | *console_logger*            | `StreamHandler`       | Console output                         | N/A            | `json_stdout` |
+
+    ✔ *The log rotation prevents excessive log file growth while maintaining historical logs for debugging.*  
+    <br>
+
+- **Log Formatters**
+
+  The `LOGGING` configuration defines custom json formatters to structure log messages consistently.
+
+  | Formatter Name | Description                                                                                             |
+  | -------------- | ------------------------------------------------------------------------------------------------------- |
+  | *json*         | Formats logs as JSON with fields for timestamp, message, level, traceback, request info, and error ID.  |
+  | *json_stdout*  | Similar to `json`, but formatted with *4-space indentation* for improved readability in console output. |
+  
+  - `utils.custom_json_formatter.CustomJsonFormatter`:  
+    - Extends `JsonFormatter` to customize JSON log formatting.  
+    - Renames fields:  
+        - *asctime → timestamp*  
+        - *levelname → level*  
+    - Enforces a structured field order:  
+        - `error_id`, `level`, `timestamp`, `request_info`, `message`, `traceback`  
+        <br>
+
+✔ *This logging setup centralizes error tracking, ensuring consistency across all error categories while preventing log file overgrowth.*
+
+##
+
+### *2.5* Sequential Error Logging with Celery
+
+Error logging is processed **asynchronously** using **Celery Worker 2**, ensuring sequential handling of log entries without blocking API responses.
+
+- **Error Logging Task**  
+  - All errors are logged via the `log_error_task`, which is sent to Celery Worker 2.  
+  - Worker 2 processes these log entries **sequentially**, preventing race conditions and ensuring ordered error tracking.
+
+- **Error ID Generation**  
+  - Each error entry is assigned a unique `error_id` for traceability.  
+  - The `unknown_errors_counter` sets the value of `error_id`, ensuring each logged instance receives a unique, sequential identifier.
+
+- **Global** `unknown_errors_counter` **in Redis**  
+  - A persistent `unknown_errors_counter` is stored in **Redis (DB2)** to track system-wide unexpected errors.  
+  - The counter is **incremented atomically**, preventing concurrency issues when multiple processes log errors simultaneously.  
+  - Unlike transient cache entries, this counter **is not subject to TTL eviction**, ensuring long-term error tracking.
+
+✔ *The Celery-based approach ensures that logging remains efficient, structured, and non-blocking while maintaining data integrity across concurrent API operations.*
+
 <br>
 
 ---

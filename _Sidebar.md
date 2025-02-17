@@ -55,8 +55,7 @@
 - [Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-Celery-Message-Broker)  
 - [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing)  
 - [Sequential and Concurrent Simulation Modes](Sequential-and-Concurrent-Simulation-Modes)  
-- [Logging Details](Logging-Details)  
 - [Test Suite](Test-Suite)  
-- [Docker](Docker)  
+- [Docker Configuration](Docker-Configuration)  
 - [DRF Spectacular](DRF-Spectacular)
 </details>  

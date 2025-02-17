@@ -408,7 +408,7 @@ Key characteristics of the multi-process simulation:
 <br>
 
 ---
-**Next**:&emsp;&nbsp; [***Logging Details***](Logging-Details)  
+**Next**:&emsp;&nbsp; [***Test Suite***](Test-Suite)  
 **Back to**: [***Celery - Asynchronous Task Processing***](Celery-Asynchronous-Task-Processing)  
 
 [*Return to Top*](#)  

@@ -21,10 +21,9 @@
 #### 6. [Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-Celery-Message-Broker)  
 #### 7. [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing)  
 #### 8. [Concurrent Simulation Modes - Multiprocessing / Threading](Concurrent-Simulation-Modes)  
-#### 9. [Logging Details](Logging-Details)  
-#### 10. [Test Suite](Test-Suite)  
-#### 11. [Docker](Docker)  
-#### 12. [DRF Spectacular](DRF-Spectacular)
+#### 9. [Test Suite](Test-Suite)  
+#### 10. [Docker Configuration](Docker-Configuration)  
+#### 11. [DRF Spectacular](DRF-Spectacular)
 
 ---
 **Back to**: [***Detailed Functional Specification***](Detailed-Functional-Specification)  

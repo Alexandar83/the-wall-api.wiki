@@ -186,6 +186,8 @@ The In-Memory Caching is used for **cost and usage requests** to improve respons
   - The key is ***incremented atomically***, preventing race conditions when multiple processes log errors simultaneously.  
   
   ✔ *Unlike transient cache entries, this counter is not subject to TTL eviction, ensuring historical error tracking remains intact.*  
+
+  💡 *For a detailed breakdown of the error logging, refer to the [Error Logging](Error-Handling#24-error-logging) section of the **Error Handling** page.*  
   <br>
 
 ### *5.* Celery Message Broker  

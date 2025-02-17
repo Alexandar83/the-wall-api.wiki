@@ -303,6 +303,8 @@ Sent to the `sequential_tasks` queue to be processed by **worker 2**
 
 ✔ *Sequential execution prevents race conditions when handling file operations and log management tasks.*  
 
+💡 *For a detailed breakdown of the error logging, refer to the [Error Logging](Error-Handling#24-error-logging) section of the **Error Handling** page.*  
+
 💡 *Envionment variables, for fine-grained control over the file maintenance and logging tasks → Environment Variables Index - [Logging Configuration](Environment-Variables-Index#38-logging-configuration)*  
 <br>
 

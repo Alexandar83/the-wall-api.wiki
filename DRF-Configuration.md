@@ -81,7 +81,7 @@ Logging is configured to capture **application errors, caching issues, Celery ta
 - **Console logging** for immediate debugging feedback.  
 - **Test suite logging** to track testing outcomes.  
 
-💡 *For full details, refer to the [Logging Details](Logging-Details) page.*  
+💡 *For full details, refer to the [Error Logging](Error-Handling#24-error-logging) section of the **Error Handling** page.*  
 <br>
 
 ## *6.* Environment Variables  

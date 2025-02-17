@@ -97,7 +97,7 @@ In **The Wall API**, Celery is configured to work with **Redis** as a message br
 
   💡 *`config/envs/` folder breakdown → [Environment Configuration Files Folder Structure](Environment-Variables-Index#2-environment-configuration-files).*  
   
-  💡 *Detailed description of the Celery environment variables → Environment Variables Index - [Celery Task Processing Configuration](Environment-Variables-Index#34-celery-task-processing-configuration).*  
+  💡 *For a detailed description of the Celery environment variables, refer to the [Celery Task Processing Configuration](Environment-Variables-Index#34-celery-task-processing-configuration) section of the **Environment Variables Index** page.*  
   <br>
   
 ### *2.2* Celery Application Setup
@@ -278,11 +278,17 @@ An abort mechanism is implemented to **prevent unnecessary computation** and ens
 The ***orchestrate_wall_config_processing_task*** task:  
 
 - **Monitors for deletion signals** (`WallConfig.deletion_initiated` flag) to determine if an active processing task should be stopped.  
-- In case of a deletion signal during orchestration task execution, **sends an abort signal to running** `create_wall_task` tasks, ensuring that ongoing computations do not proceed unnecessarily.  
+- In case of a deletion signal during orchestration task execution, **sends an abort signal** *(`.abort()`)* to running `create_wall_task` tasks, ensuring that ongoing computations do not proceed unnecessarily.  
 - **Ensures *`graceful`* termination**, waiting for in-progress tasks to stop cleanly and log meaningful abort messages rather than forcefully interrupting execution.  
 - **Returns structured abort states** (`OK_0`, `OK_1`, `OK_2`), indicating the specific stage at which a task was interrupted.  
 
-✔ *This mechanism prevents wasted computation, ensures consistency, and keeps the system responsive to real-time changes in processing needs.*  
+✔ *This mechanism prevents wasted computation and keeps the system responsive to real-time changes in processing needs.*  
+
+✔ *Instead of using Celery's basic `.revoke()` method, which abruptly stops execution, it ensures tasks terminate gracefully, allowing partial results to be handled correctly while maintaining system integrity.*  
+
+✔ *To facilitate the abort signal functionality, `celery.contrib.abortable.AbortableTask` is used in the task definitions within `tasks.py`.*  
+
+💡 *For more details on the abort signals implementation, refer to the [*Handling Abort Signals from Celery*](Sequential-and-Concurrent-Simulation-Modes#414-handling-abort-signals-from-celery) section of the **Sequential-and-Concurrent-Simulation-Modes** page.*  
 <br>
 
 ### *4.2* Sequential Tasks

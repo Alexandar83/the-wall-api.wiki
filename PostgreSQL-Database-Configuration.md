@@ -64,7 +64,7 @@
 
   💡 *`config/envs/` folder breakdown → [Environment Configuration Files Folder Structure](Environment-Variables-Index#2-environment-configuration-files).*  
   
-  💡 *Detailed description of the DB environment variables → Environment Variables Index - [PostgreSQL Database Configuration](Environment-Variables-Index#32-postgresql-database-configuration).*  
+  💡 *For a detailed description of the DB environment variables, refer to the [PostgreSQL Database Configuration](Environment-Variables-Index#32-postgresql-database-configuration) section of the **Environment Variables Index** page.*  
   <br>
 
 ## *3.* ORM Models

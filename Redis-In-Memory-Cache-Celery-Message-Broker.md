@@ -90,7 +90,7 @@
 
   💡 *`config/envs/` folder breakdown → [Environment Configuration Files Folder Structure](Environment-Variables-Index#2-environment-configuration-files).*  
 
-  💡 *Detailed description of the Redis environment variables → Environment Variables Index - [Redis Caching and Message Queue Configuration](Environment-Variables-Index#33-redis-caching-and-message-queue-configuration).*  
+  💡 *For a detailed description of the Redis environment variables, refer to the [Redis Caching and Message Queue Configuration](Environment-Variables-Index#33-redis-caching-and-message-queue-configuration) section of the **Environment Variables Index** page.*  
   <br>
     
 - Additionally, Redis server settings are managed in `config/envs/common/redis.conf` to optimize memory management and persistence:

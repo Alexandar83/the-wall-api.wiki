@@ -24,16 +24,24 @@
    &emsp; 4.1.2 [Managing Simulation Execution](#412-managing-simulation-execution)  
    &emsp; 4.1.3 [Sequential Mode - Vectorized Computation and Progress Tracking](#413-sequential-mode---vectorized-computation-and-progress-tracking)  
    &emsp; 4.1.4 [Handling Abort Signals from Celery](#414-handling-abort-signals-from-celery)  
-   4.2 [Core Concurrency Utilities](#42-core-concurrency-utilities)  
-   &emsp; 4.2.1 [Module Structure](#421-module-structure)  
-   &emsp; 4.2.2 [Shared Logic for Threading and Multiprocessing](#422-shared-logic-for-threading-and-multiprocessing)  
-   4.3 [Threading-Based Execution](#43-threading-based-execution)  
-   &emsp; 4.3.1 [Implementing Multi-Threaded Simulation](#431-implementing-multi-threaded-simulation)  
-   &emsp; 4.3.2 [Thread Coordination and Crew Synchronization](#432-thread-coordination-and-crew-synchronization)  
-   4.4 [Multiprocessing-Based Execution](#44-multiprocessing-based-execution)  
-   &emsp; 4.4.1 [Managing Multi-Process Simulation](#441-managing-multi-process-simulation)  
-   &emsp; 4.4.2 [Inter-Process Communication and Crew Synchronization](#442-inter-process-communication-and-crew-synchronization)  
-   &emsp; 4.4.3 [Multiprocessing Result handling](#443-multiprocessing-result-handling)  
+
+   4.2 [Concurrency Utilities Module Structure](#42-concurrency-utilities-module-structure)  
+
+   4.3 [Shared Logic for Threading and Multiprocessing](#43-shared-logic-for-threading-and-multiprocessing)  
+   &emsp; 4.3.1 [Dynamic attribute resolution](#431-dynamic-attribute-resolution)  
+   &emsp; 4.3.2 [Task queue initialization](#432-task-queue-initialization)  
+   &emsp; 4.3.3 [Log extraction](#433-log-extraction)  
+   &emsp; 4.3.4 [Centralized logging](#434-centralized-logging)  
+   &emsp; 4.3.5 [Log file management](#435-log-file-management)  
+
+   4.4 [Threading-Based Execution](#44-threading-based-execution)  
+   &emsp; 4.4.1 [Implementing Multi-Threaded Simulation](#441-implementing-multi-threaded-simulation)  
+   &emsp; 4.4.2 [Thread Coordination and Crew Synchronization](#442-thread-coordination-and-crew-synchronization)  
+
+   4.5 [Multiprocessing-Based Execution](#45-multiprocessing-based-execution)  
+   &emsp; 4.5.1 [Managing Multi-Process Simulation](#451-managing-multi-process-simulation)  
+   &emsp; 4.5.2 [Inter-Process Communication and Crew Synchronization](#452-inter-process-communication-and-crew-synchronization)  
+   &emsp; 4.5.3 [Multiprocessing Result handling](#453-multiprocessing-result-handling)  
 <br>
 
 ## *1.* Overview
@@ -248,11 +256,9 @@ The ***wall construction simulation*** includes an abort signal handling mechani
 
 ---
 
-### *4.2* Core Concurrency Utilities
-The concurrency utilities provide a ***unified framework*** that supports both `threading` and `multiprocessing` execution modes.  
-
-#### *4.2.1* Module Structure  
-The `the_wall_api/utils/concurrency_utils` folder contains *core modules* responsible for managing execution across the concurrency modes.
+### *4.2* Concurrency Utilities Module Structure
+- The concurrency utilities provide a ***unified framework*** that supports both `threading` and `multiprocessing` execution modes.  
+- The `the_wall_api/utils/concurrency_utils` folder contains *core modules* responsible for managing execution across the concurrency modes.
 
 | Module                                                                          | Description                                               |
 | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
@@ -262,45 +268,68 @@ The `the_wall_api/utils/concurrency_utils` folder contains *core modules* respon
 | &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;├── `threading_utils.py`        | Implements multi-threaded execution.                      |
 | &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;└── `multiprocessing_utils.py`  | Manages multi-process execution.                          |
 
-##
-
-#### *4.2.2* Shared Logic for Threading and Multiprocessing  
-
-The **`base_concurrency_utils.py`** module provides *common functionality* for both ***threading*** and ***multiprocessing*** execution modes, ensuring a unified approach to simulation management.  
-
-- Key responsibilities of the `base_concurrency_utils.BaseWallBuilder` class include:  
-
-  - **Dynamic attribute resolution** *(`__getattr__()`)* - Implements ***attribute delegation***, allowing `BaseWallBuilder` to forward both method calls and attribute lookups to the underlying `wall_construction` instance.  
-
-     ✔ *This design choice ensures that threading and multiprocessing modes retain full access to core simulation logic while avoiding duplicate attributes, method definitions, and redundant boiler-plate forwarding code in concurrency-specific classes.*  
-
-  - **Task queue initialization** *(`init_sections_queue()`)* - Prepares the queue structure used to manage *wall section assignments* across crews. Each entry in the queue represents a compound wall section identifier + starting height *(`profile_id`, `section_id`, `height`)*, which is later distributed to crews for construction.  
-
-     ✔ *This ensures controlled section distribution and consistency across concurrency modes.*  
-
-  - **Log extraction** - Generates *real-time progress messages* for section updates, completions, and crew changes while ensuring that the final log stream is consistently formatted and written to the build simulation log file.  
-
-     ✔ *This ensures a unified logging approach across concurrency modes.*  
-
-  - **Centralized logging** *(`setup_logger()`)* - Establishes a shared logging framework that prevents conflicts when multiple concurrent simulations are running.  
-
-     - **Threading mode**: Uses a *shared logger instance* with thread-safe writes, ensuring that logs from different threads do not overlap or become interleaved.  
-     - **Multiprocessing mode**: Uses *process-aware log handlers* to prevent log corruption and ensure safe writes from multiple processes.  
-       - **Non-Manager implementation** *(`multiprocessing_v1`)*: Uses a *queue handler (`QueueHandler`)*, where worker processes enqueue log records into a shared `result_queue`. These logs are sequentially processed by a dedicated `result_handler` thread, which runs as a separate thread in the *main process* and stores logs in an in-memory `StringIO` buffer.  
-       - **Manager-based implementation** *(`multiprocessing_v2`, `multiprocessing_v3`)*: Also uses a *queue handler* , but logs are processed in real time by a dedicated *queue listener (`QueueListener`)*. Like `result_handler`, the *queue listener* retrieves log messages from a shared `result_queue` and writes them to a `StringIO` buffer.
-     - **Log file management**: Maintains a structured format with timestamps, worker identifiers, and progress markers, allowing for consistent debugging and traceability.  
-
-     ✔ *This mechanism ensures thread/process safety, preventing issues such as overlapping log entries, race conditions, log corruption, and inconsistent formatting in concurrent simulations.*  
-
 <br>
 
 [*Return to Top*](#)  
 
 ---
 
-### *4.3* Threading-Based Execution
+### *4.3* Shared Logic for Threading and Multiprocessing  
+The **`base_concurrency_utils.py`** module provides *common functionality* for both ***threading*** and ***multiprocessing*** execution modes, ensuring a unified approach to simulation management.  
 
-#### *4.3.1* Implementing Multi-Threaded Simulation  
+Key responsibilities of the `base_concurrency_utils.BaseWallBuilder` class include:  
+
+#### *4.3.1* Dynamic attribute resolution
+- Implements ***attribute delegation*** *(via `__getattr__()`)*, allowing `BaseWallBuilder` to forward both method calls and attribute lookups to the underlying `wall_construction` instance.  
+
+✔ *This design choice ensures that threading and multiprocessing modes retain full access to core simulation logic while avoiding duplicate attributes, method definitions, and redundant boiler-plate forwarding code in concurrency-specific classes.*  
+
+#### *4.3.2* Task queue initialization
+- The `BaseWallBuilder.init_sections_queue()` method prepares the queue structure used to manage *wall section assignments* across crews. Each entry in the queue represents a compound wall section identifier + starting height *(`profile_id`, `section_id`, `height`)*, which is later distributed to crews for construction.  
+
+✔ *This ensures controlled section distribution and consistency across concurrency modes.*  
+
+#### *4.3.3* Log extraction
+- Generates *real-time progress messages* for section updates, completions, and crew changes while ensuring that the final log stream is consistently formatted and written to the build simulation log file.  
+
+✔ *This ensures a unified logging approach across concurrency modes.*  
+
+#### *4.3.4* Centralized logging
+- The `BaseWallBuilder.setup_logger()`method establishes a shared logging framework that prevents conflicts when multiple concurrent simulations are running.  
+
+    - **Threading mode**: Uses a *shared logger instance* with thread-safe writes, ensuring that logs from different threads do not overlap or become interleaved.  
+    - **Multiprocessing mode**: Uses *process-aware log handlers* to prevent log corruption and ensure safe writes from multiple processes.  
+      - **Non-Manager implementation** *(`multiprocessing_v1`)*: Uses a *queue handler (`QueueHandler`)*, where worker processes enqueue log records into a shared `result_queue`. These logs are sequentially processed by a dedicated `result_handler` thread, which runs as a separate thread in the *main process* and stores logs in an in-memory `StringIO` buffer.  
+      - **Manager-based implementation** *(`multiprocessing_v2`, `multiprocessing_v3`)*: Also uses a *queue handler* , but logs are processed in real time by a dedicated *queue listener (`QueueListener`)*. Like `result_handler`, the *queue listener* retrieves log messages from a shared `result_queue` and writes them to a `StringIO` buffer.
+
+#### *4.3.5* Log file management
+- Ensures structured, process-safe logging while preserving the synchronized simulation progress.
+
+  - **Filename format:**  
+    **`<timestamp>_<wall_config_hash>_<num_crews>_<random_token>.log`**  
+    - `<timestamp>` → `YYYY_MM_DD_HH_MM_SS_uS` *(e.g., `2025_02_17_14_30_45_123456`).*  
+    - `<wall_config_hash>` → Unique identifier for the wall configuration.  
+    - `<num_crews>` → Number of crews in the simulation.  
+    - `<random_token>` → Random 8-character hex string for uniqueness.  
+
+  - **File location:**  
+    Logs are stored in `logs/build_simulations/`, created automatically if missing.
+
+  - **Buffered logging:**  
+    Build simulations progress is stored in-memory *(`StringIO`)* and dumped into the log file unformatted at the simulation’s end, preserving the synchronized event sequence.    
+
+✔ *This mechanism ensures thread/process safety, preventing issues such as overlapping log entries, race conditions, log corruption, and inconsistent formatting in concurrent simulations.*  
+
+✔ *Using `StringIO` for buffered logging minimizes I/O overhead by keeping logs in memory during execution.*  
+<br>
+
+[*Return to Top*](#)  
+
+---
+
+### *4.4* Threading-Based Execution
+
+#### *4.4.1* Implementing Multi-Threaded Simulation  
 
 The **`threading_utils.py`** module manages the multi-threaded simulation through the `ThreadingWallBuilder` class.  
 
@@ -312,7 +341,7 @@ The **`threading_utils.py`** module manages the multi-threaded simulation throug
 
 ##
 
-#### *4.3.2* Thread Coordination and Crew Synchronization  
+#### *4.4.2* Thread Coordination and Crew Synchronization  
 
 - **Synchronization mechanisms:**  
   - `threading.Condition` *(`threading_v1`)* - Provides a structured synchronization model with a built-in ***locking context***, allowing threads to both ***wait and notify others*** within the same block.  
@@ -333,9 +362,9 @@ The **`threading_utils.py`** module manages the multi-threaded simulation throug
 
 ---
 
-### *4.4* Multiprocessing-Based Execution
+### *4.5* Multiprocessing-Based Execution
 
-#### *4.4.1* Managing Multi-Process Simulation  
+#### *4.5.1* Managing Multi-Process Simulation  
 
 The **`multiprocessing_utils.py`** module provides the concurrency framework for multi-process simulation through the `MultiprocessingWallBuilder` class.  
 
@@ -359,7 +388,7 @@ Key characteristics of the multi-process simulation:
 
 ##
 
-#### *4.4.2* Inter-Process Communication and Crew Synchronization  
+#### *4.5.2* Inter-Process Communication and Crew Synchronization  
 
 - **Synchronization mechanisms:**  
   - `multiprocessing.Event` *(`multiprocessing_v1`)* - Provides a basic signaling mechanism where worker processes check a shared event flag to determine if they should proceed.  
@@ -382,7 +411,7 @@ Key characteristics of the multi-process simulation:
 
 ##
 
-#### *4.4.3* Multiprocessing Result handling
+#### *4.5.3* Multiprocessing Result handling
 
 - **Non-Manager Implementation** *(`multiprocessing_v1`)*  
   - **Logging:**  

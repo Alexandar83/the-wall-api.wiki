@@ -104,6 +104,10 @@
   | `auto-aof-rewrite-min-size`   |     `64mb`     | ✔ Prevents frequent AOF rewrites by ensuring a minimum file size of 64MB before triggering a rewrite, improving performance.                              |
   <br>
 
+[*Return to Top*](#)  
+
+---
+
 ## *3.* Redis Databases and Their Roles
 
 To efficiently manage different types of data, the application uses **multiple Redis databases**, separating *application caching, test suite data, and Celery task management*.  
@@ -130,6 +134,10 @@ To efficiently manage different types of data, the application uses **multiple R
   ✔ *Allows task state tracking and result retrieval by temporarily storing task metadata in Redis.*  
   ✔ *Persists the global error counter (`unknown_errors_counter`) to track unknown errors reliably.*  
   <br>
+
+[*Return to Top*](#)  
+
+---
 
 ## *4.* In-Memory Cache
 
@@ -189,6 +197,10 @@ The In-Memory Caching is used for **cost and usage requests** to improve respons
 
   💡 *For a detailed breakdown of the error logging, refer to the [Error Logging](Error-Handling#24-error-logging) section of the **Error Handling** page.*  
   <br>
+
+[*Return to Top*](#)  
+
+---
 
 ### *5.* Celery Message Broker  
 

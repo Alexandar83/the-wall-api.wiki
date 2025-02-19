@@ -66,6 +66,10 @@
   
   💡 *For a detailed description of the DB environment variables, refer to the [PostgreSQL Database Configuration](Environment-Variables-Index#32-postgresql-database-configuration) section of the **Environment Variables Index** page.*  
   <br>
+  
+[*Return to Top*](#)  
+
+---
 
 ## *3.* ORM Models
 
@@ -179,7 +183,8 @@ The **ORM models** are implemented using Django's `models.Model` class.
   - `WallConfigReference` ensures that each user maintains a unique reference to a configuration without creating redundant data.  
 
   ✔ *This approach minimizes database storage overhead while maintaining individual user access to shared configurations.*  
-  <br>
+
+##
 
 - ***Automatic Cleanup & Referential Integrity***
 
@@ -199,7 +204,8 @@ The **ORM models** are implemented using Django's `models.Model` class.
   <br>
 
   💡 *For more details on the Celery `delete_unused_wall_configs_task`, refer to the dedicated [Concurrent Tasks](Celery-Asynchronous-Task-Processing#412-list-of-concurrent-tasks) section in the **Celery Asynchronous Task Processing** page.*  
-  <br>
+
+##
 
 - ***Uniqueness Constraints***
   - To reinforce data integrity, the following uniqueness constraints define strict model relationships, preventing redundancy and conflicts:
@@ -212,21 +218,24 @@ The **ORM models** are implemented using Django's `models.Model` class.
 
     - `WallProgress (wall, day)`  
     ✔ *This guarantees that each day’s progress for a wall simulation is recorded only once, maintaining consistency in tracking construction progress.*  
-    <br>
+
+##
 
 - ***Efficient Querying & Relationships***  
   - `ForeignKey` relationships optimize data retrieval by allowing efficient joins.  
   - Indexing `wall_config_hash` speeds up lookups for configuration-related operations.  
 
   ✔ *Efficient indexing allows rapid retrieval of wall configurations, ensuring fast user queries.*  
-  <br>
+
+##
 
 - ***Scalability & User Isolation***  
   - Users can independently upload identical configurations without duplicating database entries.
   - Queries are restricted to configurations explicitly linked to the requesting user.  
 
   ✔ *This separation ensures that users can run independent simulations while avoiding unnecessary storage duplication.*  
-  <br>
+
+##
 
 - ***Status Management for Processing Control***  
   - `WallConfig.status` differentiates between ***full-range precomputed*** (`calculated`) configurations and ***on-demand computed*** (`partially_calculated`) configurations.  
@@ -239,7 +248,8 @@ The **ORM models** are implemented using Django's `models.Model` class.
 
   - Celery processes calculations asynchronously, with ORM status fields `WallConfig.status` and `WallConfigReference.status` tracking progress at both configuration and user levels to ensure seamless task coordination.  
     ✔ *This structured status flow ensures that the ORM accurately represents computation progress, allowing a consistent transition from initialization to completion while keeping database queries in sync with ongoing processing.*  
-    <br>
+
+##
 
 - ***Precomputed vs. On-Demand Simulation Handling***  
   - The system uses [`MAX_SECTIONS_COUNT_FULL_RANGE_CACHING`](Environment-Variables-Index#max_sections_count_full_range_caching) to determine whether a `WallConfig` should be fully precomputed on upload or calculated on demand.  
@@ -247,7 +257,8 @@ The **ORM models** are implemented using Django's `models.Model` class.
   - If the number of sections **exceeds this limit**, simulations are triggered **only when requested** for a specific [`num_crews`](Wall-Construction-Overview#2-number-of-crews-query-parameter) value, and the results are cached in both Redis and PostgreSQL.  
 
   ✔ *This approach ensures that small to medium wall configurations benefit from rapid retrieval while larger configurations remain efficient by avoiding unnecessary precomputations.*  
-  <br>
+
+##
 
 - ***Optimized Storage with JSON Fields***  
   - `JSONField` in `WallConfig` and `WallProgress` efficiently stores dynamic and computed data.
@@ -255,6 +266,10 @@ The **ORM models** are implemented using Django's `models.Model` class.
 
   ✔ *This format allows the system to handle variable-sized wall configurations efficiently, reducing the need for complex relational structures while maintaining query flexibility.*  
   <br>
+  
+[*Return to Top*](#)  
+
+---
 
 ## *4.* Database Concurrency Control  
 

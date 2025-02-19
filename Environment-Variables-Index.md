@@ -3031,7 +3031,7 @@
 
 - **Additional Details**:  
 
-  - **On Linux development environment *(`dev`)*** the logs folder is part of the **host-mounted** application directory *(`./logs`)*, making logs persist across container restarts without an explicit volume mount.  
+  - **On Linux development environment *(`dev`)*** the logs folder is part of the **bind-mounted** application directory *(`./logs`)*, making logs persist across container restarts without an explicit volume mount.  
   <br>
 
 </details>
@@ -3182,7 +3182,7 @@
         ```
 
       - Ensuring that:
-        - **Celery Worker 1** runs under the correct user and retains the necessary **read/write access** to the **logs folder**, which is located inside the host-mounted application directory.  
+        - **Celery Worker 1** runs under the correct user and retains the necessary **read/write access** to the **logs folder**, which is located inside the bind-mounted application directory.  
         - **New log files created by Celery Worker 1 inherit the correct group ownership**, allowing both the containerized service and the host system to access them.  
         <br>
 

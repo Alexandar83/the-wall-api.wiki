@@ -3031,7 +3031,7 @@
 
 - **Additional Details**:  
 
-  - **On Linux development environment *(`dev`)*** the logs folder is part of the **host-mounted** application directory (`./logs`), making logs persist across container restarts without an explicit volume mount.  
+  - **On Linux development environment *(`dev`)*** the logs folder is part of the **host-mounted** application directory *(`./logs`)*, making logs persist across container restarts without an explicit volume mount.  
   <br>
 
 </details>

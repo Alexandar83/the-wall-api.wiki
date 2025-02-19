@@ -325,7 +325,7 @@ The test categories in **The Wall API** follow a structured design, ensuring mod
 - **Common Design Techniques**  
 
   - ***Test Isolation*** → Every test runs in an independent environment, preventing interference between test cases.  
-  - ***Base Test Classes*** → All tests extend either [***`BaseTestCase`** or **`BaseTransactionTestCase`***](#322-basetestcase-and-basetransactiontestcase), providing standardized setup, logging, and utility methods.  
+  - ***Base Test Classes*** → All tests extend either [***`BaseTestCase`** or **`BaseTransactionTestCase`***](#422-basetestcase-and-basetransactiontestcase), providing standardized setup, logging, and utility methods.  
   - **Object-Oriented Structure** → Common logic is encapsulated in shared base classes, which are subclassed to fit specific test contexts. 
   - ***Consistent Data Setup*** → Predefined test fixtures and dynamically created objects ensure reliable test execution.  
   - ***Parameterized Testing*** → Some tests use parameterization to validate multiple scenarios within a single test function.  

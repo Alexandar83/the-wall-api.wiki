@@ -18,7 +18,7 @@ The variables are used to:*
     - *Create the logs folder within the Celery services' containers.*
     - *Establish a new group in the Celery services' containers.*
     - *Create a non-root app user in the Celery services' containers and add it to the new group.*  
-    - 🗒️ ***Note:*** *These actions ensure both the root user and the app user have shared access to the mounted logs folder.*
+    - 🗒️ ***Note:*** *These actions ensure both the root user and the app user have shared access to the logs folder within the bind-mounted application directory.*
 
 **6.** *Starts Celery services only after the required image they depend on has been successfully built.*  
 

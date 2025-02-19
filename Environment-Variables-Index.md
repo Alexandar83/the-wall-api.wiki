@@ -3031,7 +3031,7 @@
 
 - **Additional Details**:  
 
-  - **On Linux development environment *(`dev`)***  the logs folder is **host-mounted**, meaning that logs persist even when the container is restarted.  
+  - **On Linux development environment *(`dev`)*** the logs folder is part of the **host-mounted** application directory (`./logs`), making logs persist across container restarts without an explicit volume mount.  
   <br>
 
 </details>
@@ -3182,7 +3182,7 @@
         ```
 
       - Ensuring that:
-        - **Celery Worker 1** runs under the correct user and retains the necessary **read/write access** to the **host-mounted logs folder**.
+        - **Celery Worker 1** runs under the correct user and retains the necessary **read/write access** to the **logs folder**, which is located inside the host-mounted application directory.  
         - **New log files created by Celery Worker 1 inherit the correct group ownership**, allowing both the containerized service and the host system to access them.  
         <br>
 
@@ -3191,7 +3191,7 @@
    
 - **Dependencies**:   
 
-  - [`LOGS_DIR_NAME`](#logs_dir_name) → Defines the **host-mounted folder** where logs are stored.  
+  - [`LOGS_DIR_NAME`](#logs_dir_name) → Defines the **base directory** for log storage, located within the bind-mounted application folder.  
   <br>
 
 - **Current Setup in Different Environments**:
@@ -3207,7 +3207,7 @@
 
 - **Additional Details**:
 
-  - The **group** defined by `APP_GROUP_ID` and `APP_GROUP_NAME` ensures that both **Celery Worker 1 (inside the container)** and **the application running on the host** can write logs to the **host-mounted logs folder** without permission conflicts.
+  - The **group** defined by `APP_GROUP_ID` and `APP_GROUP_NAME` ensures that both **Celery Worker 1 (inside the container)** and **the application running on the host** can write logs to the **logs folder**, which is located within the bind-mounted application directory.  
 
   - This setup ensures that **files created by either process remain accessible to both**, preventing ownership mismatches when sharing data between the host and container.
 

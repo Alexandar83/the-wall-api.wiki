@@ -22,7 +22,7 @@
 #### 7. [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing)  
 #### 8. [Concurrent Simulation Modes - Multiprocessing / Threading](Concurrent-Simulation-Modes)  
 #### 9. [Test Suite](Test-Suite)  
-#### 10. [Docker Configuration](Docker-Configuration)  
+#### 10. [Containerization With Docker](Containerization-With-Docker)  
 #### 11. [DRF Spectacular](DRF-Spectacular)
 
 ---

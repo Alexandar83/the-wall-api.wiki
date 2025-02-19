@@ -60,7 +60,7 @@ This documentation offers a comprehensive guide to **The Wall API**, a container
 - [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing)  
 - [Sequential and Concurrent Simulation Modes](Sequential-and-Concurrent-Simulation-Modes)  
 - [Test Suite](Test-Suite)  
-- [Docker Configuration](Docker-Configuration)  
+- [Containerization With Docker](Containerization-With-Docker)  
 - [DRF Spectacular](DRF-Spectacular)
 </details>  
 

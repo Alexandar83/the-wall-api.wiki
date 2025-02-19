@@ -1,6 +1,29 @@
 *This page covers the **structure, configuration, and execution** of the **Test Suite**, detailing its folder organization, logging setup, environment configurations, test group classifications, and batch execution mechanisms.*  
 <br>
 
+## Table of Contents
+
+1. [Overview](#1-overview)  
+2. [Folder Structure](#2-folder-structure)  
+3. [Test Suite Configuration](#3-test-suite-configuration)  
+  3.1 [Cache and Database Isolation](#31-cache-and-database-isolation)  
+  3.2 [Environment Variables Configuration](#32-environment-variables-configuration)  
+  3.3 [Logging Configuration](#33-logging-configuration)  
+4. [Custom Behavior Extensions](#4-custom-behavior-extensions)  
+  4.1 [CustomTestRunner](#41-customtestrunner)  
+  4.2 [Core Test Base Classes](#42-core-test-base-classes)  
+  &emsp; 4.2.1 [BaseTestMixin](#421-basetestmixin)  
+  &emsp; 4.2.2 [BaseTestCase and BaseTransactionTestCase](#422-basetestcase-and-basetransactiontestcase)  
+5. [Test Groups](#5-test-groups)  
+  5.1 [Groups Overview](#51-groups-overview)  
+  5.2 [Transaction-Dependent Tests](#52-transaction-dependent-tests)  
+  5.3 [Non-Transactional Tests](#53-non-transactional-tests)  
+6. [Test Coverage Structure](#6-test-coverage-structure)  
+  6.1 [Design Principles](#61-design-principles)  
+  6.2 [Test Categories Breakdown](#62-test-categories-breakdown)  
+7. [Batch Test Runner](#7-batch-test-runner)  
+<br>
+
 ## *1.* Overview  
 
 - The **Test Suite** ensures the stability and correctness of **The Wall API** through automated testing.  
@@ -14,25 +37,26 @@
 Tests are organized within the `the_wall_api/tests/` folder, following a structured layout. Most modules focus on ***validating*** specific components such as API views, models, and background task execution, while others provide ***utilities and execution logic*** for managing test runs.  
 <br>
 
-| Module                                                      | Description                               |
-| ----------------------------------------------------------- | ----------------------------------------- |
-| &emsp;├── *test_views/*                                     | API endpoint tests.                       |
-| &emsp;&emsp;&emsp;&emsp;├── `base_test_views.py`            | Base logic for API view tests.            |
-| &emsp;&emsp;&emsp;&emsp;├── `test_profiles_views.py`        | Profile-related API tests.                |
-| &emsp;&emsp;&emsp;&emsp;└── `test_wallconfig_file_views.py` | File upload and wall config API tests.    |
-| &emsp;├── `batch_tests_runner.py`                           | Manages batch test execution.             |
-| &emsp;├── `test_caching.py`                                 | Redis and database caching tests.         |
-| &emsp;├── `test_celery_concurrent_tasks.py`                 | Concurrent Celery tasks tests.            |
-| &emsp;├── `test_celery_sequential_tasks.py`                 | Sequential Celery tasks tests.            |
-| &emsp;├── `test_djoser_integration.py`                      | Authentication and user management tests. |
-| &emsp;├── `test_locks.py`                                   | Concurrency and locking tests.            |
-| &emsp;├── `test_models.py`                                  | ORM model validation.                     |
-| &emsp;├── `test_requests_flow.py`                           | API requests flow tests.                  |
-| &emsp;├── `test_serializers.py`                             | Data validation and transformation tests. |
-| &emsp;├── `test_throttling.py`                              | API rate-limiting tests.                  |
-| &emsp;├── `test_urls.py`                                    | URL routing and resolution tests.         |
-| &emsp;├── `test_utils.py`                                   | Utility functions for test execution.     |
-| &emsp;└── `test_wallconstruction.py`                        | Wall construction simulation tests.       |
+| Module                                                                                                                                                                           | Description                               |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| [*tests/*](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests)                                                                                             | Test suite folder.                        |
+| &emsp;├── [*test_views/*](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_views)                                                                   | API endpoints tests.                      |
+| &emsp;&emsp;&emsp;&emsp;├── [`base_test_views.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_views/base_test_views.py)                       | Base logic for API view tests.            |
+| &emsp;&emsp;&emsp;&emsp;├── [`test_profiles_views.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_views/test_profiles_views.py)               | Profile-related API tests.                |
+| &emsp;&emsp;&emsp;&emsp;└── [`test_wallconfig_file_views.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_views/test_wallconfig_file_views.py) | File upload and wall config API tests.    |
+| &emsp;├── [`batch_tests_runner.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/batch_tests_runner.py)                                              | Manages batch test execution.             |
+| &emsp;├── [`test_caching.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_caching.py)                                                          | Redis and database caching tests.         |
+| &emsp;├── [`test_celery_concurrent_tasks.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_celery_concurrent_tasks.py)                          | Concurrent Celery tasks tests.            |
+| &emsp;├── [`test_celery_sequential_tasks.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_celery_sequential_tasks.py)                          | Sequential Celery tasks tests.            |
+| &emsp;├── [`test_djoser_integration.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_djoser_integration.py)                                    | Authentication and user management tests. |
+| &emsp;├── [`test_locks.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_locks.py)                                                              | Concurrency and locking tests.            |
+| &emsp;├── [`test_models.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_models.py)                                                            | ORM model validation.                     |
+| &emsp;├── [`test_requests_flow.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_requests_flow.py)                                              | API requests flow tests.                  |
+| &emsp;├── [`test_serializers.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_serializers.py)                                                  | Data validation and transformation tests. |
+| &emsp;├── [`test_throttling.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_throttling.py)                                                    | API rate-limiting tests.                  |
+| &emsp;├── [`test_urls.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_urls.py)                                                                | URL routing and resolution tests.         |
+| &emsp;├── [`test_utils.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_utils.py)                                                              | Core test base logic and utilities.       |
+| &emsp;└── [`test_wallconstruction.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_wallconstruction.py)                                        | Wall construction simulation tests.       |
 
 ✔ *The structured organization of the test suite ensures clear separation of validation, utility, and execution-related modules, making test management and maintenance efficient.*  
 <br>
@@ -46,8 +70,7 @@ The test suite is configured to maintain execution *isolation*, ensure *consiste
 
 To ensure consistency across test runs, the suite enforces strict isolation for both database transactions and cached data.  
 
-- **Database Isolation** → All tests execute in a dedicated test database that is created at the start of the test suite and destroyed afterward 
-*(built-in behvior of the Django test framework)*.
+- **Database Isolation** → All tests execute in a dedicated test database, which is created at the start of the test suite, reset between test runs, and destroyed afterward to maintain isolation *(built-in behavior of the Django test framework)*.
 - **Cache Isolation** → Unlike database isolation, *Redis cache clearing is explicitly managed within the test suite*. Redis **DB1** is used exclusively for tests, and the cache is cleared before and after relevant tests.  
 
 ✔ *These isolation mechanisms prevent side effects between tests and guarantee reliable, repeatable results.*  
@@ -266,47 +289,49 @@ The test categories in **The Wall API** follow a structured design, ensuring mod
 ### *6.2* Test Categories Breakdown  
 
 - **API Endpoint Tests** → Verify request handling, response formatting, and endpoint behavior under different scenarios.  
-  *Tested in:* `test_profiles_views`, `test_wallconfig_file_views`, and `test_djoser_integration.py`  
+  *Tested in: [`test_profiles_views.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_views/test_profiles_views.py), 
+  [`test_djoser_integration.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_djoser_integration.py), and
+  [`test_wallconfig_file_views.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_views/test_wallconfig_file_views.py)*   
   *Group: Non-Transactional*  
 
 - **Caching Tests** → Assess how caching mechanisms interact with the database and ensure correct cache invalidation behavior.  
-  *Tested in:* `test_caching.py`  
+  *Tested in: [`test_caching.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_caching.py)*  
   *Group: Transaction-Dependent*  
 
 - **Celery Task Tests (Concurrent)** → Validate the execution of Celery tasks that operate within transaction-dependent workflows.  
-  *Tested in:* `test_celery_concurrent_tasks.py`  
+  *Tested in: [`test_celery_concurrent_tasks.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_celery_concurrent_tasks.py)*  
   *Group: Transaction-Dependent*  
 
 - **Celery Task Tests (Sequential)** → Test asynchronous task execution in scenarios where transactional consistency is not required.  
-  *Tested in:* `test_celery_sequential_tasks.py`  
+  *Tested in: [`test_celery_sequential_tasks.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_celery_sequential_tasks.py)*  
   *Group: Non-Transactional*
 
 - **Locking & Concurrency Tests** → Verify database-level locking mechanisms and concurrent access handling to prevent race conditions and data corruption.  
-  *Tested in:* `test_locks.py`  
+  *Tested in: [`test_locks.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_locks.py)*  
   *Group: Transaction-Dependent*  
 
 - **Database Model Tests** → Ensure that database models function correctly by validating constraints, relationships, and data integrity rules.  
-  *Tested in:* `test_models.py`  
+  *Tested in: [`test_models.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_models.py)*  
   *Group: Transaction-Dependent*  
 
 - **Request Flow Tests** → Evaluate sequences of API requests that depend on database state and transactional integrity.  
-  *Tested in:* `test_requests_flow.py`  
+  *Tested in: [`test_requests_flow.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_requests_flow.py)*  
   *Group: Transaction-Dependent*  
 
 - **Serializer Tests** → Ensure that data serialization and deserialization processes adhere to validation rules and business logic.  
-  *Tested in:* `test_serializers.py`  
+  *Tested in: [`test_serializers.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_serializers.py)*  
   *Group: Non-Transactional*
 
 - **Throttling Tests** → Validate API rate-limiting mechanisms and their enforcement under various request patterns.  
-  *Tested in:* `test_throttling.py`  
+  *Tested in: [`test_throttling.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_throttling.py)*  
   *Group: Non-Transactional*
 
 - **URL Routing Tests** → Confirm that API endpoints are correctly resolved and mapped to their intended views.  
-  *Tested in:* `test_urls.py`  
+  *Tested in: [`test_urls.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_urls.py)*  
   *Group: Non-Transactional*
 
 - **Wall Construction Tests** → Simulate and validate wall-building processes, ensuring correctness in computational logic.  
-  *Tested in:* `test_wallconstruction.py`  
+  *Tested in: [`test_wallconstruction.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_wallconstruction.py)*  
   *Group: Non-Transactional*
 <br>
 
@@ -324,7 +349,7 @@ The Batch Test Runner, implemented in `batch_tests_runner.py`, automates the str
   - Allows specifying *individual test modules* or executing the *entire test suite*.  
 
 - **[`CONCURRENT_SIMULATION_MODE`](Environment-Variables-Index#concurrent_simulation_mode) Selection**  
-  - Enables executing the test suite for *a specific mode or all available modes*.  
+  - Executes the test suite sequentially for each selected mode.
 
 - **Configurable Execution Parameters**  
   - Accepts CLI arguments to specify:  
@@ -338,7 +363,6 @@ The Batch Test Runner, implemented in `batch_tests_runner.py`, automates the str
   - ***Logs structured test summaries*** for each batch execution.  
   - ***Captures failed test cases and errors***, highlighting patterns for debugging.  
   <br>
-
 
 ✔ *The Batch Test Runner automates test suite execution across different [`CONCURRENT_SIMULATION_MODE`](Environment-Variables-Index#concurrent_simulation_mode) settings, allowing multiple consecutive runs without manual intervention.*  
 <br>

@@ -125,6 +125,10 @@ In **The Wall API**, Celery is configured to work with **Redis** as a message br
   ✔ *Without this import, Celery workers **may fail to recognize certain task functions** if they are not explicitly imported during initialization.*  
   <br>
 
+[*Return to Top*](#)  
+
+---
+
 ## *3.* Celery System Architecture
 
 The Celery setup in **The Wall API** consists of **two main workers**, **a periodic task scheduler (Celery Beat)**, and an **embedded Celery test worker**.  
@@ -182,6 +186,10 @@ The Celery queues enable efficient task distribution across multiple workers. Ea
 ✔ *The queue structure ensures efficient execution by separating concurrent, sequential, and test tasks.  
 This prevents resource contention, maintains execution order where needed, and isolates testing from production workflows.*  
 <br>
+
+[*Return to Top*](#)  
+
+---
 
 ## *4.* Celery Tasks  
 

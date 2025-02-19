@@ -3,7 +3,10 @@
 
 ## *1.* Overview  
 
-The **Test Suite** is designed to validate the stability and correctness of **The Wall API** through automated testing. It consists of categorized test groups that cover database interactions, API behavior, background task execution, and system-wide functionality. Configurations for structured logging, environment-specific settings, and batch execution mechanisms ensure consistent and efficient test runs.  
+- The **Test Suite** ensures the stability and correctness of **The Wall API** through automated testing.  
+- It is structured into test groups and categories, covering database interactions, API behavior, background task execution, and system-wide functionality.  
+- Execution isolation, configurable runtime settings, and structured logging ensure consistent and efficient test runs.  
+- The *Batch Test Runner* automates consecutive executions across different concurrency simulation settings, reducing manual effort.  
 <br>
 
 ## *2.* Folder Structure  

@@ -43,7 +43,7 @@ Tests are organized within the `the_wall_api/tests/` folder, following a structu
 | &emsp;├── [*test_views/*](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_views)                                                                   | API endpoints tests.                      |
 | &emsp;&emsp;&emsp;&emsp;├── [`base_test_views.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_views/base_test_views.py)                       | Base logic for API view tests.            |
 | &emsp;&emsp;&emsp;&emsp;├── [`test_profiles_views.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_views/test_profiles_views.py)               | Profile-related API tests.                |
-| &emsp;&emsp;&emsp;&emsp;└── [`test_wallconfig_file_views.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_views/test_wallconfig_file_views.py) | File upload and wall config API tests.    |
+| &emsp;&emsp;&emsp;&emsp;└── [`test_wallconfig_file_views.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_views/test_wallconfig_file_views.py) | File management API tests.                |
 | &emsp;├── [`batch_tests_runner.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/batch_tests_runner.py)                                              | Manages batch test execution.             |
 | &emsp;├── [`test_caching.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_caching.py)                                                          | Redis and database caching tests.         |
 | &emsp;├── [`test_celery_concurrent_tasks.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_celery_concurrent_tasks.py)                          | Concurrent Celery tasks tests.            |
@@ -60,6 +60,10 @@ Tests are organized within the `the_wall_api/tests/` folder, following a structu
 
 ✔ *The structured organization of the test suite ensures clear separation of validation, utility, and execution-related modules, making test management and maintenance efficient.*  
 <br>
+
+[*Return to Top*](#)  
+
+---
 
 ## *3.* Test Suite Configuration  
 
@@ -81,17 +85,17 @@ To ensure consistency across test runs, the suite enforces strict isolation for 
 Specific *environment variables* are used to control logging, execution behavior, and error reporting. These variables are primarily imported in [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py) and [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py), ensuring they are accessible throughout the application.  
 <br>
 
-| Environment Variable                                                                                                 | Description                                                                                           | Defined In                          |
-| -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| [`ACTIVE_TESTING`](Environment-Variables-Index#active_testing)                                                       | Indicates whether the test suite is running.<br>Imported into `settings.py` to be available globally. | `utils/env_utils.py`, `settings.py` |
-| [`SEND_EXPECTED_TEST_SUITE_ERRORS_TO_CELERY`](Environment-Variables-Index#send_expected_test_suite_errors_to_celery) | If enabled, nown test-related errors are sent to Celery.                                              | `settings.py`                       |
-| [`TEST_LOGGING_LEVEL`](Environment-Variables-Index#test_logging_level)                                               | Controls test log verbosity.                                                                          | `settings.py`                       |
-| [`TEST_SUITE_FILE_LOGGING_ENABLED`](Environment-Variables-Index#test_suite_file_logging_enabled)                     | Enables or disables file-based logging for test runs<br>*(disabled by default)*.                      | `settings.py`                       |
-| [`TEST_SUITE_LOGS_DIR`](Environment-Variables-Index#test_suite_logs_dir)                                             | Folder where test logs are stored.                                                                    | `settings.py`                       |
-| [`TEST_SUITE_LOGS_FILE`](Environment-Variables-Index#test_suite_logs_file)                                           | Name of the test suite log file.                                                                      | `settings.py`                       |
-| `TEST_RUNNER`                                                                                                        | Defines `CustomTestRunner` used for execution.                                                        | `settings.py`                       |
+| Environment Variable                                                                                                 | Description                                                                                           | Defined In     |
+| -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------- |
+| [`ACTIVE_TESTING`](Environment-Variables-Index#active_testing)                                                       | Indicates whether the test suite is running.<br>Imported into `settings.py` to be available globally. | `env_utils.py` |
+| [`SEND_EXPECTED_TEST_SUITE_ERRORS_TO_CELERY`](Environment-Variables-Index#send_expected_test_suite_errors_to_celery) | If enabled, known test-related errors are sent to<br>Celery Worker 2 for sequential logging.          | `settings.py`  |
+| [`TEST_LOGGING_LEVEL`](Environment-Variables-Index#test_logging_level)                                               | Controls test log verbosity.                                                                          | `settings.py`  |
+| [`TEST_SUITE_FILE_LOGGING_ENABLED`](Environment-Variables-Index#test_suite_file_logging_enabled)                     | Enables or disables file-based logging for test runs<br>*(disabled by default)*.                      | `settings.py`  |
+| [`TEST_SUITE_LOGS_DIR`](Environment-Variables-Index#test_suite_logs_dir)                                             | Folder where test logs are stored.                                                                    | `settings.py`  |
+| [`TEST_SUITE_LOGS_FILE`](Environment-Variables-Index#test_suite_logs_file)                                           | Name of the test suite rotating log file.                                                             | `settings.py`  |
+| `TEST_RUNNER`                                                                                                        | Defines `CustomTestRunner` used for test execution.                                                   | `settings.py`  |
 
-💡 *For a detailed description of the Celery environment variables, refer to the [Testing and Debugging Configuration](Environment-Variables-Index#37-testing-and-debugging-configuration) section of the **Environment Variables Index** page.*  
+💡 *For a detailed description of the environment variables affecting testing, refer to the [Testing and Debugging Configuration](Environment-Variables-Index#37-testing-and-debugging-configuration) section of the **Environment Variables Index** page.*  
 <br>
 
 ### *3.3* Logging Configuration  
@@ -99,12 +103,16 @@ Specific *environment variables* are used to control logging, execution behavior
 The logging behavior is defined with test-specific components in the `LOGGING` dictionary inside [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py).  
 <br>  
 
-| Component                     | Type            | Purpose                                      | Key Details                                                                                                        |
-| ----------------------------- | --------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **test_suite**                | *Formatter*     | Defines structured log formatting.           | Includes a *pre-formatted test output message*.                                                                    |
-| **test_suite_console_logger** | *StreamHandler* | Outputs logs to the console.                 | Filters logs based on [`TEST_LOGGING_LEVEL`](Environment-Variables-Index#test_logging_level) to control verbosity. |
-| **test_suite**                | *Logger*        | Manages test logs and applies logging rules. | Uses **test_suite_console_logger** as its handler for real-time log output.                                        |
+| Component                     | Type            | Description                                                                                                |
+| ----------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------- |
+| **test_suite**                | *Formatter*     | Defines structured log formatting.                                                                         |
+| **test_suite_console_logger** | *StreamHandler* | Outputs logs to the console.                                                                               |
+| **test_suite**                | *Logger*        | Uses the ***test_suite_console_logger*** and<br>the ***test_suite*** *(formatter)* for structured logging. |
 <br>
+
+[*Return to Top*](#)  
+
+---
 
 ## *4.* Custom Behavior Extensions  
 
@@ -118,9 +126,9 @@ The **`test_utils.py`** module introduces a *custom test runner* and *base class
 The `CustomTestRunner`, implemented in `test_utils.py`, extends Django’s default test runner by incorporating *custom logging and test environment management*.  
 
 - **Extended Initialization**
-  - Configures a dedicated test logger *(`test_suite`)*, ensuring structured logging of test results.  
+  - Configures a dedicated test logger *(**'test_suite'**)*, ensuring structured logging of test results.  
     - By default the logger uses a `StreamHandler` to output logs to the console.  
-    - If file logging is enabled ([`TEST_SUITE_FILE_LOGGING_ENABLED`](Environment-Variables-Index#test_suite_file_logging_enabled)), an additional `FileHandler` is configured, reusing the `StreamHandler` formatter.  
+    - If file logging is enabled ([`TEST_SUITE_FILE_LOGGING_ENABLED`](Environment-Variables-Index#test_suite_file_logging_enabled)), an additional `RotatingFileHandler` is configured, reusing the `StreamHandler` formatter.  
   - Clears Redis caches to remove stale data and ensure test isolation.  
   - Logs the start of the test execution and the configured concurrent simulation mode for tracking purposes.  
 
@@ -143,9 +151,9 @@ The utility class `BaseTestMixin` provides reusable helper methods and setup log
   - Maintains *test case group counters* to aggregate results from logically related test categories.  
 
 - **Structured Logging**  
-  - Uses the dedicated test logger *(`test_suite`)*, initialized in `CustomTestRunner`, to capture and format test logs.  
-  - Supports *different logging levels* *\<`ALL`, `PASSED`, `FAILED`, `ERROR`, `SUMMARY`>*  
-  *(see [4.2 Environment Variables Configuration](#42-environment-variables-configuration))*.  
+  - Uses the dedicated test logger *(**'test_suite'**)*, initialized in `CustomTestRunner`, to capture and format test logs.  
+  - Supports different logging levels \<`ALL`, `PASSED`, `FAILED`, `ERROR`, `SUMMARY`, `NO-LOGGING`>  
+  *(see [`TEST_LOGGING_LEVEL`](Environment-Variables-Index#test_logging_level))*.  
   - Outputs *test execution summaries* at the start and end of each test group.  
 
 - **Throttling Management**  
@@ -164,7 +172,7 @@ The utility class `BaseTestMixin` provides reusable helper methods and setup log
   - Supports *custom log formatting* for improved debugging.  
   <br>
 
-✔ *`BaseTestMixin` streamlines test execution by handling logging, tracking, and API constraints, reducing boilerplate code across the test suite.*  
+✔ *`BaseTestMixin` streamlines test execution and reduces boilerplate code across the test suite.*  
 
 ##
 
@@ -190,16 +198,66 @@ Both **`BaseTestCase`** and **`BaseTransactionTestCase`** extend Django’s buil
   - The classes are declared as `BaseTestCase(BaseTestMixin, TestCase)` and `BaseTransactionTestCase(BaseTestMixin, TransactionTestCase)`, ensuring that `BaseTestMixin` methods take precedence over Django’s built-in test classes when called via `super()`, following *Python’s method resolution order (MRO)*.  
 
   - In `setUpClass()`, the parent class *(`TestCase` or `TransactionTestCase`)* implementaton is called *first*, followed by `super().setUpClass()`.  
+
+    <details>
+    <summary><i>Toggle details</i></summary>
+
+    ```python
+    class BaseTestcase(BaseTestMixin, TestCase):
+    @classmethod
+    def setUpClass(cls, *args, **kwargs):
+        TestCase.setUpClass()
+        super().setUpClass(*args, **kwargs)
+    
+    # ================================================================
+    
+    class BaseTransactionTestcase(BaseTestMixin, TransactionTestCase):
+    @classmethod
+    def setUpClass(cls, *args, **kwargs):
+        TransactionTestCase.setUpClass()
+        super().setUpClass(*args, **kwargs)
+    ```
+
+    </details>
+
     - This ensures that Django’s test class setup runs *before* `BaseTestMixin`, allowing test tracking and logging to be initialized *after* the default setup.  
+    <br>
 
   - In `tearDownClass()`, `super().tearDownClass()` runs *first*, followed by the implementation in the parent class *(`TestCase` or `TransactionTestCase`)*.  
+
+    <details>
+    <summary><i>Toggle details</i></summary>
+
+    ```python
+    class BaseTestcase(BaseTestMixin, TestCase):
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        TestCase.tearDownClass()
+    
+    # ================================================================
+
+    class BaseTransactionTestcase(BaseTestMixin, TransactionTestCase):
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        TransactionTestCase.tearDownClass()
+    ```    
+
+    </details>
+
     - This ensures that `BaseTestMixin` *logs and finalizes test execution details* before Django’s teardown runs, preventing structured logging from being interrupted.  
+    <br>
 
   ✔ *This structure preserves Django’s default behavior while ensuring that `BaseTestMixin` enhances test execution without interference for both non-transactional and transactional test cases.*  
   <br>
 
 ✔ *`BaseTestCase` is used for standard tests, while `BaseTransactionTestCase` is required for tests that depend on committed database transactions, including concurrency handling (locks), Celery task validation, request flow testing, and database constraint enforcement.*  
 <br>
+
+[*Return to Top*](#)  
+
+---
 
 ## *5.* Test Groups  
 
@@ -214,7 +272,7 @@ Tests are categorized by whether they require committed database transactions, d
 
 - All tests in the suite are derived from either [***`BaseTestCase`** or **`BaseTransactionTestCase`***](#322-basetestcase-and-basetransactiontestcase), ensuring consistent setup, execution, and teardown.  
 
-- Each group is further divided into ***test categories***, described in detail in [*Section 6 - Test Categories*](#6-test-categories).  
+- Each group is further divided into *test categories*, described in detail in [*Section 6.2 - Test Categories Breakdown*](#62-test-categories-breakdown).  
 
 ✔ *This structured approach ensures clear execution boundaries while maintaining efficiency across different testing scenarios.*  
 <br>
@@ -251,6 +309,10 @@ Tests in this group extend **`BaseTestCase`**, operating in an isolated database
 ✔ *These tests focus on application logic, avoiding database constraints while ensuring correctness in request handling, background tasks, and business logic.*  
 <br>
 
+[*Return to Top*](#)  
+
+---
+
 ## *6.* Test Coverage Structure  
 
 Each test category focuses on a specific aspect of application functionality, ensuring targeted validation of different system components. These categories span across both ***Transaction-Dependent*** and ***Non-Transactional*** test groups, covering database integrity, API behavior, concurrency handling, and background task execution.  
@@ -270,19 +332,20 @@ The test categories in **The Wall API** follow a structured design, ensuring mod
 
 - **Common Behavior Across Categories**  
 
-  - ***Logging & Tracking*** → Tests log execution details using a dedicated test logger *(`test_suite`)*, ensuring structured debugging information.  
+  - ***Logging & Tracking*** → Tests log execution details using a dedicated test logger *(**'test_suite'**)*, ensuring structured debugging information.  
   - ***Assertion Strategies*** → A combination of exact value assertions, response structure validation, and exception handling ensures comprehensive verification.  
   - ***API Request Standardization*** → Endpoint tests follow a common structure for request construction, response validation, and error handling.  
   - ***Throttling Control*** → API-related tests incorporate mechanisms to bypass or validate rate-limiting rules.  
 
 - **Implementation Patterns**  
 
-  - ***Layered Execution Flow*** → Tests are structured to mirror the application's layered architecture (e.g., model validation before endpoint testing).  
+  - ***Layered Execution Flow*** → Tests are structured to mirror the application's layered architecture<br>*(e.g., serializer validation ensuring data integrity before processing API requests)*.  
   - ***Transactional & Non-Transactional Execution*** → Database-dependent tests enforce transaction consistency, while others validate logic independently.  
   - ***Sequential vs. Concurrent Scenarios*** → Celery task tests distinguish between sequential execution and concurrent task handling.  
-  - ***State Management & Cleanup*** → All tests ensure a clean state before and after execution. 
+  - ***State Management & Cleanup*** → All tests ensure a clean state before and after execution.  
+  <br>
 
-✔ *By adhering to these principles, the test suite maintains consistency, prevents regressions, and ensures reliable validation across all system components.*  
+✔ *By adhering to these design principles, the test suite ensures uniformity, minimizes redundant logic, and maintains a clear separation of concerns across all test categories.*  
 
 ##
 
@@ -294,15 +357,15 @@ The test categories in **The Wall API** follow a structured design, ensuring mod
   [`test_wallconfig_file_views.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_views/test_wallconfig_file_views.py)*   
   *Group: Non-Transactional*  
 
-- **Caching Tests** → Assess how caching mechanisms interact with the database and ensure correct cache invalidation behavior.  
+- **Caching Tests** → Assess how caching mechanisms function within the application context, ensuring correct cache usage and invalidation alongside database operations.  
   *Tested in: [`test_caching.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_caching.py)*  
   *Group: Transaction-Dependent*  
 
-- **Celery Task Tests (Concurrent)** → Validate the execution of Celery tasks that operate within transaction-dependent workflows.  
+- **Celery Task Tests (Concurrent)** → Validate Celery tasks that *process multiple jobs in parallel*, ensuring correct *synchronization, resource access, prioritization, and failure recovery*.  
   *Tested in: [`test_celery_concurrent_tasks.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_celery_concurrent_tasks.py)*  
   *Group: Transaction-Dependent*  
 
-- **Celery Task Tests (Sequential)** → Test asynchronous task execution in scenarios where transactional consistency is not required.  
+- **Celery Task Tests (Sequential)** → Ensure Celery tasks that *require a predefined execution order* handle *intermediate states, file retention, and task chaining* correctly.  
   *Tested in: [`test_celery_sequential_tasks.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_celery_sequential_tasks.py)*  
   *Group: Non-Transactional*
 
@@ -335,8 +398,12 @@ The test categories in **The Wall API** follow a structured design, ensuring mod
   *Group: Non-Transactional*
 <br>
 
-✔ *By maintaining a structured approach with clear test groups and categories, the suite guarantees reliable, maintainable, and scalable test coverage.*  
+✔ *By maintaining a structured test categorization, the suite guarantees systematic validation of all critical system components, ensuring stable and scalable test coverage. This organization allows for targeted testing while preserving execution efficiency and modular test expansion.*  
 <br>
+
+[*Return to Top*](#)  
+
+---
 
 ## *7.* Batch Test Runner  
 
@@ -348,20 +415,22 @@ The Batch Test Runner, implemented in `batch_tests_runner.py`, automates the str
   - Runs multiple test iterations dynamically, reducing manual intervention.  
   - Allows specifying *individual test modules* or executing the *entire test suite*.  
 
-- **[`CONCURRENT_SIMULATION_MODE`](Environment-Variables-Index#concurrent_simulation_mode) Selection**  
+- [`CONCURRENT_SIMULATION_MODE`](Environment-Variables-Index#concurrent_simulation_mode) **selection**  
   - Executes the test suite sequentially for each selected mode.
 
 - **Configurable Execution Parameters**  
   - Accepts CLI arguments to specify:  
-    - ***Number of iterations*** *(`-i`)* → Defines how many times tests should run in a batch.  
+
+    - ***Number of iterations*** *(`-i`)* → Defines how many times tests should run in a batch *(Default: 1)*.  
     - ***Test selection*** *(`--test-path-list`)* → Allows running specific tests instead of the full suite.  
-    - ***Logging verbosity*** *(`-v`)* → Enables detailed test output when needed.  
-    - ***Logging mode*** *(`--disable-logfile`)* → Disables file logging for lightweight runs.  
+    - ***Mode selection*** *(`--mode-list`)* → Specifies a custom list of [`CONCURRENT_SIMULATION_MODE`](Environment-Variables-Index#concurrent_simulation_mode) values for batch execution *(Default: all)*.  
+    - ***Logging verbosity*** *(`-v`)* → Enables detailed test output when needed (*Default: False)*.  
+    - ***Logging file disabling*** *(`--disable-logfile`)* → Disables file logging for lightweight runs *(Default: False)*.  
 
 - **Aggregated Logging & Error Tracking**  
-  - ***Filters out unnecessary console output*** to keep logs readable.  
-  - ***Logs structured test summaries*** for each batch execution.  
-  - ***Captures failed test cases and errors***, highlighting patterns for debugging.  
+  - Filters out unnecessary console output to keep logs readable.  
+  - Logs structured test summaries for each batch execution.  
+  - Captures failed test cases and errors, highlighting patterns for debugging.  
   <br>
 
 ✔ *The Batch Test Runner automates test suite execution across different [`CONCURRENT_SIMULATION_MODE`](Environment-Variables-Index#concurrent_simulation_mode) settings, allowing multiple consecutive runs without manual intervention.*  

@@ -270,7 +270,7 @@ Tests are categorized by whether they require committed database transactions, d
   - **Transaction-Dependent Tests** → Require fully committed database transactions.  
   - **Non-Transactional Tests** → Execute independently of database transactions.  
 
-- All tests in the suite are derived from either [***`BaseTestCase`** or **`BaseTransactionTestCase`***](#322-basetestcase-and-basetransactiontestcase), ensuring consistent setup, execution, and teardown.  
+- All tests in the suite are derived from either [***`BaseTestCase`** or **`BaseTransactionTestCase`***](#422-basetestcase-and-basetransactiontestcase), ensuring consistent setup, execution, and teardown.  
 
 - Each group is further divided into *test categories*, described in detail in [*Section 6.2 - Test Categories Breakdown*](#62-test-categories-breakdown).  
 

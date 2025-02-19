@@ -12,7 +12,7 @@
 
 - *[Linux WSL2 Local Development Setup](Linux-WSL2-Local-Development-Setup) usage*:  
   - ***`--deployment_mode`** not provided in the call:*  
-    - *Creates a ***dedicated group*** to manage shared access to the mounted logs folder (used in Docker Compose). This group allows both the root user and the application user in the Celery services' containers to access the logs.*
+    - *Creates a ***dedicated group*** (used in Docker Compose) to manage shared access to the logs folder within the bind-mounted application directory. This group allows both the root user and the application user in the Celery services' containers to access the logs.*
 
     - *Requires the ***`APP_GROUP_ID`*** and ***`APP_GROUP_NAME`*** environment variables from the* **`the_wall_api_dev.env`** *file.*  
 <br>

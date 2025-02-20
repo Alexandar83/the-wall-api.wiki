@@ -185,11 +185,7 @@
   | `prod_v1`   | *`localhost,127.0.0.1`*                                     |
   | `prod_v2`   | *`localhost,127.0.0.1`* *(+ `WSL2_IP` if running on Linux)* |
 
-  🗒️ *When running on **WSL2**, the current IP is **automatically added** to `ALLOWED_HOSTS` using*  
-    
-    [`refresh_allowed_hosts_wsl2.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/linux/refresh_allowed_hosts_wsl2.sh)  
-
-    ℹ️ [*(Script information)*](Script-Refresh-Allowed-Hosts)
+  🗒️ *When running on **WSL2**, the current IP is **automatically added** to `ALLOWED_HOSTS` using the [`refresh_allowed_hosts_wsl2.sh`](Script-Refresh-Allowed-Hosts) script.*
 
 ##
 
@@ -631,8 +627,7 @@
 
      - ***`dev`*** → Uses `DB_HOST`=*`localhost`* because the application connects to the database **from the host machine**.  
      - ***`prod_v1`, `prod_v2`, `demo`*** → Use `DB_HOST`=*`postgres`*, as all services communicate within a **Docker network**.
-    - Used in the [`wait_for_postgres.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/wait_for_postgres.py) script to check database availability before application startup.  
-    ℹ️ [*(Script information)*](Scripts-Index#wait_for_postgrespy)  
+    - Used in the [`wait_for_postgres.py`](Scripts-Index#wait_for_postgrespy) script to check database availability before application startup.  
 
   - **Dependencies**:
     - Set in `the_wall_api/utils/env_utils.py` based on [`PROJECT_MODE`](#project_mode) to ensure the correct DB_HOST value in containerized environments.  
@@ -691,8 +686,7 @@
 
     - Determines the PostgreSQL instance the application connects to.
     - Used in **Docker-based deployments**, ensuring the Django app communicates with the correct database container.
-    - Used in the [`wait_for_postgres.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/wait_for_postgres.py) script to check database availability before application startup.  
-    ℹ️ [*(Script information)*](Scripts-Index#wait_for_postgrespy)  
+    - Used in the [`wait_for_postgres.py`](Scripts-Index#wait_for_postgrespy) script to check database availability before application startup.  
     <br>    
 
 - **Current Setup in Different Environments**:
@@ -2990,12 +2984,10 @@
 
     - In the ***`dev`*** environment this variable:
 
-      - Is loaded from `the_wall_api_dev.env` in the [`docker-compose-dev+migrations.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/docker-compose-dev%2Bmigrations.sh) script to be:
+      - Is loaded from `the_wall_api_dev.env` in the [`docker-compose-dev+migrations.sh`](Script-Docker-Compose-Dev-Migrations) script to be:
 
         - Used in the creation of the **logs folder** if not existing.
-        - Exported as an environment variable, to be used in the `docker-compose-dev.yml`.
-
-        ℹ️ [*(Script information)*](Script-Docker-Compose-Dev-Migrations)  
+        - Exported as an environment variable, to be used in the `docker-compose-dev.yml`.  
         <br>
 
       - In `docker-compose-dev.yml` the variable is used in the `build` section:
@@ -3147,10 +3139,8 @@
 
 - **Behavior**:
 
-  1. The [`docker-compose-dev+migrations.sh`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/docker-compose-dev%2Bmigrations.sh) script **loads** the values of `APP_USER_ID`, `APP_GROUP_ID`, and `APP_GROUP_NAME` from `the_wall_api_dev.env` and **exports** them as environment variables.  
-      
-      ℹ️ [*(Script information)*](Script-Docker-Compose-Dev-Migrations)  
-      <br>
+  1. The [`docker-compose-dev+migrations.sh`](Script-Docker-Compose-Dev-Migrations) script **loads** the values of `APP_USER_ID`, `APP_GROUP_ID`, and `APP_GROUP_NAME` from `the_wall_api_dev.env` and **exports** them as environment variables.    
+  <br>
 
   2. The exported values are **passed as build arguments** in `docker-compose-dev.yml`:  
       - Ensuring that they are available during the container build process at runtime.  

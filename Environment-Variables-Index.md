@@ -185,7 +185,7 @@
   | `prod_v1`   | *`localhost,127.0.0.1`*                                     |
   | `prod_v2`   | *`localhost,127.0.0.1`* *(+ `WSL2_IP` if running on Linux)* |
 
-  🗒️ *When running on **WSL2**, the current IP is **automatically added** to `ALLOWED_HOSTS` using the [`refresh_allowed_hosts_wsl2.sh`](Script-Refresh-Allowed-Hosts) script.*
+  🗒️ *When running on **WSL2**, the current IP is **automatically added** to `ALLOWED_HOSTS` using the [`refresh_allowed_hosts_wsl2.sh`](Scripts-Index#refresh_allowed_hosts_wsl2sh) script.*
 
 ##
 
@@ -2984,7 +2984,7 @@
 
     - In the ***`dev`*** environment this variable:
 
-      - Is loaded from `the_wall_api_dev.env` in the [`docker-compose-dev+migrations.sh`](Script-Docker-Compose-Dev-Migrations) script to be:
+      - Is loaded from `the_wall_api_dev.env` in the [`docker-compose-dev+migrations.sh`](Scripts-Index#docker-compose-devmigrationssh) script to be:
 
         - Used in the creation of the **logs folder** if not existing.
         - Exported as an environment variable, to be used in the `docker-compose-dev.yml`.  
@@ -3139,7 +3139,7 @@
 
 - **Behavior**:
 
-  1. The [`docker-compose-dev+migrations.sh`](Script-Docker-Compose-Dev-Migrations) script **loads** the values of `APP_USER_ID`, `APP_GROUP_ID`, and `APP_GROUP_NAME` from `the_wall_api_dev.env` and **exports** them as environment variables.    
+  1. The [`docker-compose-dev+migrations.sh`](Scripts-Index#docker-compose-devmigrationssh) script **loads** the values of `APP_USER_ID`, `APP_GROUP_ID`, and `APP_GROUP_NAME` from `the_wall_api_dev.env` and **exports** them as environment variables.    
   <br>
 
   2. The exported values are **passed as build arguments** in `docker-compose-dev.yml`:  

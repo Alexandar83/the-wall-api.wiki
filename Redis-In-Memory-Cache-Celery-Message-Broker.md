@@ -93,7 +93,7 @@
   💡 *For a detailed description of the Redis environment variables, refer to the [Redis Caching and Message Queue Configuration](Environment-Variables-Index#33-redis-caching-and-message-queue-configuration) section of the **Environment Variables Index** page.*  
   <br>
     
-- Additionally, Redis server settings are managed in `config/envs/common/redis.conf` to optimize memory management and persistence:
+- <a id="redis_config_file"></a>Additionally, Redis server settings are managed in `config/envs/common/redis.conf` to optimize memory management and persistence:
   
   | Setting                       |     Value      | Reasoning                                                                                                                                                 |
   | ----------------------------- | :------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------- |

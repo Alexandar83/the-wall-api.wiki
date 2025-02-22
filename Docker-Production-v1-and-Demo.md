@@ -32,8 +32,9 @@ The diagram below illustrates the interaction between *Docker-managed services* 
 ![Docker Network Prod and Demo](assets/images/diagrams/docker_network_prod_and_demo.jpg)
 
 [*View full image*](assets/images/diagrams/docker_network_prod_and_demo.jpg)  
+<br>
 
-While **`prod_v2`** is also included in the diagram, its deployment specifics differ and are covered separately in the [*Docker - Production v2*](Docker-Production-v2) page.  
+🗒️ *While* **`prod_v2`** *is also included in the diagram, its deployment specifics differ and are covered separately in the [*Docker - Production v2*](Docker-Production-v2) page.*  
 
 <br><br>
 

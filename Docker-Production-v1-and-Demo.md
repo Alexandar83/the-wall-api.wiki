@@ -339,7 +339,6 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
 Docker images for the **`prod_v1`** and ***`demo`*** environments follow a structured build, push, and deployment process. A *full application image* supports the API and Celery workers, while a *lightweight Celery image* is optimized for Celery Beat. Both images are tagged and stored in ***GHCR*** for versioned and centralized distribution.  
 
-
 *📝 All console commands in this section should be executed from the app's root folder.*  
 <br>
 

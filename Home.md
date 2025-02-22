@@ -60,10 +60,10 @@ This documentation offers a comprehensive guide to **The Wall API**, a container
 - [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing)  
 - [Sequential and Concurrent Simulation Modes](Sequential-and-Concurrent-Simulation-Modes)  
 - [Test Suite](Test-Suite)  
-- [Containerization With Docker](Containerization-With-Docker)  
-  - [Local Development](Local-Development)  
-  - [Production v1 and Demo](Production-v1-and-Demo)  
-  - [Production v2](Production-v2)
+- [Containerization](Containerization)  
+  - [Docker - Local Development](Docker-Local-Development)  
+  - [Docker - Production v1 and Demo](Docker-Production-v1-and-Demo)  
+  - [Docker - Production v2](Docker-Production-v2)  
 - [DRF Spectacular](DRF-Spectacular)
 </details>  
 

@@ -805,7 +805,7 @@
       ```      
       <br>
 
-  💡 *See the [*Development*](Docker-Local-Development#2-network-diagram) and [*Production*](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagrams for a visual representation of `POSTGRES_DB` usage.*  
+  💡 *See the [Development](Docker-Local-Development#2-network-diagram) and [Production](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagrams for a visual representation of `POSTGRES_DB` usage.*  
   <br>
 
 </details>
@@ -847,7 +847,7 @@
       ```
       <br>
 
-  💡 *Refer to the [*Development*](Docker-Local-Development#2-network-diagram) and [*Production*](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagrams for a visual representation of `POSTGRES_PASSWORD` usage.*  
+  💡 *Refer to the [Development](Docker-Local-Development#2-network-diagram) and [Production](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagrams for a visual representation of `POSTGRES_PASSWORD` usage.*  
   <br>
 
 </details>
@@ -888,7 +888,7 @@
       DATABASES['default']['USER'] = open(os.environ['POSTGRES_USER_FILE']).read().strip()
       ```
       <br>
-  💡 *Check the [*Development*](Docker-Local-Development#2-network-diagram) and [*Production*](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagrams for a visual representation of `POSTGRES_USER` usage.*  
+  💡 *Check the [Development](Docker-Local-Development#2-network-diagram) and [Production](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagrams for a visual representation of `POSTGRES_USER` usage.*  
   <br>
 
 </details>
@@ -987,7 +987,7 @@
         ```    
         <br>
 
-  💡 *Refer to the [*Development*](Docker-Local-Development#2-network-diagram) and [*Production*](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagrams for a visual representation of `REDIS_DB_NUMBER` usage.*  
+  💡 *Refer to the [Development](Docker-Local-Development#2-network-diagram) and [Production](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagrams for a visual representation of `REDIS_DB_NUMBER` usage.*  
   <br>
 
 - **Current Setup in Different Environments**:
@@ -1033,7 +1033,7 @@
     - Ensures **separate Redis databases** for caching and Celery.  
     <br>
 
-  💡 *Check the [*Development*](Docker-Local-Development#2-network-diagram) and [*Production*](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagrams for a visual representation of `REDIS_DB_NUMBER_CELERY` usage.*  
+  💡 *Check the [Development](Docker-Local-Development#2-network-diagram) and [Production](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagrams for a visual representation of `REDIS_DB_NUMBER_CELERY` usage.*  
   <br>
 
 - **Current Setup in Different Environments**:
@@ -1091,7 +1091,7 @@
     - The utilization of `REDIS_PASSWORD` depends on whether the Redis service in docker-compose is started with the *`--requirepass`* flag. If this flag is set, authentication is enforced, requiring the password in [`REDIS_URL`](#redis_url).  
     <br>
 
-  💡 *See the [*Production*](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagram for a visual representation of `REDIS_PASSWORD` usage.*  
+  💡 *See the [Production](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagram for a visual representation of `REDIS_PASSWORD` usage.*  
 
 ##
 
@@ -1262,7 +1262,7 @@
     - **Supports optional authentication** via [`REDIS_PASSWORD`](#redis_password).  
     <br>
 
-  💡 *Refer to the [*Development*](Docker-Local-Development#2-network-diagram) and [*Production*](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagrams for a visual representation of `REDIS_URL` usage.*  
+  💡 *Refer to the [Development](Docker-Local-Development#2-network-diagram) and [Production](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagrams for a visual representation of `REDIS_URL` usage.*  
   <br>
 
 - **Current Setup in Different Environments**:
@@ -1347,7 +1347,7 @@
     - **Supports optional authentication** via [`REDIS_PASSWORD`](#redis_password).  
     <br>
 
-  💡 *For a visual representation of how `CELERY_BROKER_URL` is utilized, refer to the [*Development*](Docker-Local-Development#2-network-diagram) and [*Production*](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagrams.*  
+  💡 *For a visual representation of how `CELERY_BROKER_URL` is utilized, refer to the [Development](Docker-Local-Development#2-network-diagram) and [Production](Docker-Production-v1-and-Demo#2-network-diagram) Docker network diagrams.*  
   <br>
 
 - **Current Setup in Different Environments**:

@@ -227,8 +227,6 @@ The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/mai
 &emsp;&emsp;•&nbsp;*Removing system package manager caches after installing PostgreSQL dependencies (`rm -rf /var/lib/apt/lists/`)*  
 &emsp;&emsp;•&nbsp;*Disabling package caching during Python dependency installation (`--no-cache-dir`)*  
 
-✔ *The usage of a non-root user enforces security best practices by limiting container privileges.*  
-
 ##
 
 #### *4.3* Celery Lightweight Image

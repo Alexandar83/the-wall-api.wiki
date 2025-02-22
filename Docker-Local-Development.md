@@ -168,7 +168,7 @@ by ensuring the PostgreSQL service is fully ready before migrations are applied.
 The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/Dockerfile.dev) defines a ***multi-stage*** build, used in Docker Compose to create the Celery images for [*Celery&nbsp;Worker&nbsp;1*](#324-celery-worker-1),  [*Celery&nbsp;Worker&nbsp;2*](#325-celery-worker-2), and [*Celery&nbsp;Beat*](#326-celery-beat).  
 <br>
 
-#### *4.1*. Base Image
+#### *4.1* Base Image
 
 *Provides the base for the next two stages.*  
 
@@ -211,7 +211,7 @@ The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/mai
 
 ##
 
-#### *4.2*. Application Image
+#### *4.2* Application Image
 *Used in [*Celery Worker 1*](#34-celery-worker-1) and [*Celery Worker 2*](#35-celery-worker-2), which require access to the full application codebase for task execution.*  
 - Target: `the_wall_api_image`.
 - Installs system dependencies `gcc` and `libpq-dev` *(required to compile the `psycopg2` PostgreSQL adapter from source)*.
@@ -231,7 +231,7 @@ The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/mai
 
 ##
 
-#### *4.3*. Celery Image
+#### *4.3* Celery Image
 *Used in the [*Celery Beat*](#36-celery-beat) service.*  
 - Target: `celery_lightweight_image`
 - Extracts and installs only Celery and Redis dependencies from [`requirements.txt`](https://github.com/Alexandar83/the-wall-api/blob/main/requirements.txt) using:

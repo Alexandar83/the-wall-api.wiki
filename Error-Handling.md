@@ -97,11 +97,11 @@
 💡 *For a full reference to all possible error response structures, refer to the [OpenAPI Schema](API-Access-Overview#4-detailed-openapi-documentation).*  
 <br>
 
-## *2.4* Error Logging
+### *2.4* Error Logging
 
 Error logging is configured in [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-### *2.4.1* Folder Structure
+#### *2.4.1* Folder Structure
 
 - The `ERROR_LOG_FILES_CONFIG` dictionary in [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py) defines the complete folder structure for error logging, mapping each error category to its designated directory and log file.
 
@@ -124,7 +124,7 @@ Error logging is configured in [`settings.py`](https://github.com/Alexandar83/th
 
 ##
 
-### *2.4.2* Django's Built-in Logging System  
+#### *2.4.2* Django's Built-in Logging System  
 
 - The `LOGGING` dictionary in [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py) configures Django’s built-in logging framework to facilitate **error logging**.  
 

@@ -15,7 +15,7 @@
 4. [Dockerfile](#4-dockerfile)  
     4.1 [Base Image](#41-base-image)  
     4.2 [Application Image](#42-application-image)  
-    4.3 [Celery Image](#43-celery-image)  
+    4.3 [Celery Lightweight Image](#43-celery-lightweight-image)  
 5. [Startup Script](#5-startup-script)  
 <br>
 
@@ -231,7 +231,7 @@ The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/mai
 
 ##
 
-#### *4.3* Celery Image
+#### *4.3* Celery Lightweight Image
 *Used in the [*Celery Beat*](#36-celery-beat) service.*  
 - Target: `celery_lightweight_image`
 - Extracts and installs only Celery and Redis dependencies from [`requirements.txt`](https://github.com/Alexandar83/the-wall-api/blob/main/requirements.txt) using:

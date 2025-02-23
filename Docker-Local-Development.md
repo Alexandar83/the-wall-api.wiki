@@ -272,6 +272,9 @@ The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/mai
   RUN grep -E '^celery==|^redis==' /app/requirements.txt > filtered-requirements.txt
   RUN pip install --no-cache-dir -r filtered-requirements.txt
   ```
+  ✔ *The extraction command enforces the use of exact dependency versions from `requirements.txt`, ensuring uniformity across deployments.*  
+  <br>
+
 - Copies the full application to *`/app`* in the container.
 - Sets up Celery Beat schedule and log storage:
   - Creates `/var/lib/celery/data` to persist the task schedule.

@@ -59,9 +59,8 @@ Tests are organized within the `the_wall_api/tests/` folder, following a structu
 | &emsp;└── [`test_wallconstruction.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/tests/test_wallconstruction.py)                                        | Wall construction simulation tests.       |
 
 ✔ *The structured organization of the test suite ensures clear separation of validation, utility, and execution-related modules, making test management and maintenance efficient.*  
-<br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ---
 
@@ -108,9 +107,8 @@ The logging behavior is defined with test-specific components in the `LOGGING` d
 | **test_suite**                | *Formatter*     | Defines structured log formatting.                                                                         |
 | **test_suite_console_logger** | *StreamHandler* | Outputs logs to the console.                                                                               |
 | **test_suite**                | *Logger*        | Uses the ***test_suite_console_logger*** and<br>the ***test_suite*** *(formatter)* for structured logging. |
-<br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ---
 
@@ -135,6 +133,8 @@ The `CustomTestRunner`, implemented in `test_utils.py`, extends Django’s defau
 - **Extended Teardown**  
   - Clears Redis caches again to prevent test artifacts from persisting across runs.  
   - Logs the aggregated test summary, providing insights into execution results.  
+
+##### [*Return to Top*](#)    
 
 ##
 
@@ -173,6 +173,8 @@ The utility class `BaseTestMixin` provides reusable helper methods and setup log
   <br>
 
 ✔ *`BaseTestMixin` streamlines test execution and reduces boilerplate code across the test suite.*  
+
+##### [*Return to Top*](#)    
 
 ##
 
@@ -253,9 +255,8 @@ Both **`BaseTestCase`** and **`BaseTransactionTestCase`** extend Django’s buil
   <br>
 
 ✔ *`BaseTestCase` is used for standard tests, while `BaseTransactionTestCase` is required for tests that depend on committed database transactions, including concurrency handling (locks), Celery task validation, request flow testing, and database constraint enforcement.*  
-<br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ---
 
@@ -307,9 +308,8 @@ Tests in this group extend **`BaseTestCase`**, operating in an isolated database
 | **Wall Construction Tests**      | Simulate and validate wall-building processes.                |
 
 ✔ *These tests focus on application logic, avoiding database constraints while ensuring correctness in request handling, background tasks, and business logic.*  
-<br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ---
 
@@ -346,6 +346,8 @@ The test categories in **The Wall API** follow a structured design, ensuring mod
   <br>
 
 ✔ *By adhering to these design principles, the test suite ensures uniformity, minimizes redundant logic, and maintains a clear separation of concerns across all test categories.*  
+
+##### [*Return to Top*](#)    
 
 ##
 
@@ -399,9 +401,8 @@ The test categories in **The Wall API** follow a structured design, ensuring mod
 <br>
 
 ✔ *By maintaining a structured test categorization, the suite guarantees systematic validation of all critical system components, ensuring stable and scalable test coverage. This organization allows for targeted testing while preserving execution efficiency and modular test expansion.*  
-<br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ---
 

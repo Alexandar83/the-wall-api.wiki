@@ -1,7 +1,7 @@
 *This page outlines how **API URL routing** is structured in **The Wall API**. It covers dynamic endpoint management and versioning.*  
 <br>
 
-## *1.* API URL Structure and Configuration  
+### *1.* API URL Structure and Configuration  
 
 **The Wall API** follows a **centralized approach** to URL management, ensuring consistency and maintainability.
 
@@ -13,7 +13,9 @@ This structure ensures **scalability** and reduces redundancy, making the API ea
 
 <br>
 
-## *2.* Dynamic Endpoint Management  
+##
+
+### *2.* Dynamic Endpoint Management  
 
 To avoid hardcoding URLs throughout the codebase, **all API paths are centrally defined** in `api_utils.exposed_endpoints`.  
 
@@ -28,9 +30,9 @@ This approach provides several benefits:
 ✔ **Consistent API structure** → Maintains uniform naming and path conventions.  
 ✔ **Scalability** → Facilitates seamless adaptation to future API versions.  
 
-<br>
+##
 
-## *3.* API Versioning  
+### *3.* API Versioning  
 
 The API applies **URL-based versioning**, defined in [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py), using **DRF’s `URLPathVersioning`**.  
 

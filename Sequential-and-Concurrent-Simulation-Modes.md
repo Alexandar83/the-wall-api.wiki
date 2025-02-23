@@ -84,6 +84,8 @@ Sequential execution remains the *most efficient* method for this simulation due
 
 - Additionally, each iteration of the task has a ***low computational cost***, meaning that ***CPU resources remain underutilized***, and the primary bottleneck is the ***overhead of managing inter-process communication*** rather than raw processing power.  
 
+##### [*Return to Top*](#)  
+
 ##
 
 #### *2.2.2* Differences in Progress Tracking
@@ -94,6 +96,8 @@ A key distinction between sequential and concurrent modes is *how progress is tr
 
 - **Concurrent Mode**: Requires *granular event logging*, tracking real-time construction progress events such as *wall section completions and crew relieving*. Unlike the sequential approach, where updates happen in batches, concurrent execution logs detailed progress dynamically to maintain an accurate representation of task coordination.  
 
+##### [*Return to Top*](#)  
+
 ##
 
 #### *2.2.3* Threading Overhead
@@ -101,6 +105,8 @@ A key distinction between sequential and concurrent modes is *how progress is tr
 - **Synchronization overhead**: Thread coordination relies on synchronization primitives like `threading.Condition` and `threading.Event`, which introduce *waiting times* as threads synchronize execution.
 
 - **Context switching**: Frequent thread context switches introduce CPU overhead, making execution less efficient compared to the streamlined sequential approach.
+
+##### [*Return to Top*](#)  
 
 ##
 
@@ -283,22 +289,36 @@ The ***wall construction simulation*** includes an abort signal handling mechani
 ### *4.3* Shared Logic for Threading and Multiprocessing  
 The **`base_concurrency_utils.py`** module provides *common functionality* for both ***threading*** and ***multiprocessing*** execution modes, ensuring a unified approach to simulation management.  
 
-Key responsibilities of the `base_concurrency_utils.BaseWallBuilder` class include:  
+#### Key responsibilities of the `base_concurrency_utils.BaseWallBuilder` class include:  
+
+##
 
 #### *4.3.1* Dynamic attribute resolution
 - Implements ***attribute delegation*** *(via `__getattr__()`)*, allowing `BaseWallBuilder` to forward both method calls and attribute lookups to the underlying `wall_construction` instance.  
 
 ✔ *This design choice ensures that threading and multiprocessing modes retain full access to core simulation logic while avoiding duplicate attributes, method definitions, and redundant boiler-plate forwarding code in concurrency-specific classes.*  
 
+##### [*Return to Top*](#)  
+
+##
+
 #### *4.3.2* Task queue initialization
 - The `BaseWallBuilder.init_sections_queue()` method prepares the queue structure used to manage *wall section assignments* across crews. Each entry in the queue represents a compound wall section identifier + starting height *(`profile_id`, `section_id`, `height`)*, which is later distributed to crews for construction.  
 
 ✔ *This ensures controlled section distribution and consistency across concurrency modes.*  
 
+##### [*Return to Top*](#)  
+
+##
+
 #### *4.3.3* Log extraction
 - Generates *real-time progress messages* for section updates, completions, and crew changes while ensuring that the final log stream is consistently formatted and written to the build simulation log file.  
 
 ✔ *This ensures a unified logging approach across concurrency modes.*  
+
+##### [*Return to Top*](#)  
+
+##
 
 #### *4.3.4* Centralized logging
 - The `BaseWallBuilder.setup_logger()`method establishes a shared logging framework that prevents conflicts when multiple concurrent simulations are running.  
@@ -307,6 +327,10 @@ Key responsibilities of the `base_concurrency_utils.BaseWallBuilder` class inclu
     - **Multiprocessing mode**: Uses *process-aware log handlers* to prevent log corruption and ensure safe writes from multiple processes.  
       - **Non-Manager implementation** *(`multiprocessing_v1`)*: Uses a *queue handler (`QueueHandler`)*, where worker processes enqueue log records into a shared `result_queue`. These logs are sequentially processed by a dedicated `result_handler` thread, which runs as a separate thread in the *main process* and stores logs in an in-memory `StringIO` buffer.  
       - **Manager-based implementation** *(`multiprocessing_v2`, `multiprocessing_v3`)*: Also uses a *queue handler* , but logs are processed in real time by a dedicated *queue listener (`QueueListener`)*. Like `result_handler`, the *queue listener* retrieves log messages from a shared `result_queue` and writes them to a `StringIO` buffer.
+
+##### [*Return to Top*](#)  
+
+##
 
 #### *4.3.5* Log file management
 - Ensures structured, process-safe logging while preserving the synchronized simulation progress.

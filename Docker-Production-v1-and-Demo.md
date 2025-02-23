@@ -21,13 +21,13 @@
     5.2 [Pulling Images and Deployment](#52-pulling-images-and-deployment)  
 <br>
 
-## **1. Overview**  
+## *1.* Overview  
 The **`prod_v1`** and ***`demo`*** environments follow the same *containerized architecture* as the *local development setup*, with the key distinction that ***the API backend runs inside a Docker container*** instead of on the host machine. While both configurations are nearly identical, **`prod_v1`** is designed for a full-scale deployment with stricter configurations, whereas ***`demo`*** is a lightweight version optimized for quick setup and minimal dependencies.  
 <br>
 
 ---
 
-### *2* Network Diagram
+## *2* Network Diagram
 
 The diagram below illustrates the interaction between *Docker-managed services* and the API in the **`prod_v1`** and ***`demo`*** environments.
 
@@ -40,9 +40,9 @@ The diagram below illustrates the interaction between *Docker-managed services* 
 
 ##### [*Return to Top*](#)    
 
-##
+---
 
-### *3.* Docker Compose Services
+## *3.* Docker Compose Services
 
 The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is managed using **[`docker-compose-prod-v1.yml`](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/docker-compose-prod-v1.yml)** and ***[`docker-compose-demo.yml`](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/docker-compose-demo.yml)***, running all services, including the API, inside Docker containers.  
 <br>
@@ -63,7 +63,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
 ##
 
-#### *3.1* The Wall API  
+### *3.1* The Wall API  
 *Serves as the primary application service.*  
 
 
@@ -112,7 +112,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
 ##
 
-#### *3.2* Redis  
+### *3.2* Redis  
 *Caches data and serves as a message broker for Celery task queues.*  
 
 - `prod_v1`:  
@@ -141,7 +141,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
 ##
 
-#### *3.3* PostgreSQL  
+### *3.3* PostgreSQL  
 *Provides persistent database storage for the API.*  
 
 - `prod_v1`:
@@ -177,7 +177,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
 ##
 
-#### *3.4* Celery Worker 1  
+### *3.4* Celery Worker 1  
 *Executes [*sequential Celery tasks*](Celery-Asynchronous-Task-Processing#42-sequential-tasks).*  
 
 - `prod_v1`:  
@@ -205,7 +205,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
 ##
 
-#### *3.5* Celery Worker 2  
+### *3.5* Celery Worker 2  
 *Executes [*sequential Celery tasks*](Celery-Asynchronous-Task-Processing#42-sequential-tasks).*  
 
 - In both the `prod_v1` and *`demo`* environments, Worker 2 uses an [*identical configuration structure*](#34-celery-worker-1) to **Celery Worker 1**, except for the starting command:    
@@ -222,7 +222,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
 ##
 
-#### *3.6* Celery Beat  
+### *3.6* Celery Beat  
 *Schedules periodic Celery tasks such as DB cleanup, File archiving, and Archive cleanup.*  
 
 - `prod_v1`:
@@ -250,14 +250,14 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
 ##### [*Return to Top*](#)    
 
-##
+---
 
-### *4.* Dockerfile  
+## *4.* Dockerfile  
 
 [**Dockerfile.prod**](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/Dockerfile.prod) and [**Dockerfile.demo**](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/Dockerfile.demo) define multi-stage builds, which are used in Docker Compose to create the images for the<br>[*API*](#31-the-wall-api), [*Celery&nbsp;Worker&nbsp;1*](#34-celery-worker-1),  [*Celery&nbsp;Worker&nbsp;2*](#35-celery-worker-2), and [*Celery&nbsp;Beat*](#36-celery-beat).  
 <br>
 
-#### *4.1* Base Image  
+### *4.1* Base Image  
 
 *Defines the foundation for the next build stages.*  
 
@@ -289,7 +289,6 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
   ✔ *Embedding essential environment variables allows `demo` to run independently of external configuration files, simplifying quick deployments.*  
   <br>
 
-
 ✔ *Using a minimal `slim-bullseye` base image reduces container size and security vulnerabilities.*  
 
 ✔ *The non-root user enforces security best practices by restricting elevated privileges within the container.*  
@@ -298,7 +297,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
 ##
 
-#### *4.2* Application Image
+### *4.2* Application Image
 *Used for building [*Celery Worker 1*](#34-celery-worker-1) and [*Celery Worker 2*](#35-celery-worker-2), which require access to the full application codebase for task execution, as well as for the [*API*](#31-the-wall-api) container.*  
 
 - `prod_v1`:
@@ -328,7 +327,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
 ##
 
-#### *4.3* Celery Lightweight Image
+### *4.3* Celery Lightweight Image
 *Used in the [*Celery Beat*](#36-celery-beat) service.*  
 
 - `prod_v1`:
@@ -355,16 +354,16 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
 ##### [*Return to Top*](#)    
 
-##
+---
 
-### *5.* Image Lifecycle  
+## *5.* Image Lifecycle  
 
 Docker images for the **`prod_v1`** and ***`demo`*** environments follow a structured build, push, and deployment process. A *full application image* supports the API and Celery workers, while a *lightweight Celery image* is optimized for Celery Beat. Both images are tagged and stored in ***GHCR*** for versioned and centralized distribution.  
 
 *📝 All console commands in this section should be executed from the app's root folder.*  
 <br>
 
-#### *5.1* Image Build and Push to GHCR
+### *5.1* Image Build and Push to GHCR
 
 - `prod_v1`:
 
@@ -451,7 +450,7 @@ Docker images for the **`prod_v1`** and ***`demo`*** environments follow a struc
 
 ##
 
-#### *5.2* Pulling Images and Deployment
+### *5.2* Pulling Images and Deployment
 
 - `prod_v1`:
 

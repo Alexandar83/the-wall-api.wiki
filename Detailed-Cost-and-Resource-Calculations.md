@@ -1,7 +1,7 @@
 *This page provides an in-depth explanation of **Wall** construction cost and ice usage **calculations**, featuring endpoint details, example scenarios, and workflows to illustrate key concepts..*  
 <br>
 
-## *1.* Construction Costs and Resource Computations
+### *1.* Construction Costs and Resource Computations
 
 - API Endpoints are available to query ice amounts and construction costs for the wall build process.
 
@@ -12,9 +12,10 @@
 - The ***Daily Profile Cost*** `/profiles/<int:profile_id>/overview/<int:day>/` endpoint provides the amount of ice used on a specific day for a given wall profile in Gold Dragon coins.
 
 - The ***Daily Profile Ice Amount*** `/profiles/<int:profile_id>/days/<int:day>/`endpoint provides the amount of ice used on a specific day for a given wall profile in cubic yards.
-<br>
 
-## *2.* Usage Examples:
+##
+
+### *2.* Usage Examples:
 
 - ***Sample uploaded wall configuration file:***  
 

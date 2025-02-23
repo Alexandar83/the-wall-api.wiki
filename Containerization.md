@@ -1,7 +1,7 @@
 ***The Wall API** is containerized using **Docker** to ensure scalability, portability, and ease of deployment across different environments.*  
 <br>
 
-### 1. Overview
+### *1.* Overview
 
 Docker is used in the application to create a ***consistent, isolated environment*** across different operating systems.
 

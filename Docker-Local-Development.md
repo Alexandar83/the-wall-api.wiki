@@ -44,17 +44,28 @@ The following diagram visualizes how *Docker-managed services* interact with the
 The ***Docker network*** for the ***`dev`*** environment uses **[`docker-compose-dev.yml`](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/docker-compose-dev.yml)** to manage supporting services while keeping the API running on the ***local host***.  
 <br>
 
-| Service name          | Image                                           |   Container Name    |   Ports   |                   Bind Mounts<br>*(Host → Container)*                   | Named Volumes                                      |
-| --------------------- | ----------------------------------------------- | :-----------------: | :-------: | :---------------------------------------------------------------------: | -------------------------------------------------- |
-| **redis**             | *redis:7.4.1*                                   |   redis_data_dev    | 6379:6379 | ***config/envs/common/redis.conf*** → `/usr/local/etc/redis/redis.conf` | ***redis_data_dev:***`/data`                       |
-| **postgres**          | *postgres:15.3*                                 |  postgres_data_dev  | 5432:5432 |                                    -                                    | ***postgres_data_dev:***`/var/lib/postgresql/data` |
-| **wait_for_postgres** | *busybox:1.36.1*                                |          -          |     -     |                                    -                                    | -                                                  |
-| **celery_worker_1**   | *ghcr.io/alexandar83/the-wall-api:latest*       | celery_worker_1_dev |     -     |           ***Host&nbsp;app&nbsp;root&nbsp;folder →*** `/app`            | -                                                  |
-| **celery_worker_2**   | *ghcr.io/alexandar83/the-wall-api:latest*       | celery_worker_2_dev |     -     |           ***Host&nbsp;app&nbsp;root&nbsp;folder →*** `/app`            | -                                                  |
-| **celery_beat**       | *ghcr.io/alexandar83/celery-lightweight:latest* |   celery_beat_dev   |     -     |                                    -                                    | ***celery_beat_schedule:***`/var/lib/celery/data`  |
+- Core Services
 
-✔ *The application root is configured as a bind mount, allowing live code updates without image rebuilds during development. Logs are centralized in the `logs/` subfolder ensuring shared access to storage, updates, archiving, and deletion for the application and the Celery workers.*  
+  | Service Name          | Image                                               | Container Name      | Ports     | Named Volumes                                          |
+  | --------------------- | --------------------------------------------------- | ------------------- | --------- | ------------------------------------------------------ |
+  | **redis**             | *redis:7.4.1*                                       | redis_data_dev      | 6379:6379 | ***redis_data_dev:***<br>`/data`                       |
+  | **postgres**          | *postgres:15.3*                                     | postgres_data_dev   | 5432:5432 | ***postgres_data_dev:***<br>`/var/lib/postgresql/data` |
+  | **wait_for_postgres** | *busybox:1.36.1*                                    | -                   | -         | -                                                      |
+  | **celery_worker_1**   | *ghcr.io/alexandar83/<br>the-wall-api:latest*       | celery_worker_1_dev | -         | -                                                      |
+  | **celery_worker_2**   | *ghcr.io/alexandar83/<br>the-wall-api:latest*       | celery_worker_2_dev | -         | -                                                      |
+  | **celery_beat**       | *ghcr.io/alexandar83/<br>celery-lightweight:latest* | celery_beat_dev     | -         | ***celery_beat_schedule:***<br>`/var/lib/celery/data`  |
 <br>
+
+- Bind Mounts
+
+  | Service Name        | Mounted Paths *(Host → Container)*                                      |
+  | ------------------- | ----------------------------------------------------------------------- |
+  | **redis**           | ***config/envs/common/redis.conf*** → `/usr/local/etc/redis/redis.conf` |
+  | **celery_worker_1** | ***Host app root folder →*** `/app`                                     |
+  | **celery_worker_2** | ***Host app root folder →*** `/app`                                     |
+
+  ✔ *The application root is configured as a bind mount, allowing live code updates without image rebuilds during development. Logs are centralized in the `logs/` subfolder ensuring shared access to storage, updates, archiving, and deletion for the application and the Celery workers.*  
+  <br>
 
 ### Additional Service Details:
 

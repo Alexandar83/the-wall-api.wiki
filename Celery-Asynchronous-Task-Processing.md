@@ -144,7 +144,8 @@ The Celery setup in **The Wall API** consists of **two main workers**, **a perio
 - Ensures **priority-based execution**, processing higher-priority tasks ahead of others.  
 
 ✔ *The worker runs with an **automatically determined concurrency level**, allowing Celery to prioritize and balance multiple tasks dynamically.*  
-<br>
+
+##
 
 #### *3.1.2* Celery Worker 2  
 
@@ -152,7 +153,8 @@ The Celery setup in **The Wall API** consists of **two main workers**, **a perio
 - Handles lower-priority logging and maintenance tasks.  
 
 ✔ *This worker is specifically designed to prevent parallel execution conflicts, ensuring that tasks do not overlap.*  
-<br>
+
+##
 
 #### *3.1.3* Celery Beat - Periodic Task Scheduler  
 
@@ -161,7 +163,8 @@ The Celery setup in **The Wall API** consists of **two main workers**, **a perio
   - Deleting unused wall configurations
 
 ✔ *Celery Beat ensures that scheduled maintenance tasks run automatically, reducing manual intervention and keeping the system optimized with minimal overhead.*  
-<br>
+
+##
 
 #### *3.1.4* Embedded Celery Test Worker
 

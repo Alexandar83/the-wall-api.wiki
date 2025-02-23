@@ -64,7 +64,8 @@ The ***Docker network*** for the ***`dev`*** environment uses **[`docker-compose
   | **celery_worker_1** | ***Host app root folder →*** `/app`                                     |
   | **celery_worker_2** | ***Host app root folder →*** `/app`                                     |
 
-  ✔ *The application root is configured as a bind mount, allowing live code updates without image rebuilds during development. Logs are centralized in the `logs/` subfolder ensuring shared access to storage, updates, archiving, and deletion for the application and the Celery workers.*  
+  ✔ *The application root is configured as a bind mount, allowing live code updates without image rebuilds during development.*  
+  ✔ *Logs are centralized in the `logs/` subfolder ensuring shared access to storage, updates, archiving, and deletion for the application and the Celery workers.*  
   <br>
 
 ### Additional Service Details:

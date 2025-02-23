@@ -280,6 +280,8 @@ to create images for the [*API*](#31-the-wall-api), [*Celery&nbsp;Worker&nbsp;1*
   RUN grep -E '^celery==|^redis==' /app/requirements.txt > filtered-requirements.txt  
   RUN pip install --no-cache-dir -r filtered-requirements.txt  
   ```  
+  ✔ *The extraction command ensures that the exact versions frozen in `requirements.txt` are used, maintaining consistency across deployments.*  
+  <br>
 
 - Copies the application to *`/app`*.  
 🗒️ *File selection is controlled with [.dockerignore](https://github.com/Alexandar83/the-wall-api/blob/main/.dockerignore).*  

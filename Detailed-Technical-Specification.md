@@ -14,6 +14,7 @@
 - [File Management Endpoints](File-Management-Endpoints)  
 - [Profiles Endpoints](Profiles-Endpoints)  
 - [Error Handling](Error-Handling)  
+- [Message Themes](Message-Themes)  
 - [API Throttling](API-Throttling)  
 
 #### 4. [Environment Variables Index](Environment-Variables-Index)  

@@ -73,7 +73,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
     - Loads the Redis password from `config/envs/prod/redis_prod.env`.  
     - Loads the PostgreSQL credentials from `config/envs/prod/postgres_prod.env`.  
     - Loads the app's secret key from `config/envs/prod/django_secret_key_prod.env`.  
-  - <a id="project_mode_prod_v1"></a>*Sets [`PROJECT_MODE`](Environment-Variables-Index#project_mode)=`prod_v1` to indicate the production version of the environment.*  
+  - <a id="project_mode_prod_v1"></a>Sets [`PROJECT_MODE`](Environment-Variables-Index#project_mode)=`prod_v1` to indicate the production version of the environment.  
 
   ✔ *Separating secrets into dedicated environment files ensures security and flexibility in production deployments.*  
   <br>

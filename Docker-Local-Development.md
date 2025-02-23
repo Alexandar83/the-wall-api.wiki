@@ -19,14 +19,14 @@
 5. [Startup Script](#5-startup-script)  
 <br>
 
-## **1. Overview**  
+## *1.* Overview  
 
 The *Docker - Local Development* setup runs the API on the ***host machine***, with *PostgreSQL, Redis, and Celery* containerized. This ensures a smooth workflow with real-time code updates while mirroring production. ***Docker Compose*** manages service orchestration, optimizing networking, environment variables, and startup scripts for efficient development.  
 <br>
 
 ---
 
-### *2.* Network Diagram
+## *2.* Network Diagram
 
 The following diagram visualizes how *Docker-managed services* interact with the API in the local development setup:
 
@@ -39,7 +39,7 @@ The following diagram visualizes how *Docker-managed services* interact with the
 
 ---
 
-### *3.* Docker Compose Services
+## *3.* Docker Compose Services
 
 The ***Docker network*** for the ***`dev`*** environment uses **[`docker-compose-dev.yml`](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/docker-compose-dev.yml)** to manage supporting services while keeping the API running on the ***local host***.  
 <br>
@@ -60,7 +60,7 @@ The ***Docker network*** for the ***`dev`*** environment uses **[`docker-compose
 
 ##
 
-#### *3.1* Redis  
+### *3.1* Redis  
 *Caches data and serves as a message broker for Celery task queues.*
 - Uses a *Docker-managed volume* *(**redis_data_dev**)* to persist data across restarts.
 - Loads its configuration from `redis.conf` located in `config/envs/common/`.
@@ -75,7 +75,7 @@ The ***Docker network*** for the ***`dev`*** environment uses **[`docker-compose
 
 ##
 
-#### *3.2* PostgreSQL  
+### *3.2* PostgreSQL  
 *Provides persistent database storage.*
 - Uses a *Docker-managed volume* *(**postgres_data_dev**)* to preserve data across restarts.
 - Uses `config/envs/dev/postgres_dev.env` to load environment variables for authentication *([`POSTGRES_DB`](Environment-Variables-Index#postgres_db), [`POSTGRES_PASSWORD`](Environment-Variables-Index#postgres_password), and [`POSTGRES_USER`](Environment-Variables-Index#postgres_user))*.
@@ -87,7 +87,7 @@ The ***Docker network*** for the ***`dev`*** environment uses **[`docker-compose
 
 ##
 
-#### *3.3* Wait for Postgres  
+### *3.3* Wait for Postgres  
 *Ensures the PostgreSQL service is fully available before Celery services start.*
 - Runs a lightweight `busybox` container.
 - Uses the `depends_on` `service_healthy` condition to wait until PostgreSQL passes its health check.
@@ -99,7 +99,7 @@ by ensuring the PostgreSQL service is fully ready before migrations are applied.
 
 ##
 
-#### *3.4* Celery Worker 1  
+### *3.4* Celery Worker 1  
 *Executes [*concurrent Celery tasks*](Celery-Asynchronous-Task-Processing#41-concurrent-tasks).*
 
 - Builds from the multi-stage [`Dockerfile.dev`](#4-dockerfile) using `the_wall_api_image` target.
@@ -133,7 +133,7 @@ by ensuring the PostgreSQL service is fully ready before migrations are applied.
 
 ##
 
-#### *3.5* Celery Worker 2  
+### *3.5* Celery Worker 2  
 *Executes [*sequential Celery tasks*](Celery-Asynchronous-Task-Processing#42-sequential-tasks).*  
 - Uses the image built for the **Celery Worker 1** service.
 - Starting command `celery -A config worker --loglevel=info --queues=sequential_tasks --concurrency=1` breakdown:
@@ -153,7 +153,7 @@ by ensuring the PostgreSQL service is fully ready before migrations are applied.
 
 ##
 
-#### *3.6* Celery Beat  
+### *3.6* Celery Beat  
 *Schedules periodic Celery tasks such as DB cleanup, File archiving, and Archive cleanup.*  
 - Builds from [`Dockerfile.dev`](#4-dockerfile) using the `celery_lightweight_image` target.
 
@@ -181,12 +181,12 @@ by ensuring the PostgreSQL service is fully ready before migrations are applied.
 
 ---
 
-### *4.* Dockerfile  
+## *4.* Dockerfile  
 
 The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/Dockerfile.dev) defines a ***multi-stage*** build, used in Docker Compose to create the Celery images for [*Celery&nbsp;Worker&nbsp;1*](#324-celery-worker-1),  [*Celery&nbsp;Worker&nbsp;2*](#325-celery-worker-2), and [*Celery&nbsp;Beat*](#326-celery-beat).  
 <br>
 
-#### *4.1* Base Image
+### *4.1* Base Image
 
 *Provides the base for the next two stages.*  
 
@@ -231,7 +231,7 @@ The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/mai
 
 ##
 
-#### *4.2* Application Image
+### *4.2* Application Image
 *Used in [*Celery Worker 1*](#34-celery-worker-1) and [*Celery Worker 2*](#35-celery-worker-2), which require access to the full application codebase for task execution.*  
 - Target: `the_wall_api_image`.
 - Installs system dependencies `gcc` and `libpq-dev` *(required to compile the `psycopg2` PostgreSQL adapter from source)*.
@@ -251,7 +251,7 @@ The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/mai
 
 ##
 
-#### *4.3* Celery Lightweight Image
+### *4.3* Celery Lightweight Image
 *Used in the [*Celery Beat*](#36-celery-beat) service.*  
 - Target: `celery_lightweight_image`
 - Extracts and installs only Celery and Redis dependencies from [`requirements.txt`](https://github.com/Alexandar83/the-wall-api/blob/main/requirements.txt) using:
@@ -272,7 +272,7 @@ The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/mai
 
 ---
 
-### *5.* Startup Script  
+## *5.* Startup Script  
 
 The `docker-compose-dev+migrations.sh` script is used to *initialize the development environment*.  
 

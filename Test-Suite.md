@@ -67,7 +67,8 @@ Tests are organized within the `the_wall_api/tests/` folder, following a structu
 ## *3.* Test Suite Configuration  
 
 The test suite is configured to maintain execution *isolation*, ensure *consistent behavior*, and provide *detailed logging and debugging tools*.  
-<br>
+
+##
 
 ### *3.1* Cache and Database Isolation  
 
@@ -77,7 +78,10 @@ To ensure consistency across test runs, the suite enforces strict isolation for 
 - **Cache Isolation** → Unlike database isolation, *Redis cache clearing is explicitly managed within the test suite*. Redis **DB1** is used exclusively for tests, and the cache is cleared before and after relevant tests.  
 
 ✔ *These isolation mechanisms prevent side effects between tests and guarantee reliable, repeatable results.*  
-<br>
+
+##### [*Return to Top*](#)    
+
+##
 
 ### *3.2* Environment Variables Configuration  
 
@@ -95,7 +99,10 @@ Specific *environment variables* are used to control logging, execution behavior
 | `TEST_RUNNER`                                                                                                        | Defines `CustomTestRunner` used for test execution.                                                   | `settings.py`  |
 
 💡 *For a detailed description of the environment variables affecting testing, refer to the [Testing and Debugging Configuration](Environment-Variables-Index#37-testing-and-debugging-configuration) section of the **Environment Variables Index** page.*  
-<br>
+
+##### [*Return to Top*](#)    
+
+##
 
 ### *3.3* Logging Configuration  
 
@@ -276,7 +283,10 @@ Tests are categorized by whether they require committed database transactions, d
 - Each group is further divided into *test categories*, described in detail in [*Section 6.2 - Test Categories Breakdown*](#62-test-categories-breakdown).  
 
 ✔ *This structured approach ensures clear execution boundaries while maintaining efficiency across different testing scenarios.*  
-<br>
+
+##### [*Return to Top*](#)  
+
+##
 
 ### *5.2* Transaction-Dependent Tests  
 
@@ -292,7 +302,10 @@ Tests in this group extend **`BaseTransactionTestCase`**, ensuring fully committ
 | **Request Flow Tests**           | Evaluate API sequences relying on transactions. |
 
 ✔ *These tests ensure database reliability by replicating real-world transactional behavior.*  
-<br>
+
+##### [*Return to Top*](#)  
+
+##
 
 ### *5.3* Non-Transactional Tests  
 

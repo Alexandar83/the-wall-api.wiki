@@ -26,6 +26,8 @@
 - It ensures **data integrity, efficient indexing, and reliable transactional consistency**, supporting concurrent request processing and caching strategies for optimized performance.  
 <br>
 
+---
+
 ## *2.* PostgreSQL Configuration
 
 - PostgreSQL is configured via the `DATABASES` dictionary in [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py):

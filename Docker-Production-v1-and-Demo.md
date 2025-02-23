@@ -36,9 +36,7 @@ The diagram below illustrates the interaction between *Docker-managed services* 
 
 🗒️ *While* **`prod_v2`** *is also included in the diagram, its deployment specifics differ<br>and are covered separately in the [*Docker - Production v2*](Docker-Production-v2) page.*  
 
-<br><br>
-
-[*Return to Top*](#)
+##### [*Return to Top*](#)    
 
 ##
 
@@ -106,7 +104,9 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
   
     ✔ *This health check guarantees that the database is fully initialized before migrations are applied and the API attempts to connect.*  
 
-#
+##### [*Return to Top*](#)    
+
+##
 
 #### *3.2* Redis  
 *Caches data and serves as a message broker for Celery task queues.*  
@@ -132,6 +132,8 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
   <br>
 
 💡 *For a breakdown of the settings in `redis.conf`, see the [redis configuration file](Redis-In-Memory-Cache-Celery-Message-Broker/#redis-configuration-file) section.* 
+
+##### [*Return to Top*](#)    
 
 ##
 
@@ -167,6 +169,8 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
   ✔ *The built-in health check (`pg_isready`) ensures that [The Wall API](#31-the-wall-api) service starts once PostgreSQL is fully initialized, preventing connection failures.*  
 
+##### [*Return to Top*](#)    
+
 ##
 
 #### *3.4* Celery Worker 1  
@@ -191,6 +195,8 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
   - <a id="health_check_celery2_prod_v1_demo"></a>Includes a *health check* that verifies Celery is running by executing `celery -A config status`.  
 
+##### [*Return to Top*](#)    
+
 ##
 
 #### *3.5* Celery Worker 2  
@@ -205,6 +211,8 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
     - `--loglevel=info`: Set the log level inside the worker process to *`info`*.
     - `--queues=sequential_tasks`: Subscribe to the *`sequential_tasks`* queue.
     - `--concurrency=1`: Set the concurrency to 1 to ensure sequential task execution.
+
+##### [*Return to Top*](#)    
 
 ##
 
@@ -231,9 +239,8 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
   - Depends on **Celery Worker 1** and **Celery Worker 2**, ensuring they are ready before starting.<br><br>
 
   ✔ *The lightweight image reduces overhead by excluding unnecessary dependencies.*  
-  <br><br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ##
 
@@ -279,6 +286,8 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
 ✔ *The non-root user enforces security best practices by restricting elevated privileges within the container.*  
 
+##### [*Return to Top*](#)    
+
 ##
 
 #### *4.2* Application Image
@@ -303,6 +312,8 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 ✔ *Image size is reduced by:*  
 &emsp;&emsp;•&nbsp;*Deleting system package manager caches after installing PostgreSQL dependencies (`rm -rf /var/lib/apt/lists/`)*  
 &emsp;&emsp;•&nbsp;*Preventing package caching during Python dependency installation (`--no-cache-dir`)*  
+
+##### [*Return to Top*](#)    
 
 ##
 
@@ -329,9 +340,8 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
     <br>
 
 ✔ *This strategy shrinks the package footprint, enhancing both container compactness and build speed.*  
-<br><br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ##
 
@@ -424,6 +434,8 @@ Docker images for the **`prod_v1`** and ***`demo`*** environments follow a struc
   </details>
 
   </i>
+
+##### [*Return to Top*](#)    
 
 ##
 

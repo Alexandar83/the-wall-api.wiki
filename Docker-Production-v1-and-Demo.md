@@ -309,7 +309,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 - Common Configuration:
   - Installs system dependencies `gcc` and `libpq-dev` *(required to compile the `psycopg2` PostgreSQL adapter from source)*.
   - Copies [`requirements.txt`](https://github.com/Alexandar83/the-wall-api/blob/main/requirements.txt) to the container and installs Python dependencies using `pip`.
-  - Additionaly installs `gunicorn` to serve the application as a WSGI server.  
+  - Additionally installs `gunicorn` to serve the application as a WSGI server.  
   🗒️ *`gunicorn` is not listed in `requirements.txt` because it is not an application dependency.*  
   - Copies the entire application to *`/app`* inside the container.  
   🗒️ *[.dockerignore](https://github.com/Alexandar83/the-wall-api/blob/main/.dockerignore) controls which files are copied, excluding unnecessary files to optimize the image size and build process.*

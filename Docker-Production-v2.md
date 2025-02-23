@@ -156,8 +156,8 @@ The **`prod_v2`** setup defines its service stack in **[`docker-compose-prod-v2.
   - Assigns the worker to the *`concurrent_tasks`* queue.<br><br>  
 - *Configurations identical to **The Wall API**:*  
   - *Uses the same image (`the_wall_api:latest`).*  
-  - *[`PROJECT_MODE`](#project_mode_prod_v2)=`prod_v2`*
   - *[Environment variables](#env_vars_prod_v2) are loaded from `the_wall_api_prod.env`.*  
+  - *[`PROJECT_MODE`](#project_mode_prod_v2)=`prod_v2`*
   - *Uses [Swarm secrets](#secrets_prod_v2) for credentials and sensitive data.*  
 
 ##### [*Return to Top*](#)    
@@ -197,8 +197,8 @@ The **`prod_v2`** setup defines its service stack in **[`docker-compose-prod-v2.
 - Persists the task schedule in the ***celery_beat_schedule*** volume, preventing loss across restarts.  
 - Applies a lightweight Celery configuration *([`LIGHT_CELERY_CONFIG`](Environment-Variables-Index#light_celery_config)=`True`)*, reducing overhead by skipping Django initialization.<br><br>  
 - *Configurations identical to **Celery Worker 1**:*  
-  - *[`PROJECT_MODE`](#project_mode_prod_v2)=`prod_v2`*
   - *[Environment variables](#env_vars_prod_v1) from `the_wall_api_prod.env`.*  
+  - *[`PROJECT_MODE`](#project_mode_prod_v2)=`prod_v2`*
   - *[Swarm secrets](#secrets_prod_v2) for credentials and sensitive data.*  
   <br>
 

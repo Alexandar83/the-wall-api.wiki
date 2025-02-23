@@ -23,6 +23,7 @@
   - **File management operations** (uploads and deletions).
   - **User management actions** (logins, password resets, etc.).
 - If a user **exceeds the allowed rate**, the system responds with a `429 Too Many Requests` error.
+<br>
 
 ---
 

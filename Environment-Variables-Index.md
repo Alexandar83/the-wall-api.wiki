@@ -146,7 +146,10 @@
 
 
 🗒️ *These files are loaded dynamically based on the **deployment environment**.*  
-<br>
+
+##### [*Return to Top*](#)    
+
+---
 
 ## *3.* Complete Index of Environment Variables
 
@@ -463,14 +466,15 @@
 
   - **Must never be exposed** in logs, error messages, or public repositories.
   - In **production**, should be generated dynamically and stored securely.
-  - Changing the `SECRET_KEY` **invalidates all Django sessions** and can impact password hashes.
+  - Changing the `SECRET_KEY` **invalidates all Django sessions** and can impact password hashes.  
+  <br>
 
 </details>
 <!--/SECRET_KEY-->
 
 ##
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ---
 
@@ -532,7 +536,6 @@
   A **lower value** is beneficial in environments where a database outage should be detected quickly.  
   <br>
 
-
 </details>
 <!--/DB_CONNECT_TIMEOUT-->
 
@@ -588,7 +591,7 @@
   - Other supported engines include:
       - SQLite (`django.db.backends.sqlite3`)
       - MySQL (`django.db.backends.mysql`)
-      - Oracle (`django.db.backends.oracle`)
+      - Oracle (`django.db.backends.oracle`)  
   <br>
 
 </details>
@@ -896,8 +899,9 @@
 
 ##
 
-[*Return to Top*](#)  
 [*PostgreSQL - Database Configuration*](PostgreSQL-Database-Configuration)  
+
+##### [*Return to Top*](#)    
 
 ---
 
@@ -1097,7 +1101,7 @@
 
 - **Additional Details**:
 
-  - The `REDIS_PASSWORD` is optional - the default Redis configuration allows connections without credentials.
+  - The `REDIS_PASSWORD` is optional - the default Redis configuration allows connections without credentials.  
   <br>
 
 </details>
@@ -1289,9 +1293,9 @@
 
 ##
 
-[*Return to Top*](#)  
-
 [*Redis - In-Memory Cache & Celery Message Broker*](Redis-In-Memory-Cache-Celery-Message-Broker)
+
+##### [*Return to Top*](#)    
 
 ---
 
@@ -1636,7 +1640,7 @@
             CELERY_BROKER_URL = CELERY_BROKER_URL.replace('localhost', 'redis')
         ```
 
-    - These settings ensure the PostgreSQL and Celery services are accessible both from the local machine and within the Docker network.
+    - These settings ensure the PostgreSQL and Celery services are accessible both from the local machine and within the Docker network.  
     <br>
 
 </details>
@@ -1644,9 +1648,9 @@
 
 ##
 
-[*Return to Top*](#)  
-
 [*Celery - Asynchronous Task Processing*](Celery-Asynchronous-Task-Processing)
+
+##### [*Return to Top*](#)    
 
 ---
 
@@ -1881,9 +1885,9 @@
 
 ##
 
-[*Return to Top*](#)  
-
 [*Wall Construction Overview*](Wall-Construction-Overview)
+
+##### [*Return to Top*](#)    
 
 ---
 
@@ -2040,7 +2044,7 @@
 - **Additional Details**:
 
   - Ensures **multiprocessing simulations do not overcommit CPU resources**.
-  - Increasing [`CPU_THREADS`](#cpu_threads) increases **the maximum allowed crews**, but excessive values may impact system stability.
+  - Increasing [`CPU_THREADS`](#cpu_threads) increases **the maximum allowed crews**, but excessive values may impact system stability.  
   <br>
 
 </details>
@@ -2095,7 +2099,7 @@
 
 - **Additional Details**:
 
-  - Increasing this value **allows more crews to work concurrently**, but excessive values may cause **higher context-switching overhead**.
+  - Increasing this value **allows more crews to work concurrently**, but excessive values may cause **higher context-switching overhead**.  
   <br>
 
 </details>
@@ -2152,7 +2156,7 @@
 - **Additional Details**:
 
   - Ensures **multiprocessing-based simulations remain within system limits**, preventing excessive memory and CPU consumption.
-  - Increasing this value **allows more sections to be processed in parallel**, but may introduce higher synchronization overhead.
+  - Increasing this value **allows more sections to be processed in parallel**, but may introduce higher synchronization overhead.  
   <br>
 
 </details>
@@ -2208,7 +2212,7 @@
 - **Additional Details**:
 
   - Ensures **threading-based simulations remain within system limits**, preventing excessive memory and CPU consumption.
-  - Increasing this value **allows more sections to be processed in parallel**, but may introduce higher synchronization overhead.
+  - Increasing this value **allows more sections to be processed in parallel**, but may introduce higher synchronization overhead.  
   <br>
 
 </details>
@@ -2357,7 +2361,7 @@
 
   - Helps **synchronize process event handling**, particularly during **end-of-day crew synchronization**.  
   - Ensures **correct log order and event synchronization** when multiple processes handle concurrent section completions.
-  - Without a grace period, multiprocessing log entries **may appear out of order**, affecting debugging and data tracking.
+  - Without a grace period, multiprocessing log entries **may appear out of order**, affecting debugging and data tracking.  
   <br>
 
 </details>
@@ -2465,9 +2469,9 @@
 
 ##
 
-[*Return to Top*](#)  
-
 [*Sequential and Concurrent Simulation Modes*](Sequential-and-Concurrent-Simulation-Modes)  
+
+##### [*Return to Top*](#)    
 
 ---
 
@@ -2541,7 +2545,8 @@
   - When Django's test suite runs (e.g., via `manage.py test`), it adds *`'test'`* to the command-line arguments, activating `ACTIVE_TESTING`. This ensures the application runs in an isolated test environment with separate configurations.
   - Ensures that **test executions do not modify real application data**.
   - When running automated tests, the application **automatically switches to testing mode** without requiring manual configuration.
-  - Disables or modifies certain application features to create a controlled test environment.
+  - Disables or modifies certain application features to create a controlled test environment.  
+  <br>
 
 </details>
 <!--/ACTIVE_TESTING-->
@@ -2586,7 +2591,7 @@
 
 - **Additional Details**:  
   - Helps maintain **cleaner logs** by preventing test-related errors from polluting primary worker logs.
-  - Reducing log noise makes it easier to spot **real failures** in Celery tasks.
+  - Reducing log noise makes it easier to spot **real failures** in Celery tasks.  
   <br>
 
 </details>
@@ -2704,9 +2709,9 @@
 
 ##
 
-[*Return to Top*](#)  
-
 [*Test Suite*](Test-Suite)
+
+##### [*Return to Top*](#)    
 
 ---
 
@@ -2794,7 +2799,7 @@
 - **Additional Details**:  
 
     - Log files in this folder are **compressed** using ***gzip*** to reduce storage usage while keeping them accessible for debugging.  
-  <br>
+    <br>
 
 </details>
 <!--/BUILD_SIM_LOGS_ARCHIVE_DIR-->
@@ -2839,7 +2844,7 @@
 - **Additional Details**:  
 
     - Each log file records timestamps, completed sections, and crew release events.  
-  <br>
+    <br>
 
 </details>
 <!--/BUILD_SIM_LOGS_DIR-->
@@ -3109,9 +3114,9 @@
 
 ##
 
-[*Return to Top*](#)  
-
 [*Error Logging*](Error-Handling#24-error-logging)
+
+##### [*Return to Top*](#)    
 
 ---
 

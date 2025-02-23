@@ -325,7 +325,8 @@ In **The Wall API**, concurrent database access from **user interactions** and *
 - Ensures that only one process at a time can:  
   - ✔ **Create a new object** with a given unique hash lock key, avoiding **integrity errors** due to concurrent insert attempts.  
   - ✔ **Delete an existing object** with its corresponding unique hash lock key, ensuring safe cleanup without conflicting deletions.  
-  <br>
+
+##
 
 ### *4.2* Transaction Management  
 
@@ -333,7 +334,8 @@ In **The Wall API**, concurrent database access from **user interactions** and *
 - If an error occurs within the block, **all changes are rolled back**, preventing partial updates and preserving database integrity.  
 
 ✔ *Prevents partially created objects if an error occurs during execution.*  
-<br>
+
+##
 
 ### *4.3* Row-Level Locking
 

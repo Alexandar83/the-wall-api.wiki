@@ -9,8 +9,8 @@ Before interacting with the API, ensure you have it installed and running. Follo
 💡 ***Linux**: Docker must be running.*
 
 - [*Quick App Setup*](Quick-App-Setup)  
-<br>
 
+##
 
 ### *2.* API Interaction
 Once the API is set up, start exploring it using Swagger-UI:

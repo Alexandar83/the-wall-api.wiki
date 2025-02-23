@@ -312,7 +312,8 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
   - Copies [`requirements.txt`](https://github.com/Alexandar83/the-wall-api/blob/main/requirements.txt) to the container and installs Python dependencies using `pip`.
   - Additionaly installs `gunicorn` to serve the application as a WSGI server.  
   🗒️ *`gunicorn` is not listed in `requirements.txt` because it is not an application dependency.*  
-  - Copies the entire application to *`/app`* inside the container.
+  - Copies the entire application to *`/app`* inside the container.  
+  🗒️ *[.dockerignore](https://github.com/Alexandar83/the-wall-api/blob/main/.dockerignore) controls which files are copied, excluding unnecessary files to optimize the image size and build process.*
   - Sets up log folder permissions:
     - Creates `/app/${LOGS_DIR_NAME}` to prevent permission issues for Celery workers.
     - Assigns ownership to the non-root user *(`appuser`)*.
@@ -343,7 +344,8 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
     RUN grep -E '^celery==|^redis==' /app/requirements.txt > filtered-requirements.txt
     RUN pip install --no-cache-dir -r filtered-requirements.txt
     ```
-  - Copies the full application to *`/app`*.
+  - Copies the full application to *`/app`*.  
+  🗒️ *Controlled via [.dockerignore](https://github.com/Alexandar83/the-wall-api/blob/main/.dockerignore).*
   - Sets up Celery Beat schedule and logs storage:
     - Creates `/var/lib/celery/data` to persist the task schedule.
     - Creates the logs folder and assigns permissions to `appuser`.  

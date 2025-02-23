@@ -3,7 +3,7 @@
 
 ## Table of Contents
 
-1. [Introduction](#1-introduction)  
+1. [Overview](#1-Overview)  
 2. [Throttling Rules & Rate Limits](#2-throttling-rules--rate-limits)
 3. [How Throttling Works](#3-how-throttling-works)  
    3.1 [Throttle Enforcement Process](#31-throttle-enforcement-process)  
@@ -14,7 +14,7 @@
    4.3 [Troubleshooting Throttling Issues](#43-troubleshooting-throttling-issues)  
 <br>
 
-## *1.* Introduction
+## *1.* Overview
 
 - Throttling applies to **all API endpoints** and is based on **user authentication status** and **request type**.
 - Limits are defined per **minute**, with different thresholds for:
@@ -23,7 +23,8 @@
   - **File management operations** (uploads and deletions).
   - **User management actions** (logins, password resets, etc.).
 - If a user **exceeds the allowed rate**, the system responds with a `429 Too Many Requests` error.
-<br>
+
+---
 
 ## *2.* Throttling Rules & Rate Limits
 

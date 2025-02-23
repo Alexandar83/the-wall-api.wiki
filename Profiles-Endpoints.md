@@ -27,6 +27,7 @@
 - **Authentication is required** for all requests, and API rate limits ensure fair access to resources.  
 
 - The cost calculations are based on **wall construction simulations**, ensuring that each request retrieves precise cost estimates for a specific profile or the entire wall.  
+<br>
 
 ---
 

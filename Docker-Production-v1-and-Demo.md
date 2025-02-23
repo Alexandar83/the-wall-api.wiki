@@ -43,7 +43,7 @@ The diagram below illustrates the interaction between *Docker-managed services* 
 
 ---
 
-## *3.* Docker Compose Services
+### *3.* Docker Compose Services
 
 The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is managed using **[`docker-compose-prod-v1.yml`](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/docker-compose-prod-v1.yml)** and ***[`docker-compose-demo.yml`](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/docker-compose-demo.yml)***, running all services, including the API, inside Docker containers.  
 <br>

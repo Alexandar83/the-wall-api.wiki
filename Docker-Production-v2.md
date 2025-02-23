@@ -298,7 +298,7 @@ to create images for the [*API*](#31-the-wall-api), [*Celery&nbsp;Worker&nbsp;1*
 ---
 
 ## *5.* Image Lifecycle  
-The **`prod_v2`** environment utilizes a structured workflow for building, pushing, and deploying Docker images. A *full application image* powers the API and Celery workers, while a *lightweight Celery image* is streamlined for Celery Beat. Both images are versioned and stored in ***GHCR*** for centralized management and deployment.  
+The **`prod_v2`** environment utilizes a structured workflow for building, pushing, and deploying Docker images. A *full application image* runs the API and Celery workers, while a *lightweight Celery image* is streamlined for Celery Beat. Both images are versioned and stored in ***GHCR*** for centralized management and deployment.  
 
 📝 *All commands in this section should be run from the application's root folder.*  
 <br>

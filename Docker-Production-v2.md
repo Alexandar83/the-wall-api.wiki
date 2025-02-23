@@ -246,14 +246,19 @@ to create images for the [*API*](#31-the-wall-api), [*Celery&nbsp;Worker&nbsp;1*
 *Serves as the base for [*Celery Worker 1*](#34-celery-worker-1), [*Celery Worker 2*](#35-celery-worker-2), and the [*API*](#31-the-wall-api) container, ensuring the required application code is available for each service.*  
 
 - Installs system dependencies `gcc` and `libpq-dev` *(needed to compile the `psycopg2` PostgreSQL adapter from source)*.  
+
 - Copies [`requirements.txt`](https://github.com/Alexandar83/the-wall-api/blob/main/requirements.txt) and installs Python dependencies with `pip`.  
+
 - Installs `gunicorn` separately to serve the application as a WSGI server.  
 🗒️ *`gunicorn` is not included in `requirements.txt` since it is not an application dependency.*  
+
 - Copies the application to *`/app`* inside the container.  
 🗒️ *[.dockerignore](https://github.com/Alexandar83/the-wall-api/blob/main/.dockerignore) filters copied files to reduce image size and optimize the build.*  
+
 - Configures log folder permissions:  
   - Creates `/app/${LOGS_DIR_NAME}` to avoid permission issues for Celery workers.  
   - Assigns ownership to the non-root user *(`appuser`)*.  
+
 - Runs all subsequent processes as `appuser`.  
 <br>  
 

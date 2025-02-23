@@ -10,6 +10,7 @@
   4.1 [Wall Configuration Caching Behavior](#41-wall-configuration-caching-behavior)  
   4.2 [Redis Cache Keys Construction Logic](#42-redis-cache-keys-construction-logic)
 5. [Celery Message Broker](#5-celery-message-broker)
+<br>
 
 ## *1.* Overview
 

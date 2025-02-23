@@ -11,6 +11,7 @@
 #### [`proxy_wall_creation.py`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/proxy_wall_creation.py)  
 *Encapsulates the core multiprocessing logic for wall construction simulation.*  
 ℹ️ [*View script details.*](Script-Proxy-Wall-Creation)  
+<br>
 
 ## 2. Docker Scripts
 
@@ -33,7 +34,8 @@
 
 #### [`wait_for_postgres.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/scripts/docker/wait_for_postgres.py)  
 *During the Docker Compose process, ensures the PostgreSQL service is fully initialized and ready before starting the Django app and running migrations.*  
-*Avoids introducing additional dependencies into the Dockerfile.*
+*Avoids introducing additional dependencies into the Dockerfile.*  
+<br>
 
 ## 3. Linux Scripts
 

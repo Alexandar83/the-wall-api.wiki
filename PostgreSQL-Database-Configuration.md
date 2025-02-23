@@ -65,9 +65,8 @@
   💡 *`config/envs/` folder breakdown → [Environment Configuration Files Folder Structure](Environment-Variables-Index#2-environment-configuration-files).*  
   
   💡 *For a detailed description of the DB environment variables, refer to the [PostgreSQL Database Configuration](Environment-Variables-Index#32-postgresql-database-configuration) section of the **Environment Variables Index** page.*  
-  <br>
   
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ---
 
@@ -80,7 +79,8 @@ The following diagram illustrates the application's ORM models, their attributes
 ![ORM Models Diagram](assets/images/diagrams/orm_models.jpg)
 
 [*View full image*](assets/images/diagrams/orm_models.jpg)  
-<br>
+
+##### [*Return to Top*](#)    
 
 ##
 
@@ -170,9 +170,10 @@ The **ORM models** are implemented using Django's `models.Model` class.
 
 - Uniqueness Constraint:
   - `unique_together`: (wall, day)
-  <br>
 
 </details>
+
+##### [*Return to Top*](#)    
 
 ##
 
@@ -265,9 +266,8 @@ The **ORM models** are implemented using Django's `models.Model` class.
   - Reduces excessive table joins while maintaining flexibility for structured data storage.  
 
   ✔ *This format allows the system to handle variable-sized wall configurations efficiently, reducing the need for complex relational structures while maintaining query flexibility.*  
-  <br>
   
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ---
 

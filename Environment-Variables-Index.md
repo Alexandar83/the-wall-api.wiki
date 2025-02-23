@@ -114,7 +114,7 @@
 - **Sensitive credentials** (e.g., database passwords) are never hardcoded in the source code but are securely stored in these configuration files.
 - **Example configuration files** (*`*.example`*) are included in the repository for reference.  
 
-<br>
+---
 
 ## *2.* Environment Configuration Files
 

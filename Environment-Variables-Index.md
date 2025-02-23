@@ -113,6 +113,7 @@
 - In some cases, certain variables are defined only in the application code *(e.g., `settings.py`, `env_utils.py`)*.  
 - **Sensitive credentials** (e.g., database passwords) are never hardcoded in the source code but are securely stored in these configuration files.
 - **Example configuration files** (*`*.example`*) are included in the repository for reference.  
+<br>
 
 ---
 

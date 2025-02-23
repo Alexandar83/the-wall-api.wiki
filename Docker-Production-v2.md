@@ -109,7 +109,6 @@ The **`prod_v2`** setup defines its service stack in **[`docker-compose-prod-v2.
 - <a id="secrets_prod_v2"></a>Mounts the [*Redis password*](Environment-Variables-Index#redis_password), [*PostgreSQL credentials*](#postgres_creds_prod_v2), and the [*app's secret key*](Environment-Variables-Index#secret_key) in `/run/secrets/`.  
 
   ✔ *The secrets are read by the application at runtime, ensuring they are never stored in environment variables or image layers. This enhances security by keeping sensitive data outside the container’s build process and preventing accidental exposure.*  
-  <br>
 
 ##### [*Return to Top*](#)    
 

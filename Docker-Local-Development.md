@@ -31,9 +31,9 @@ The following diagram visualizes how *Docker-managed services* interact with the
 ![Docker Network Dev](assets/images/diagrams/docker_network_dev.jpg)
 
 [*View full image*](assets/images/diagrams/docker_network_dev.jpg)  
-<br><br>
+<br>
 
-[*Return to Top*](#)
+##### [*Return to Top*](#)  
 
 ##
 
@@ -69,6 +69,8 @@ The ***Docker network*** for the ***`dev`*** environment uses **[`docker-compose
 
 ✔ *Using a bind mount for `redis.conf` ensures configurability without modifying the base image, enabling seamless updates without rebuilding the container.*  
 
+##### [*Return to Top*](#)    
+
 ##
 
 #### *3.2* PostgreSQL  
@@ -79,6 +81,8 @@ The ***Docker network*** for the ***`dev`*** environment uses **[`docker-compose
 
 ✔ *The health check allows the **Wait for Postgres** service to reliably detect when PostgreSQL is ready.*  
 
+##### [*Return to Top*](#)    
+
 ##
 
 #### *3.3* Wait for Postgres  
@@ -88,6 +92,8 @@ The ***Docker network*** for the ***`dev`*** environment uses **[`docker-compose
 
 ✔ *Used to facilitate the correct execution of the [`docker-compose-dev+migrations.sh`](Scripts-Index#docker-compose-devmigrationssh) deployment script  
 by ensuring the PostgreSQL service is fully ready before migrations are applied.*  
+
+##### [*Return to Top*](#)    
 
 ##
 
@@ -121,6 +127,8 @@ by ensuring the PostgreSQL service is fully ready before migrations are applied.
 
 ✔ *The application root is configured as a bind mount, allowing live code updates without the need for image rebuilds during development.*  
 
+##### [*Return to Top*](#)    
+
 ##
 
 #### *3.5* Celery Worker 2  
@@ -138,6 +146,8 @@ by ensuring the PostgreSQL service is fully ready before migrations are applied.
   - *[Health check](#health_check_celery_dev).*
 
 ✔ *The pre-built image for Worker 1 is reused, ensuring consistency and reducing build time by avoiding redundant image creation.*  
+
+##### [*Return to Top*](#)  
 
 ##
 
@@ -157,9 +167,8 @@ by ensuring the PostgreSQL service is fully ready before migrations are applied.
   - *[`STARTED_FROM_CELERY_SERVICE`](#started_from_celery_service) environment variable.*  
 
 ✔ *The lightweight image reduces overhead by excluding unnecessary dependencies.*  
-<br><br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ##
 
@@ -209,6 +218,9 @@ The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/mai
 
 ✔ *Runtime efficiency is optimized by preventing unnecessary (.pyc) files generation.*  
 
+##### [*Return to Top*](#)    
+
+
 ##
 
 #### *4.2* Application Image
@@ -226,6 +238,8 @@ The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/mai
 ✔ *Image size is optimized by:*  
 &emsp;&emsp;•&nbsp;*Removing system package manager caches after installing PostgreSQL dependencies (`rm -rf /var/lib/apt/lists/`)*  
 &emsp;&emsp;•&nbsp;*Disabling package caching during Python dependency installation (`--no-cache-dir`)*  
+
+##### [*Return to Top*](#)    
 
 ##
 
@@ -245,9 +259,8 @@ The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/mai
   <br>
 
 ✔ *This approach minimizes the package footprint, reducing both container size and build time.*  
-<br><br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ##
 

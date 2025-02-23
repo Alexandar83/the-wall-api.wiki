@@ -103,9 +103,8 @@
   | `appendonly`                  |     `yes`      | ✔ Enables Append-Only File (AOF) logging, ensuring data is persisted and recoverable after a crash or restart.                                            |
   | `auto-aof-rewrite-percentage` |     `100`      | ✔ Triggers an AOF rewrite when the file doubles in size, reducing disk space usage while maintaining data integrity.                                      |
   | `auto-aof-rewrite-min-size`   |     `64mb`     | ✔ Prevents frequent AOF rewrites by ensuring a minimum file size of 64MB before triggering a rewrite, improving performance.                              |
-  <br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ---
 
@@ -134,9 +133,8 @@ To efficiently manage different types of data, the application uses **multiple R
 
   ✔ *Allows task state tracking and result retrieval by temporarily storing task metadata in Redis.*  
   ✔ *Persists the global error counter (`unknown_errors_counter`) to track unknown errors reliably.*  
-  <br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ---
 
@@ -176,7 +174,10 @@ The In-Memory Caching is used for **cost and usage requests** to improve respons
   - If the database transaction fails or is rolled back, the cache is never updated, preventing Redis from containing outdated or invalid data.  
 
   ✔ *This guarantees that Redis always reflects fully processed and committed Wall cost and usage results.*  
-  <br>
+
+##### [*Return to Top*](#)    
+
+##
 
 ### *4.2* Redis Cache Keys Construction Logic 
 
@@ -197,9 +198,8 @@ The In-Memory Caching is used for **cost and usage requests** to improve respons
   ✔ *Unlike transient cache entries, this counter is not subject to TTL eviction, ensuring historical error tracking remains intact.*  
 
   💡 *For a detailed breakdown of the error logging, refer to the [Error Logging](Error-Handling#24-error-logging) section of the **Error Handling** page.*  
-  <br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ---
 

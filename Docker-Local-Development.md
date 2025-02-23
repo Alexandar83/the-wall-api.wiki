@@ -156,12 +156,19 @@ by ensuring the PostgreSQL service is fully ready before migrations are applied.
 #### *3.6* Celery Beat  
 *Schedules periodic Celery tasks such as DB cleanup, File archiving, and Archive cleanup.*  
 - Builds from [`Dockerfile.dev`](#4-dockerfile) using the `celery_lightweight_image` target.
+
 - Start command details:
   - `-A config beat`: Run Celery Beat.
-  - `-s /var/lib/celery/data/celerybeat-schedule`: Set the schedule file location inside the container.
+  - `-s /var/lib/celery/data/celerybeat-schedule`: Set the schedule file location inside the container.  
+  ✔ *Celery Beat’s schedule file is placed outside `/app` to prevent unintended local creation in the bind-mounted folder, ensuring proper isolation.*  
+
 - Stores the task schedule persistently in the ***celery_beat_schedule*** volume, to prevent task loss across container restarts.
+
 - Uses lightweight Celery configuration *([`LIGHT_CELERY_CONFIG`](Environment-Variables-Index#light_celery_config)=`True`)*, preventing unnecessary Django initialization.
-- Depends on **Celery Worker 1** and **Celery Worker 2**, ensuring they are ready before starting.<br><br>
+
+- Depends on **Celery Worker 1** and **Celery Worker 2**, ensuring they are ready before starting.  
+<br>
+
 - *Configurations identical to **Celery Worker 1**:*
   - *[Build context](#build_context) and [arguments](#build_args).*
   - *Host app root folder [mount](#host_app_root_mount).*

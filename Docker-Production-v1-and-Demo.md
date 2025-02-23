@@ -147,7 +147,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
   - Credentials are loaded from `config/envs/prod/postgres_prod.env`, which defines:  
     - [`POSTGRES_DB`](Environment-Variables-Index#postgres_db) - Database name  
     - [`POSTGRES_PASSWORD`](Environment-Variables-Index#postgres_password) - Database password  
-    - [`POSTGRES_USER`](Environment-Variables-Index#postgres_user) – Database username  
+    - [`POSTGRES_USER`](Environment-Variables-Index#postgres_user) - Database username  
   
   ✔ *Loading credentials from `postgres_prod.env` decouples secrets from the container, enabling secure and configurable deployments.*  
   <br>

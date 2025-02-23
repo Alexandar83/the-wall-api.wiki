@@ -27,7 +27,8 @@
 - **Authentication is required** for all requests, and API rate limits ensure fair access to resources.  
 
 - The cost calculations are based on **wall construction simulations**, ensuring that each request retrieves precise cost estimates for a specific profile or the entire wall.  
-<br>
+
+---
 
 ## *2.* API Requests Flow Diagram  
 
@@ -37,7 +38,10 @@
 ![Profiles requests flow diagram](assets/images/diagrams/api_requests_flow_profiles_requests.jpg)  
 
 [*View full image*](assets/images/diagrams/api_requests_flow_profiles_requests.jpg)  
-<br>
+
+##### [*Return to Top*](#)    
+
+---
 
 ## *3.* Profiles Endpoints
 
@@ -53,7 +57,10 @@
 💡 *[*Detailed Cost and Resource Calculations*](Detailed-Cost-and-Resource-Calculations) - In-depth explanations of cost computation logic.*  
 
 💡 *[Detailed OpenAPI Documentation](API-Access-Overview#4-detailed-openapi-documentation) - Comprehensive details on each profiles endpoint and its parameters.*  
-<br>
+
+##### [*Return to Top*](#)    
+
+---
 
 ## *4.* Profiles Endpoints Views  
 
@@ -78,16 +85,28 @@
   - **Separation of concerns:** `ProfilesBaseView` ensures **consistent validation, authentication, and data retrieval**, while each derived view is responsible for **a specific type of cost computation**, reducing redundant logic.  
   - **Extendable API documentation:** Each view applies `@extend_schema` from **drf-spectacular**, ensuring **distinct and structured documentation** for every endpoint.  
 
+##### [*Return to Top*](#)    
+
+##
+
 ### *4.2* Throttling Mechanisms  
 - **API requests are rate-limited** under the **Authenticated** throttle scope, preventing excessive usage.  
 - The API ensures optimized resource distribution by limiting requests based on demand.  
 
 💡 *For more details on API throttling, see the [API Throttling](API-Throttling) page.*  
 
+##### [*Return to Top*](#)    
+
+##
+
 ### *4.3* OpenAPI Schema Documentation  
 - **Profiles endpoints are documented** with **DRF Spectacular**, ensuring structured and consistent schema definitions.  
 
 💡 *Check [DRF Spectacular](DRF-Spectacular) for API documentation and schema generation details.*  
+
+#### [*Return to Top*](#)  
+
+##
 
 ### *4.4* Core DRF Components  
 The following DRF files manage profiles endpoints-related data:  
@@ -114,7 +133,10 @@ The following DRF files manage profiles endpoints-related data:
     }
     ```
     💡 *These settings enforce **token-based authentication**, ensuring only authenticated users can query wall configuration data.*  
-<br>
+
+##### [*Return to Top*](#)    
+
+---
 
 ## *5.* Wall Data ORM Representation  
 
@@ -129,6 +151,10 @@ The following DRF files manage profiles endpoints-related data:
 
   - `WallProgress`: Tracks daily progress, costs, and ice usage.  
     💡 *See [WallProgress ORM Model](PostgreSQL-Database-Configuration#324-wallprogress).*  
+
+##### [*Return to Top*](#)    
+
+##
 
 ### *5.2* Key Operational Behaviors  
 - **Each `Wall` instance represents a complete construction simulation**, tracking costs and resource consumption.  

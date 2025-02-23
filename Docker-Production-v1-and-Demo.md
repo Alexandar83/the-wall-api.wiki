@@ -73,7 +73,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
     - Loads the Redis password from `config/envs/prod/redis_prod.env`.  
     - Loads the PostgreSQL credentials from `config/envs/prod/postgres_prod.env`.  
     - Loads the app's secret key from `config/envs/prod/django_secret_key_prod.env`.  
-  - <a id="project_mode_prod_v1"> *Sets [`PROJECT_MODE`](Environment-Variables-Index#project_mode)=`prod_v1` to indicate the production version of the environment.*  
+  - <a id="project_mode_prod_v1"></a>*Sets [`PROJECT_MODE`](Environment-Variables-Index#project_mode)=`prod_v1` to indicate the production version of the environment.*  
 
   ✔ *Separating secrets into dedicated environment files ensures security and flexibility in production deployments.*  
   <br>
@@ -84,7 +84,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
   *(required for [batch tests runner](Test-Suite#7-batch-test-runner) executions).*
   - <a id="cncrrnt_sim_mde_demo"></a>*Sets the most optimized [`CONCURRENT_SIMULATION_MODE`](Environment-Variables-Index#concurrent_simulation_mode)=`threading_v1`.*  
   *(required for [proxy wall creation](Scripts-Index#proxy_wall_creationpy) execution).*
-  - <a id="project_mode_demo">*Sets [`PROJECT_MODE`](Environment-Variables-Index#project_mode)=`demo` to indicate the environment is set up for demo purposes.*  
+  - <a id="project_mode_demo"></a>*Sets [`PROJECT_MODE`](Environment-Variables-Index#project_mode)=`demo` to indicate the environment is set up for demo purposes.*  
 
   ✔ *Managing authentication in `Dockerfile.demo` removes the need for external environment configuration and streamlines deployment.*  
   <br>

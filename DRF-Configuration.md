@@ -25,8 +25,9 @@ The DRF core settings are defined in [**`settings.py`**](https://github.com/Alex
   - `DEFAULT_VERSIONING_CLASS`: Uses `URLPathVersioning` to extract the API version from the URL (e.g., `/api/v2/`).  
   - `DEFAULT_VERSION`: Sets the active API version to `"v2"`.  
   - `ALLOWED_VERSIONS`: Limits available API versions to `["v2"]`.  
-<br>
+  <br>
 
+---
 
 ## *2.* Environment-Based Configuration  
 The project's configuration adjusts to the environment and is dynamically set in `the_wall_api/utils/env_utils.py`.  
@@ -45,7 +46,10 @@ The project's configuration adjusts to the environment and is dynamically set in
 - **Celery Configuration:**  
   - Manages asynchronous task execution.  
   💡 *See the [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing) page for a comprehensive list of settings.*  
-<br>
+
+##### [*Return to Top*](#)    
+
+---
 
 ## *3.* Session Management and Password Validation  
 
@@ -61,7 +65,10 @@ These settings enforce password validation rules and optimize session storage ef
     - `MinimumLengthValidator`  
     - `CommonPasswordValidator`  
     - `NumericPasswordValidator`  
-<br>
+
+##### [*Return to Top*](#)    
+
+---
 
 ## *4.* API Schema and Documentation  
 
@@ -71,7 +78,10 @@ These settings enforce password validation rules and optimize session storage ef
 - OpenAPI versioning is configured under `SPECTACULAR_SETTINGS`.  
 
 💡 *For details, refer to the [DRF Spectacular](DRF-Spectacular) page.*  
-<br>
+
+##### [*Return to Top*](#)    
+
+---
 
 ## *5.* Logging  
 
@@ -82,7 +92,10 @@ Logging is configured to capture **application errors, caching issues, Celery ta
 - **Test suite logging** to track testing outcomes.  
 
 💡 *For full details, refer to the [Error Logging](Error-Handling#24-error-logging) section of the **Error Handling** page.*  
-<br>
+
+##### [*Return to Top*](#)    
+
+---
 
 ## *6.* Environment Variables  
 

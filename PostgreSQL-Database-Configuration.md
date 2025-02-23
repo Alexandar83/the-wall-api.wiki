@@ -77,7 +77,6 @@
 ### *3.1* ORM Models Diagram
 
 The following diagram illustrates the application's ORM models, their attributes, and how they relate to each other. It shows how users interact with wall configurations, how configurations are used in wall simulations, and how progress is tracked over time.  
-<br>
 
 ![ORM Models Diagram](assets/images/diagrams/orm_models.jpg)
 

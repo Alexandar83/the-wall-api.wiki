@@ -6,7 +6,8 @@
 ![General workflow diagram](assets/images/diagrams/general_workflow.jpg)
 
 [*View full image*](assets/images/diagrams/general_workflow.jpg)  
-<br>
+
+##
 
 ### Swagger-UI Quick Guide
 

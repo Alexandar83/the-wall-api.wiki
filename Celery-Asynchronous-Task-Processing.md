@@ -98,7 +98,10 @@ In **The Wall API**, Celery is configured to work with **Redis** as a message br
   💡 *`config/envs/` folder breakdown → [Environment Configuration Files Folder Structure](Environment-Variables-Index#2-environment-configuration-files).*  
   
   💡 *For a detailed description of the Celery environment variables, refer to the [Celery Task Processing Configuration](Environment-Variables-Index#34-celery-task-processing-configuration) section of the **Environment Variables Index** page.*  
-  <br>
+
+##### [*Return to Top*](#)    
+
+##
   
 ### *2.2* Celery Application Setup
 
@@ -123,9 +126,8 @@ In **The Wall API**, Celery is configured to work with **Redis** as a message br
   - The `ready()` method in `apps.py` **automatically imports Celery tasks** on startup to ensure they are discoverable when Celery starts.  
 
   ✔ *Without this import, Celery workers **may fail to recognize certain task functions** if they are not explicitly imported during initialization.*  
-  <br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ---
 
@@ -170,7 +172,10 @@ The Celery setup in **The Wall API** consists of **two main workers**, **a perio
 
 ✔ *The Embedded Celery Test Worker allows test cases to execute real Celery tasks without requiring a full Celery worker instance, minimizing resource usage while maintaining execution fidelity.*  
 ✔ *By isolating test-related tasks, it guarantees a reliable testing environment without affecting production operations.*  
-<br>
+
+##### [*Return to Top*](#)    
+
+##
 
 ### *3.2* Celery Queues  
 
@@ -185,9 +190,8 @@ The Celery queues enable efficient task distribution across multiple workers. Ea
 
 ✔ *The queue structure ensures efficient execution by separating concurrent, sequential, and test tasks.  
 This prevents resource contention, maintains execution order where needed, and isolates testing from production workflows.*  
-<br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)    
 
 ---
 
@@ -203,7 +207,10 @@ Sent to the `concurrent_tasks` queue to be processed by **worker 1**
 - **Task prefetching is limited** ([`CELERY_WORKER_PREFETCH_MULTIPLIER`](Environment-Variables-Index#celery_worker_prefetch_multiplier)=*`1`*), ensuring that workers fetch only one task at a time, preventing low-priority tasks from delaying high-priority execution.
 
 ✔ *By using priority levels, the system ensures that critical tasks are executed as soon as possible without delaying lower-priority operations.*  
-<br>
+
+##### [*Return to Top*](#)    
+
+##
 
 #### *4.1.2* List of Concurrent Tasks
 Concurrent tasks allow **parallel execution**, improving performance for compute-heavy operations.  
@@ -278,6 +285,8 @@ Concurrent tasks allow **parallel execution**, improving performance for compute
 ✔ *Encapsulates the core logic for deleting a wall configurations.*
 </details><!--/wall_config_deletion_task-->
 
+##### [*Return to Top*](#)    
+
 ##
 
 #### *4.1.3* Abort Signals  
@@ -297,7 +306,10 @@ The ***orchestrate_wall_config_processing_task*** task:
 ✔ *To facilitate the abort signal functionality, `celery.contrib.abortable.AbortableTask` is used in the task definitions within `tasks.py`.*  
 
 💡 *For more details on the abort signals implementation, refer to the [*Handling Abort Signals from Celery*](Sequential-and-Concurrent-Simulation-Modes#414-handling-abort-signals-from-celery) section of the **Sequential-and-Concurrent-Simulation-Modes** page.*  
-<br>
+
+###### [*Return to Top*](#)
+
+##
 
 ### *4.2* Sequential Tasks
 Sent to the `sequential_tasks` queue to be processed by **worker 2**  
@@ -314,7 +326,10 @@ Sent to the `sequential_tasks` queue to be processed by **worker 2**
 💡 *For a detailed breakdown of the error logging, refer to the [Error Logging](Error-Handling#24-error-logging) section of the **Error Handling** page.*  
 
 💡 *Envionment variables, for fine-grained control over the file maintenance and logging tasks → Environment Variables Index - [Logging Configuration](Environment-Variables-Index#38-logging-configuration)*  
-<br>
+
+##### [*Return to Top*](#)    
+
+##
 
 ### *4.3* Test Task Wrappers  
 

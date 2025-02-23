@@ -1,7 +1,7 @@
 *The **message themes** in **The Wall API** provide structured, reusable messages for various components, including success messages, errors, API responses, and OpenAPI documentation. This page outlines the different categories of message themes and their purpose in the system.*  
 <br>
 
-## *1.* Overview
+### *1.* Overview
 
 - The message themes are located in the `message_themes/` folder.  
 
@@ -10,9 +10,9 @@
 - Each category contains predefined constants or functions that generate dynamic messages based on input parameters.  
 <br>
 
----
+##
 
-## *2.* Message Themes Categories
+### *2.* Message Themes Categories
 
 | **Theme Name** | **Description**                                                                                                                  |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -23,7 +23,9 @@
 | `openapi.py`   | Descriptive messages used in API documentation (e.g., endpoint summaries and explanations).                                      |
 <br>
 
-## *3.* Message Examples
+##
+
+### *3.* Message Examples
 
 - Static Messages:
     ```python
@@ -42,7 +44,9 @@
     ```
     <br>
 
-## *4.* Conclusion
+##
+
+### *4.* Conclusion
 
 The **message themes** ensure consistency across the application, reducing redundancy and improving maintainability.  
 By centralizing all messages, API responses remain structured, consistent, and easier for developers to interpret and debug.  

@@ -25,6 +25,8 @@
 The **`prod_v1`** and ***`demo`*** environments follow the same *containerized architecture* as the *local development setup*, with the key distinction that ***the API backend runs inside a Docker container*** instead of on the host machine. While both configurations are nearly identical, **`prod_v1`** is designed for a full-scale deployment with stricter configurations, whereas ***`demo`*** is a lightweight version optimized for quick setup and minimal dependencies.  
 <br>
 
+---
+
 ### *2* Network Diagram
 
 The diagram below illustrates the interaction between *Docker-managed services* and the API in the **`prod_v1`** and ***`demo`*** environments.

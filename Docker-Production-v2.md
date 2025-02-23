@@ -61,14 +61,14 @@ The **`prod_v2`** setup defines its service stack in **[`docker-compose-prod-v2.
 
 <br>
 
-| Service name        | Image                                         |   Ports   | Named Volumes                                                   | Secrets Used |
-| ------------------- | --------------------------------------------- | :-------: | --------------------------------------------------------------- | :----------: |
-| **the_wall_api**    | ghcr.io/alexandar83/the-wall-api:latest       | 8000:8000 | **shared_sim_logs:** `/app/logs`                                |      ✅       |
-| **redis**           | redis:7.4.1                                   | 6379:6379 | **the_wall_api_redis_data_prod:** `/data`                       |      ✅       |
-| **postgres**        | postgres:15.3                                 | 5432:5432 | **the_wall_api_postgres_data_prod:** `/var/lib/postgresql/data` |      ✅       |
-| **celery_worker_1** | ghcr.io/alexandar83/the-wall-api:latest       |     -     | **shared_sim_logs:**` /app/logs`                                |      ✅       |
-| **celery_worker_2** | ghcr.io/alexandar83/the-wall-api:latest       |     -     | **shared_sim_logs:**` /app/logs`                                |      ✅       |
-| **celery_beat**     | ghcr.io/alexandar83/celery-lightweight:latest |     -     | **celery_beat_schedule:**` /var/lib/celery/data`                |      ✅       |
+| Service name        | Image                                           |   Ports   | Named Volumes                                                   | Secrets Used |
+| ------------------- | ----------------------------------------------- | :-------: | --------------------------------------------------------------- | :----------: |
+| **the_wall_api**    | *ghcr.io/alexandar83/the-wall-api:latest*       | 8000:8000 | **shared_sim_logs:** `/app/logs`                                |      ✅       |
+| **redis**           | *redis:7.4.1*                                   | 6379:6379 | **the_wall_api_redis_data_prod:** `/data`                       |      ✅       |
+| **postgres**        | *postgres:15.3*                                 | 5432:5432 | **the_wall_api_postgres_data_prod:** `/var/lib/postgresql/data` |      ✅       |
+| **celery_worker_1** | *ghcr.io/alexandar83/the-wall-api:latest*       |     -     | **shared_sim_logs:**` /app/logs`                                |      ✅       |
+| **celery_worker_2** | *ghcr.io/alexandar83/the-wall-api:latest*       |     -     | **shared_sim_logs:**` /app/logs`                                |      ✅       |
+| **celery_beat**     | *ghcr.io/alexandar83/celery-lightweight:latest* |     -     | **celery_beat_schedule:**` /var/lib/celery/data`                |      ✅       |
 <br>
 
 🗒️ *In **Docker Swarm**, services do not have static container names. Instead, they follow the format `<service_name>.<task_id>.<node_id>`, for example:*  

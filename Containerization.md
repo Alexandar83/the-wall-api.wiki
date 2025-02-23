@@ -1,7 +1,7 @@
 ***The Wall API** is containerized using **Docker** to ensure scalability, portability, and ease of deployment across different environments.*  
 <br>
 
-## 1. Overview
+### 1. Overview
 
 Docker is used in the application to create a ***consistent, isolated environment*** across different operating systems.
 
@@ -11,7 +11,9 @@ Docker is used in the application to create a ***consistent, isolated environmen
 ✔ *Containers streamline development by eliminating dependency conflicts, simplifying deployment, and ensuring that services such as<br>PostgreSQL, Redis, Celery, and Django run seamlessly together.*  
 <br>
 
-## *2.* Folder Structure
+##
+
+### *2.* Folder Structure
 
 Docker-related files are located in **`config/docker`** and **`config/scripts/docker`**.  
 <br>
@@ -41,9 +43,10 @@ Docker-related files are located in **`config/docker`** and **`config/scripts/do
 <br>
 
 ✔ *This structure ensures modularity and maintainability by keeping Docker-related configurations and scripts organized within the broader application structure.*  
-<br>
 
-## *3.* Docker Environments
+##
+
+### *3.* Docker Environments
 The following pages provide structured guidance for setting up the application in the supported Docker environments, detailing their respective **Dockerfile** and **Docker Compose** configurations.  
 
 1. [Docker - Local Development](Docker-Local-Development)  

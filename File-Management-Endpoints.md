@@ -27,6 +27,8 @@
 - Files are linked to user accounts, ensuring secure and **user-specific access** to uploaded wall configurations.  
 <br>
 
+---
+
 ## *2.* Initial File Upload Flow Diagram
 *The following diagram illustrates the API request flow for initial file uploads in **The Wall API**. It shows how the system processes file uploads, checks for duplicates, manages concurrent tasks, and triggers Celery-based calculations.*  
 <br>
@@ -34,7 +36,8 @@
 ![Initial file upload flow diagram](assets/images/diagrams/api_requests_flow_initial_file_upload.jpg)
 
 [*View full image*](assets/images/diagrams/api_requests_flow_initial_file_upload.jpg)  
-<br>
+
+---
 
 ## *3.* File Management Endpoints
 
@@ -49,7 +52,8 @@
 💡 *[*Uploaded Files*](Operational-Limitations#2-uploaded-files) - Rules and limitations for uploaded files.*  
 
 💡 *[Detailed OpenAPI Documentation](API-Access-Overview#4-detailed-openapi-documentation) - Comprehensive information on each file management endpoint and its parameters.*  
-<br>
+
+---
 
 ## *4.* File Management Views  
 
@@ -95,7 +99,8 @@ The following files handle file management operations:
     }
     ```
     💡 *These settings enforce **token-based authentication** and restrict access to **authenticated users** for all file management views, unless explicitly overridden in the view configuration.*  
-<br>
+
+---
 
 ## *5.* File Management and ORM Representation
 

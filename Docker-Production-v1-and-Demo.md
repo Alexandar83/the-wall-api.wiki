@@ -344,6 +344,9 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
     RUN grep -E '^celery==|^redis==' /app/requirements.txt > filtered-requirements.txt
     RUN pip install --no-cache-dir -r filtered-requirements.txt
     ```
+    ✔ *The extraction command guarantees that Celery and Redis are installed with the exact versions specified in `requirements.txt`, ensuring consistency across deployments.*  
+    <br>
+
   - Copies the full application to *`/app`*.  
   🗒️ *Controlled via [.dockerignore](https://github.com/Alexandar83/the-wall-api/blob/main/.dockerignore).*
   - Sets up Celery Beat schedule and logs storage:

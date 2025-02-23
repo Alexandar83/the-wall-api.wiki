@@ -8,6 +8,7 @@
 - Their purpose is to ensure uniform messaging across all API endpoints, making it easier to maintain clear, structured responses.
 
 - Each category contains predefined constants or functions that generate dynamic messages based on input parameters.  
+<br>
 
 ---
 

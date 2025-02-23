@@ -29,7 +29,8 @@ The **`prod_v1`** and ***`demo`*** environments follow the same *containerized a
 
 ## *2* Network Diagram
 
-The diagram below illustrates the interaction between *Docker-managed services* and the API in the **`prod_v1`** and ***`demo`*** environments.
+The diagram below illustrates the interaction between *Docker-managed services* and the API in the **`prod_v1`** and ***`demo`*** environments.  
+<br>
 
 ![Docker Network Prod and Demo](assets/images/diagrams/docker_network_prod_and_demo.jpg)
 

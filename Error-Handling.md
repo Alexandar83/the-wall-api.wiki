@@ -52,6 +52,10 @@
       - **`request_params`**: Parameters associated with the request that triggered the error.
       - **`error_id`**: A unique identifier for the error instance, useful for debugging.
 
+##### [*Return to Top*](#)    
+
+##
+
 ### *2.2* Known Errors
 
 - Known errors are explicitly handled by the API using `error_utils.handle_known_error()` and return structured responses.
@@ -66,6 +70,10 @@
   - **Service Unavailable (503)**: File upload requests blocked by an ongoing wall configuration deletion.
 
 - Each of these errors follows a standardized response pattern, varying in structure depending on the context.  
+
+##### [*Return to Top*](#)    
+
+##
 
 ### *2.3* Unknown Errors
 
@@ -95,7 +103,10 @@
 <br>
 
 💡 *For a full reference to all possible error response structures, refer to the [OpenAPI Schema](API-Access-Overview#4-detailed-openapi-documentation).*  
-<br>
+
+##### [*Return to Top*](#)    
+
+##
 
 ### *2.4* Error Logging
 
@@ -121,6 +132,8 @@ Error logging is configured in [`settings.py`](https://github.com/Alexandar83/th
 - Environment variables controlling the error logs folder structure:
   - [`LOGS_DIR_NAME`](Environment-Variables-Index#logs_dir_name) - Name of the **main logs folder** inside the application.  
   - [`ERROR_LOGS_DIR`](Environment-Variables-Index#error_logs_dir) - Root directory where all **error** logs are stored.  
+
+##### [*Return to Top*](#)    
 
 ##
 
@@ -171,6 +184,8 @@ Error logging is configured in [`settings.py`](https://github.com/Alexandar83/th
         <br>
 
 ✔ *This logging setup centralizes error tracking, ensuring consistency across all error categories while preventing log file overgrowth.*
+
+##### [*Return to Top*](#)    
 
 ##
 

@@ -472,8 +472,8 @@ Docker images for the **`prod_v1`** and ***`demo`*** environments follow a struc
 <br>
 
 ---
-**Next**:&emsp;&nbsp; [***Docker - Production v1***](Docker-Production-v2)  
-**Back to**: [***Docker - Local Development***](Docker-Local-Development)  
+**Next**:&emsp;&nbsp; [***Docker - Production v1 and Demo***](Docker-Production-v1-and-Demo)  
+**Back to**: [***Containerization***](Containerization)  
 
 [*Return to Top*](#)  
 [*DTS Index*](Detailed-Technical-Specification)  

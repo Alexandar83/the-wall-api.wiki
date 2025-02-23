@@ -204,7 +204,7 @@ The In-Memory Caching is used for **cost and usage requests** to improve respons
 
 ---
 
-### *5.* Celery Message Broker  
+## *5.* Celery Message Broker  
 
 Redis serves as the Celery message broker, handling asynchronous task execution by **queuing, distributing, and tracking** tasks across multiple workers.  
 

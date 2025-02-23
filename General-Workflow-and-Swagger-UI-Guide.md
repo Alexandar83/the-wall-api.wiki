@@ -1,14 +1,14 @@
 *This page provides an **overview of the general workflow** in **The Wall API**, including a visual representation of the process and a step-by-step guide to using the Swagger-UI for API interaction.*  
 <br>
 
-## General Workflow Diagram
+### General Workflow Diagram
 
 ![General workflow diagram](assets/images/diagrams/general_workflow.jpg)
 
 [*View full image*](assets/images/diagrams/general_workflow.jpg)  
 <br>
 
-## Swagger-UI Quick Guide
+### Swagger-UI Quick Guide
 
 **1.** After *[installing](Installation-Instructions-Index)* **The Wall API**, access the Swagger-UI interface at:  
   - *http://localhost:8000/api/v2/swagger-ui/*  

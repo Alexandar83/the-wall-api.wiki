@@ -72,6 +72,8 @@ Sequential execution remains the *most efficient* method for this simulation due
 
 - **No inter-process synchronization overhead**: Unlike concurrent modes, sequential execution avoids *locks, inter-thread signaling, and inter-process communication (IPC)*.  
 
+##### [*Return to Top*](#)  
+
 ##
 
 ### *2.2* Overhead in Threading and Multiprocessing
@@ -110,6 +112,8 @@ A key distinction between sequential and concurrent modes is *how progress is tr
 
 - **Process creation costs**: Unlike threads, processes require *more memory and startup time*, adding *initialization overhead*.  
 
+##### [*Return to Top*](#)  
+
 ##
 
 ### *2.3* Purpose of Concurrent Execution  
@@ -123,9 +127,8 @@ The concurrent execution modes exist to:
 - **Showcase different synchronization techniques** - Implementing multiple concurrency models *(`threading.Condition`, `threading.Event`, `multiprocessing.Event`, `Manager().Event`, and `Manager().Condition`)* to highlight various synchronization mechanisms.  
 
 ✔ *The existence of multiple concurrency simulation modes is primarily for demonstration purposes, showcasing familiarity with different synchronization techniques and execution models rather than addressing distinct performance needs.*  
-<br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)  
 
 ---
 
@@ -141,6 +144,8 @@ The concurrency mode for simulations is controlled through the [`CONCURRENT_SIMU
 | `multiprocessing_v1` | Utilizes **multiple processes** and `multiprocessing.Event` for synchronization.                                                     |
 | `multiprocessing_v2` | Uses **multiple processes**, but relies on `multiprocessing.Manager().Event` for IPC and coordination.                               |
 | `multiprocessing_v3` | Implements **multi-process execution**, utilizing `multiprocessing.Manager().Condition` as an alternative synchronization mechanism. |
+
+##### [*Return to Top*](#)  
 
 ##
 
@@ -165,9 +170,8 @@ Several environment variables impact the concurrency settings and execution beha
 💡 *The simulation mode (**sequential** or **concurrent**) is determined dynamically based on the* [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-query-parameter) *query parameter.*
 
 💡 *For a detailed description of the environment variables affecting concurrency, refer to the [Concurrency and Performance](Environment-Variables-Index#36-concurrency-and-performance) section of the **Environment Variables Index** page.*  
-<br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)  
 
 ---
 
@@ -203,6 +207,7 @@ The decision process follows these steps:
 
 ✔ *For larger configurations, the system defaults to sequential execution to maintain efficiency and avoid excessive synchronization costs.*
 
+##### [*Return to Top*](#)  
 
 ##
 
@@ -215,6 +220,8 @@ Once the ***simulation type*** is selected, `wall_construction.calc_wall_profile
 
 ✔ *The execution flow is designed to maintain accuracy while accommodating different simulation types. Sequential execution minimizes overhead, while concurrent modes introduce explicit logging and controlled synchronization, providing clear visibility into multi-worker execution and task coordination.*  
 
+##### [*Return to Top*](#)  
+
 ##
 
 #### *4.1.3* Sequential Mode - Vectorized Computation and Progress Tracking  
@@ -224,6 +231,8 @@ In **sequential mode**, the system executes `wall_construction.calc_wall_profile
 - **Minimal synchronization overhead**, as it operates in a single-threaded manner.  
 
 ✔ *Sequential execution is the preferred approach for larger wall configurations because it avoids inter-process communication overhead. It is also optimized for operations like wall profile updates and batch computations, which are not CPU-intensive in this simulation, ensuring maximum efficiency.*  
+
+##### [*Return to Top*](#)  
 
 ##
 
@@ -250,9 +259,7 @@ The ***wall construction simulation*** includes an abort signal handling mechani
 
 💡 *For more details, refer to the [*Abort signals*](Celery-Asynchronous-Task-Processing#413-abort-signals) section in the **Celery Asynchronous Task Processing** page.*  
 
-<br>
-
-[*Return to Top*](#)  
+##### [*Return to Top*](#)  
 
 ---
 
@@ -268,9 +275,8 @@ The ***wall construction simulation*** includes an abort signal handling mechani
 | &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;├── `threading_utils.py`        | Implements multi-threaded execution.                      |
 | &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;└── `multiprocessing_utils.py`  | Manages multi-process execution.                          |
 
-<br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)  
 
 ---
 
@@ -321,9 +327,8 @@ Key responsibilities of the `base_concurrency_utils.BaseWallBuilder` class inclu
 ✔ *This mechanism ensures thread/process safety, preventing issues such as overlapping log entries, race conditions, log corruption, and inconsistent formatting in concurrent simulations.*  
 
 ✔ *Using `StringIO` for buffered logging minimizes I/O overhead by keeping logs in memory during execution.*  
-<br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)  
 
 ---
 
@@ -338,6 +343,8 @@ The **`threading_utils.py`** module manages the multi-threaded simulation throug
   - **Thread pool management** - A `ThreadPoolExecutor` dynamically assigns worker threads to process wall sections in parallel while handling task scheduling efficiently.  
   - **Shared memory access** - Unlike multiprocessing, all threads operate within the same memory space, avoiding the need for inter-process communication (IPC) overhead.  
   - **Task queueing** - Wall sections are retrieved and processed by available threads from a centralized ***sections queue***, ensuring controlled execution flow.  
+
+##### [*Return to Top*](#)  
 
 ##
 
@@ -356,9 +363,8 @@ The **`threading_utils.py`** module manages the multi-threaded simulation throug
 
 ✔ *This approach maintains structured execution flow, ensuring that crews complete their assignments in a controlled and realistic manner.*  
 
-<br>
 
-[*Return to Top*](#)  
+##### [*Return to Top*](#)  
 
 ---
 
@@ -386,6 +392,8 @@ Key characteristics of the multi-process simulation:
 
 ✔ *These design choices address serialization constraints in multiprocessing, ensuring efficient parallel execution and structured task management.*  
 
+##### [*Return to Top*](#)  
+
 ##
 
 #### *4.5.2* Inter-Process Communication and Crew Synchronization  
@@ -408,6 +416,8 @@ Key characteristics of the multi-process simulation:
   - Worker processes continuously check the abort flag *([`celery_task_aborted_mprcss`](#414-handling-abort-signals-from-celery))* to detect termination requests and exit cleanly without leaving incomplete tasks, preventing potential data inconsistencies.  
 
 ✔ *This approach maintains structured execution flow in a multi-process environment, handling IPC constraints while ensuring realistic crew synchronization and safe termination of worker processes.*  
+
+##### [*Return to Top*](#)  
 
 ##
 

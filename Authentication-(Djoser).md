@@ -10,7 +10,6 @@
    3.2 [Throttling Controls](#32-throttling-controls)  
    3.3 [OpenAPI Schema Documentation](#33-openapi-schema-documentation)  
    3.4 [Key DRF Files](#34-key-drf-files)  
-4. [Read The Docs](#4-read-the-docs)  
 <br>
 
 ### *1.* Overview  
@@ -36,6 +35,7 @@
 💡 *[User Management](User-Management) - Djoser endpoints usage guide.*  
 
 💡 *[Detailed OpenAPI Documentation](API-Access-Overview#4-detailed-openapi-documentation) - Comprehensive information on each authentication endpoint and its parameters.*  
+<br>
 
 ---
 
@@ -53,8 +53,6 @@
 #### *3.2* Throttling Controls  
 - **Throttling is applied** to prevent excessive authentication requests.  
 - The throttle scope for user-related actions is **User management**, and for unauthenticated users - **Unauthenticated**.
-
-##
 
 💡 *For more details on throttling implementation, refer to the [API Throttling](API-Throttling) page.*  
 
@@ -100,12 +98,7 @@ The following files handle authentication logic:
           'USER_ID_FIELD': 'username',
       }
       ```
-
----
-
-### *4.* Read The Docs
-*[Official Djoser documentation](https://djoser.readthedocs.io/)*  
-<br>
+      <br>
 
 ---
 **Next**:&emsp;&nbsp; [***File Management Endpoints***](File-Management-Endpoints)  

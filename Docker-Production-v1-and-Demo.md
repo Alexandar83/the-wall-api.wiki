@@ -73,6 +73,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
     - Loads the Redis password from `config/envs/prod/redis_prod.env`.  
     - Loads the PostgreSQL credentials from `config/envs/prod/postgres_prod.env`.  
     - Loads the app's secret key from `config/envs/prod/django_secret_key_prod.env`.  
+  - <a id="project_mode_prod_v1"> *Sets [`PROJECT_MODE`](Environment-Variables-Index#project_mode)=`prod_v1` to indicate the production version of the environment.*  
 
   ✔ *Separating secrets into dedicated environment files ensures security and flexibility in production deployments.*  
   <br>
@@ -83,6 +84,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
   *(required for [batch tests runner](Test-Suite#7-batch-test-runner) executions).*
   - <a id="cncrrnt_sim_mde_demo"></a>*Sets the most optimized [`CONCURRENT_SIMULATION_MODE`](Environment-Variables-Index#concurrent_simulation_mode)=`threading_v1`.*  
   *(required for [proxy wall creation](Scripts-Index#proxy_wall_creationpy) execution).*
+  - <a id="project_mode_demo">*Sets [`PROJECT_MODE`](Environment-Variables-Index#project_mode)=`demo` to indicate the environment is set up for demo purposes.*  
 
   ✔ *Managing authentication in `Dockerfile.demo` removes the need for external environment configuration and streamlines deployment.*  
   <br>
@@ -182,11 +184,13 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
   - Configurations identical to **The Wall API**:  
     - [Environment variables](#env_vars_prod_v1) are loaded from `the_wall_api_prod.env`.  
     - [Secrets](#secrets_prod_v1) are loaded from dedicated environment files.  
+    - [`PROJECT_MODE`](#project_mode_prod_v1)=`prod_v1`
 
 - *`demo`*:  
   - *Configurations identical to **The Wall API**:*  
     - *Authentication details are managed in the [first stage of Dockerfile.demo](#41-base-image).*  
     - *[`CONCURRENT_SIMULATION_MODE`](#cncrrnt_sim_mde_demo)=`threading_v1`.*  
+    - *[`PROJECT_MODE`](#project_mode_demo)=`demo`*  
 
 - Common Configuration:  
   - Uses the same image as **The Wall API** service.
@@ -226,11 +230,13 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
   - Configurations identical to **Celery Worker 1**:
     - [Environment variables](#env_vars_prod_v1) are loaded from `the_wall_api_prod.env`.  
     - [Secrets](#secrets_prod_v1) are loaded from dedicated environment files.  
+    - [`PROJECT_MODE`](#project_mode_prod_v1)=`prod_v1`
 
 - *`demo`*:
   - *Uses a lightweight image built from [`Dockerfile.demo`](#4-dockerfile).* 
   - *Configurations identical to **Celery Worker 1**:*  
     - *Authentication details are managed in the [first stage of Dockerfile.demo](#41-base-image).*  
+    - *[`PROJECT_MODE`](#project_mode_demo)=`demo`*  
 
 - Common Configuration:
   - Start command details:

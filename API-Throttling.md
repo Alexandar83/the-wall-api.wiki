@@ -59,7 +59,10 @@
 
 💡 *Throttle scopes are assigned based on the API endpoint.  
 The full mapping of endpoints to their respective throttle limits can be found in the [API Access Overview](API-Access-Overview#2-endpoints) page.*  
-<br>
+
+##### [*Return to Top*](#)    
+
+---
 
 ## *3.* How Throttling Works
 
@@ -84,7 +87,10 @@ graph TD
     style E fill:#F1C40F,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
     style F fill:#E67E22,stroke:#FFFFFF,stroke-width:2,rx:10,ry:10,color:#FFFFFF;
 ```
-<br>
+
+##### [*Return to Top*](#)    
+
+##
 
 ### *3.2* Throttle Scopes in Views
 
@@ -117,7 +123,9 @@ graph TD
 
 - Scoped throttling allows fine-grained control, where each API view can have custom rate limits defined centrally in [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py).  
 
-<br>
+##### [*Return to Top*](#)    
+
+---
 
 ## **4. Handling a Throttled Request**
 
@@ -130,7 +138,7 @@ graph TD
         "error": "Request was throttled. Expected available in 53 seconds."
     }
     ```
-    <br>
+##
 
 ### *4.2* What Should the User Do?
 
@@ -139,7 +147,8 @@ graph TD
 &emsp;&ensp;✔ **Use authentication** – Logged-in users have higher rate limits.  
 
 💡 ***Best Practice:** If your application needs frequent API requests, implement **caching** or **batch requests** to reduce redundant calls.*  
-<br>
+
+##
 
 ### *4.3* Troubleshooting Throttling Issues
 

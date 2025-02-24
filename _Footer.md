@@ -8,8 +8,7 @@
 • [***Containerization with Docker***](https://github.com/Alexandar83/the-wall-api/wiki/Containerization)  
 &ensp;&ensp; • [*Development Environment*](https://github.com/Alexandar83/the-wall-api/wiki/Docker-Local-Development#1-overview)  
 &ensp;&ensp; • [*Production Environment*](https://github.com/Alexandar83/the-wall-api/wiki/Docker-Production-v1-and-Demo#1-overview)  
-<br>
-
+##
 **Author**  
 ***Aleksandar Dimitrov***  
 [*LinkedIn*](https://www.linkedin.com/in/aleksandar-dimitrov-412833316) &emsp; [*Yahoo Email*](mailto:sasho_1983@yahoo.com)

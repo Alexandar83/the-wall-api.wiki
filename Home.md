@@ -56,7 +56,7 @@ This documentation offers a comprehensive guide to **The Wall API**, a container
   - [API Throttling](API-Throttling)  
 - [Environment Variables Index](Environment-Variables-Index)  
 - [PostgreSQL - Database Configuration](PostgreSQL-Database-Configuration)  
-- [Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-Celery-Message-Broker)  
+- [Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-and-Celery-Message-Broker)  
 - [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing)  
 - [Sequential and Concurrent Simulation Modes](Sequential-and-Concurrent-Simulation-Modes)  
 - [Test Suite](Test-Suite)  

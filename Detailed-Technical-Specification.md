@@ -19,7 +19,7 @@
 
 #### 4. [Environment Variables Index](Environment-Variables-Index)  
 #### 5. [PostgreSQL - Database Configuration](PostgreSQL-Database-Configuration)  
-#### 6. [Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-Celery-Message-Broker)  
+#### 6. [Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-and-Celery-Message-Broker)  
 #### 7. [Celery - Asynchronous Task Processing](Celery-Asynchronous-Task-Processing)  
 #### 8. [Sequential and Concurrent Simulation Modes](Sequential-and-Concurrent-Simulation-Modes)  
 #### 9. [Test Suite](Test-Suite)  

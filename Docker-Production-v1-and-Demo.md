@@ -136,7 +136,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
   ✔ *Hardcoding settings inside the start command and omitting password configuration simplifies the demo deployment, avoiding the need for external configuration management.*  
   <br>
 
-💡 *For a breakdown of the settings in `redis.conf`, see the [redis configuration file](Redis-In-Memory-Cache-Celery-Message-Broker/#redis-configuration-file) section.* 
+💡 *For a breakdown of the settings in `redis.conf`, see the [redis configuration file](Redis-In-Memory-Cache-and-Celery-Message-Broker/#redis-configuration-file) section.* 
 
 ##### [*Return to Top*](#)    
 

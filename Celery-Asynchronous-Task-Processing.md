@@ -348,7 +348,7 @@ Test task wrappers facilitate **sending tasks to the** `test_queue`, ensuring th
 
 ---
 **Next**:&emsp;&nbsp; [***Sequential and Concurrent Simulation Modes***](Sequential-and-Concurrent-Simulation-Modes)  
-**Back to**: [***Redis - In-Memory Cache & Celery Message Broker***](Redis-In-Memory-Cache-Celery-Message-Broker)  
+**Back to**: [***Redis - In-Memory Cache & Celery Message Broker***](Redis-In-Memory-Cache-and-Celery-Message-Broker)  
 
 [*Return to Top*](#)  
 [*DTS Index*](Detailed-Technical-Specification)  

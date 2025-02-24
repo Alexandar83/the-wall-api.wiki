@@ -41,7 +41,7 @@ The project's configuration adjusts to the environment and is dynamically set in
 
 - **Redis Configuration:**  
   - Handles caching, Celery task queuing, and session storage.  
-  💡 *For a full breakdown, refer to the [Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-Celery-Message-Broker) page.*  
+  💡 *For a full breakdown, refer to the [Redis - In-Memory Cache & Celery Message Broker](Redis-In-Memory-Cache-and-Celery-Message-Broker) page.*  
 
 - **Celery Configuration:**  
   - Manages asynchronous task execution.  

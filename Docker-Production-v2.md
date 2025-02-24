@@ -126,7 +126,7 @@ The **`prod_v2`** setup defines its service stack in **[`docker-compose-prod-v2.
   
 ✔ *Mounting `redis.conf` enables dynamic configuration, allowing environment-specific adjustments without modifying the base image or requiring container rebuilds.*  
 
-💡 *For a detailed breakdown of `redis.conf` settings, refer to the [Redis configuration file](Redis-In-Memory-Cache-Celery-Message-Broker/#redis-configuration-file) section.*  
+💡 *For a detailed breakdown of `redis.conf` settings, refer to the [Redis configuration file](Redis-In-Memory-Cache-and-Celery-Message-Broker/#redis-configuration-file) section.*  
 
 ##### [*Return to Top*](#)    
 

@@ -79,7 +79,7 @@ The ***Docker network*** for the ***`dev`*** environment uses **[`docker-compose
 - Mounts `config/envs/common/redis.conf` to `/usr/local/etc/redis/redis.conf` inside the container.  
 - Starts using the command `redis-server /usr/local/etc/redis/redis.conf`.
 
-💡 *For a breakdown of `redis.conf` settings, see the [redis configuration file](Redis-In-Memory-Cache-Celery-Message-Broker/#redis-configuration-file) section.* 
+💡 *For a breakdown of `redis.conf` settings, see the [redis configuration file](Redis-In-Memory-Cache-and-Celery-Message-Broker/#redis-configuration-file) section.* 
 
 ✔ *Using a bind mount for `redis.conf` ensures configurability without modifying the base image, enabling seamless updates without rebuilding the container.*  
 

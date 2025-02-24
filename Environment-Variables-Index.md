@@ -1294,7 +1294,7 @@
 
 ##
 
-[*Redis - In-Memory Cache & Celery Message Broker*](Redis-In-Memory-Cache-Celery-Message-Broker)
+[*Redis - In-Memory Cache & Celery Message Broker*](Redis-In-Memory-Cache-and-Celery-Message-Broker)
 
 ##### [*Return to Top*](#)    
 

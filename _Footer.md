@@ -1,4 +1,5 @@
 **Notable Technical Sections**  
+
 • [***System Overview***](https://github.com/Alexandar83/the-wall-api/wiki/System-Overview)  
 &ensp;&ensp; • [*ORM Models*](https://github.com/Alexandar83/the-wall-api/wiki/PostgreSQL-Database-Configuration#3-orm-models)  
 &ensp;&ensp; • [*Redis Databases and Their Roles*](https://github.com/Alexandar83/the-wall-api/wiki/Redis-In-Memory-Cache-and-Celery-Message-Broker#3-redis-databases-and-their-roles)  

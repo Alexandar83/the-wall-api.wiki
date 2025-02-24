@@ -12,5 +12,5 @@
 ##
 
 **Author**  
-***Aleksandar Dimitrov***  
-[*LinkedIn*](https://www.linkedin.com/in/aleksandar-dimitrov-412833316) &emsp; [*Yahoo Email*](mailto:sasho_1983@yahoo.com)
+*LinkedIn: [Aleksandar Dimitrov](https://www.linkedin.com/in/aleksandar-dimitrov-412833316)*  
+*Yahoo: sasho_1983@yahoo.com*

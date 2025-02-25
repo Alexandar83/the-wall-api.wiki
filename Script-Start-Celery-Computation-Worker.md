@@ -1,6 +1,6 @@
 ## Script Breakdown
 
-**1.** *Starts the Celery computation worker `celery_worker_1`.*
+**1.** *Starts the Celery computation worker [`celery_worker_1`](Celery-Asynchronous-Task-Processing#311-celery-worker-1).*
 
 **2.** *If the app runs in "multiprocessing" [`CONCURRENT_SIMULATION_MODE`](Environment-Variables-Index#concurrent_simulation_mode), the script dynamically adds thread-based concurrency to the Celery worker.*  
 

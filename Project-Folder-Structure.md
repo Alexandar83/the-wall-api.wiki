@@ -211,12 +211,12 @@
 
 |                              |                                                              |
 | ---------------------------- | ------------------------------------------------------------ |
-| **Common (`common/`)**       |                                                              |
+| ***common/***       |                                                              |
 | `redis.conf`                 | Base Redis configuration shared across all environments.     |
-| **Development (`dev/`)**     |                                                              |
+| ***dev/***     |                                                              |
 | `postgres_dev.env`           | PostgreSQL credentials for the development environment.      |
 | `the_wall_api_dev.env`       | Environment variables for **`The Wall API`** in development. |
-| **Production (`prod/`)**     |                                                              |
+| ***prod/***     |                                                              |
 | `django_secret_key_prod.env` | Django secret key for the prod v1 environment.               |
 | `postgres_prod.env`          | PostgreSQL credentials for the prod v1 environment.          |
 | `redis_prod.env`             | Redis credentials for the prod v1 environment.               |

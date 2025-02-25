@@ -15,7 +15,7 @@
   - *http://localhost:8000/api/v2/swagger-ui/*  
 
     or
-  - *http://**\<WSL2 IP**\>:8000/api/v2/swagger-ui/*  
+  - *http://[**\<WSL2 IP**](https://github.com/Alexandar83/the-wall-api/wiki/Script-Refresh-Allowed-Hosts)\>:8000/api/v2/swagger-ui/*  
 
     depending on the chosen OS and installation type.
 

@@ -1,4 +1,4 @@
-*This page outlines the Docker-based **Production v1 and Demo setups**, highlighting their similarities and differences in architecture, service orchestration with Docker Compose, networking, volume management, and deployment processes.*  
+*This page outlines the Docker-based **Production v1 and Demo setups**, highlighting their **similarities and differences** in architecture, service orchestration with Docker Compose, networking, volume management, and deployment processes.*  
 <br>
 
 ## Table of Contents

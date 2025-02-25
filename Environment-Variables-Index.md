@@ -220,7 +220,7 @@
   - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
   - **Loaded from**:
-    - **Demo**: `Dockerfile.demo` *(app and Celery workers images)*
+    - **Demo**: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery workers images)*
     - **Development**: `the_wall_api_dev.env`  
     - **Production v1, v2**: `the_wall_api_prod.env`
 
@@ -371,10 +371,10 @@
   - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
-    - **Demo**: `docker-compose-demo.yml` *(app, Celery Beat, and workers)*
+    - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(app, Celery Beat, and workers)*
     - **Development**: `env_utils.py` *(defaults to `dev`)*
-    - **Production v1**: `docker-compose-prod-v1.yml`
-    - **Production v2**: `docker-compose-prod-v2.yml`
+    - **Production v1**: [**`docker-compose-prod-v1.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
+    - **Production v2**: [**`docker-compose-prod-v2.yml`**](Docker-Production-v2#3-docker-compose-services)
 
   - **Behavior**:
     - Used in `settings.py` to:  
@@ -429,7 +429,7 @@
   - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
-    - **Demo**: `Dockerfile.demo`
+    - **Demo**: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile)
     - **Development**: `the_wall_api_dev.env`
     - **Production v1**: `django_secret_key_prod.env`
     - **Production v2**: *Docker secrets file*
@@ -789,7 +789,7 @@
   - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
-    - **Demo**: `docker-compose-demo.yml` *(postgres service)*, `Dockerfile.demo` *(app and Celery Beat + workers images)*
+    - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(postgres service)*, [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery Beat + workers images)*
     - **Development**: `postgres_dev.env`
     - **Production v1**: `postgres_prod.env`
     - **Production v2**: *Docker secrets file*
@@ -831,7 +831,7 @@
   - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
-    - **Demo**: `docker-compose-demo.yml` *(postgres service)*, `Dockerfile.demo` *(app and Celery Beat + workers images)*
+    - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(postgres service)*, [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery Beat + workers images)*
     - **Development**: `postgres_dev.env`
     - **Production v1**: `postgres_prod.env`
     - **Production v2**: *Docker secrets file*
@@ -873,7 +873,7 @@
   - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
-    - **Demo**: `docker-compose-demo.yml` *(postgres service)*, `Dockerfile.demo` *(app and Celery Beat + workers images)*
+    - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(postgres service)*, [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery Beat + workers images)*
     - **Development**: `postgres_dev.env`
     - **Production v1**: `postgres_prod.env`
     - **Production v2**: *Docker secrets file*
@@ -1242,7 +1242,7 @@
   - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Loaded from**:
-    - **Demo**: `Dockerfile.demo` *(app and Celery workers images)*
+    - **Demo**: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery workers images)*
     - **Development**: `the_wall_api_dev.env`
     - **Production v1, v2**: `the_wall_api_prod.env`
 
@@ -1573,10 +1573,10 @@
   - **Defined in**: [**`celery.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/celery.py)  
 
   - **Loaded from**:
-    - **Demo**: `docker-compose-demo.yml`
-    - **Development**: `docker-compose-dev.yml`
-    - **Production v1**: `docker-compose-prod-v1.yml`
-    - **Production v2**: `docker-compose-prod-v2.yml`
+    - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
+    - **Development**: [**`docker-compose-dev.yml`**](Docker-Local-Development#3-docker-compose-services)
+    - **Production v1**: [**`docker-compose-prod-v1.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
+    - **Production v2**: [**`docker-compose-prod-v2.yml`**](Docker-Production-v2#3-docker-compose-services)
 
   - **Behavior**:
     - Used in the **Celery Beat startup configuration** inside `celery.py`:
@@ -1617,7 +1617,7 @@
 
   - **Loaded from**:
     - **Demo**: *(Not used)*
-    - **Development**: `docker-compose-dev.yml`
+    - **Development**: [**`docker-compose-dev.yml`**](Docker-Local-Development#3-docker-compose-services)
     - **Production v1, v2**: *(Not used)*
 
   - **Behavior**:
@@ -1908,7 +1908,7 @@
   - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
-    - **Demo**: `docker-compose-demo.yml`
+    - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
     - **Development**: `the_wall_api_dev.env`
     - **Production v1, v2**: `the_wall_api_prod.env`
 
@@ -2614,7 +2614,7 @@
   - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
-    - **Demo**: `docker-compose-demo.yml`
+    - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
     - **Development**: `the_wall_api_dev.env`
     - **Production v1, v2**: `the_wall_api_prod.env`
 
@@ -2953,9 +2953,9 @@
   - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
-    - **Demo**: `Dockerfile.demo`
+    - **Demo**: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile)
     - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `Dockerfile.prod`
+    - **Production v1, v2**: [**`Dockerfile.prod`**](Docker-Production-v1-and-Demo#4-dockerfile)
 
   - **Behavior**:
     - Used in `settings.py`:
@@ -2968,7 +2968,7 @@
 
     - In the ***`demo`*** and ***`prod_v1,2`*** environments the environment variable:
 
-      - Is used in `Dockerfile.demo` and `Dockerfile.prod` for logs folder creation.
+      - Is used in [*`Dockerfile.demo` and `Dockerfile.prod`*](Docker-Production-v1-and-Demo#4-dockerfile) for logs folder creation.
 
       - Ensures that the logs folder is created iside the container and has correct ownership:
 
@@ -2993,10 +2993,10 @@
       - Is loaded from `the_wall_api_dev.env` in the [`docker-compose-dev+migrations.sh`](Scripts-Index#docker-compose-devmigrationssh) script to be:
 
         - Used in the creation of the **logs folder** if not existing.
-        - Exported as an environment variable, to be used in the `docker-compose-dev.yml`.  
+        - Exported as an environment variable, to be used in the [`docker-compose-dev.yml`](Docker-Local-Development#3-docker-compose-services.  
         <br>
 
-      - In `docker-compose-dev.yml` the variable is used in the `build` section:
+      - In [`docker-compose-dev.yml`](Docker-Local-Development#3-docker-compose-services) the variable is used in the `build` section:
 
         ```yaml
         build:
@@ -3004,7 +3004,7 @@
             LOGS_DIR_NAME: ${LOGS_DIR_NAME:-logs}
         ```
 
-          - It is passed as a **build argument** to `Dockerfile.dev` to be used for the same purpose, as described in the ***`demo`*** and ***`prod_v1,2`*** environments section.  
+          - It is passed as a **build argument** to [`Dockerfile.dev`](Docker-Local-Development#4-dockerfile) to be used for the same purpose, as described in the ***`demo`*** and ***`prod_v1,2`*** environments section.  
           <br>
 
 - **Dependencies**:
@@ -3136,7 +3136,7 @@
   ⚠️ *The permission policies described in this section are **Linux-specific** and do not apply to **Windows deployments**.*  
 
 - **Usage**:  
-  - **Defined in**: `Dockerfile.dev`
+  - **Defined in**: [**`Dockerfile.dev`**](Docker-Local-Development#4-dockerfile)
 
 - **Loaded from**:
   - **Demo**: *(Not used)*
@@ -3148,7 +3148,7 @@
   1. The [`docker-compose-dev+migrations.sh`](Scripts-Index#docker-compose-devmigrationssh) script **loads** the values of `APP_USER_ID`, `APP_GROUP_ID`, and `APP_GROUP_NAME` from `the_wall_api_dev.env` and **exports** them as environment variables.    
   <br>
 
-  2. The exported values are **passed as build arguments** in `docker-compose-dev.yml`:  
+  2. The exported values are **passed as build arguments** in [`docker-compose-dev.yml`](Docker-Local-Development#3-docker-compose-services):  
       - Ensuring that they are available during the container build process at runtime.  
 
         ```yaml
@@ -3161,7 +3161,7 @@
         - *The **default values** (`5678`, `wall_app_group`) are used if the variables are not properly exported in the script referenced above.*  
         <br>
 
-  3. The passed **build arguments** are used inside `Dockerfile.dev` to define a **system user and group** inside the container:
+  3. The passed **build arguments** are used inside [`Dockerfile.dev`](Docker-Local-Development#4-dockerfile) to define a **system user and group** inside the container:
       - **Passed as** *`ARG`* **values** during the build phase:
         
         ```dockerfile

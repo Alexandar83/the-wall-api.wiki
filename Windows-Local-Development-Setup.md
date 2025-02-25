@@ -113,7 +113,7 @@ docker rmi ghcr.io/alexandar83/celery-lightweight
 
 ```
 
-🗒️ ***Note:*** *The images for the **Redis**, **PostgreSQL**, and **Busybox** services may be reused in all setups.*  
+🗒️ ***Note:*** *The images for the **Redis**, **PostgreSQL**, and **Busybox** services can be reused in all setups.*  
 <br>
 
 💡 *Verify that the volumes and images are removed:*

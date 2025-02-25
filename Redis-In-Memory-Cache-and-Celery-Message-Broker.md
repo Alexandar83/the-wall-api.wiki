@@ -156,7 +156,7 @@ The In-Memory Caching is used for **cost and usage requests** to improve respons
 
   ✔ *Redis caching is not used for full-range simulations, as the additional overhead slows down response times without significant benefits.*    
   
-  <br>
+##
 
 - **Dynamic Cache Population**:
 
@@ -165,7 +165,8 @@ The In-Memory Caching is used for **cost and usage requests** to improve respons
   - If Redis data is evicted, it is automatically repopulated on the next database retrieval.  
 
   ✔ *Dynamic cache population prevents redundant database queries by keeping frequently accessed data in Redis. This ensures fast retrieval while also maintains consistency with the database on subsequent requests.*  
-  <br>
+
+##
 
 - **Deferred caching**:  
 
@@ -189,7 +190,8 @@ The In-Memory Caching is used for **cost and usage requests** to improve respons
   - The same logic is reused to build unique keys for the [PostgreSQL advisory lock](PostgreSQL-Database-Configuration#41-postgresql-advisory-locks).
   
   ✔ *Cache keys are constructed deterministically, allowing identical requests to reuse the same cache entry, preventing redundant storage and computation.*  
-  <br>
+
+##
 
 - **Global Error Counter**
 

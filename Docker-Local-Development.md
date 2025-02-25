@@ -28,7 +28,8 @@ The *Docker - Local Development* setup runs the API on the ***host machine***, w
 
 ## *2.* Network Diagram
 
-The following diagram visualizes how *Docker-managed services* interact with the API in the local development setup:
+The following diagram visualizes how *Docker-managed services* interact with the API in the local development setup:  
+<br>
 
 ![Docker Network Dev](assets/images/diagrams/docker_network_dev.jpg)
 

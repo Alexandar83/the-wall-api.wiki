@@ -14,7 +14,7 @@
 ### *2.* Uploaded files:
   - Wall configuration files must comply with a specific set of [*format requirements*](Wall-Construction-Overview#3-wall-configuration-file-format).
   - Max file uploads per account: 5.
-  - Each [**`config_id`**](User-Management#2-config-id-parameter) must be unique (max length: 30 characters).
+  - Each [**`config_id`**](User-Management#2-config-id-query-parameter) must be unique (max length: 30 characters).
 
 ##
 

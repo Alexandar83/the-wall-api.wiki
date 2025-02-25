@@ -197,14 +197,14 @@ The ***simulation type*** *(sequential or concurrent)* is determined in `wall_co
 The decision process follows these steps:
 
 1. The simulation type is set to ***sequential*** when any of the following conditions are met:
-   - [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-query-parameter) is not provided, meaning the system assumes an unlimited number of crews and distributes work in a straightforward manner.
-   - [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-query-parameter) is explicitly set to *`0`*, indicating no parallel workers are assigned.
-   - [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-query-parameter) is equal to or greater than the **`sections count`**, meaning there are enough crews to work on all sections simultaneously, eliminating the need for coordination overhead.
+   - **`num_crews`** is not provided, meaning the system assumes an unlimited number of crews and distributes work in a straightforward manner.
+   - **`num_crews`** is explicitly set to *`0`*, indicating no parallel workers are assigned.
+   - **`num_crews`** is equal to or greater than the **`sections count`**, meaning there are enough crews to work on all sections simultaneously, eliminating the need for coordination overhead.
    - If the [`CONCURRENT_SIMULATION_MODE`](Environment-Variables-Index#concurrent_simulation_mode) is set to ***threading*** *(`threading_v1` or `threading_v2`)*, the system falls back to sequential execution when:
-     - The [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-query-parameter) exceeds the threshold allowed for threading ([`MAX_CONCURRENT_NUM_CREWS_THREADING`](Environment-Variables-Index#max_concurrent_num_crews_threading)), leading to excessive thread management overhead.
+     - The **`num_crews`** exceeds the threshold allowed for threading ([`MAX_CONCURRENT_NUM_CREWS_THREADING`](Environment-Variables-Index#max_concurrent_num_crews_threading)), leading to excessive thread management overhead.
      - The **`sections count`** exceeds the threading concurrency limit ([`MAX_SECTIONS_COUNT_CONCURRENT_THREADING`](Environment-Variables-Index#max_sections_count_concurrent_threading)), making the threading mode inefficient.
    - If the [`CONCURRENT_SIMULATION_MODE`](Environment-Variables-Index#concurrent_simulation_mode) is set to ***multiprocessing*** *(`multiprocessing_v1, v2, or v3`)*, the system reverts to sequential execution when:
-     - The [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-query-parameter) exceeds the threshold allowed for multiprocessing ([`MAX_CONCURRENT_NUM_CREWS_MULTIPROCESSING`](Environment-Variables-Index#max_concurrent_num_crews_multiprocessing)), causing high inter-process communication (IPC) overhead.
+     - The **`num_crews`** exceeds the threshold allowed for multiprocessing ([`MAX_CONCURRENT_NUM_CREWS_MULTIPROCESSING`](Environment-Variables-Index#max_concurrent_num_crews_multiprocessing)), causing high inter-process communication (IPC) overhead.
      - The **`sections count`** exceeds the multiprocessing concurrency threshold ([`MAX_SECTIONS_COUNT_CONCURRENT_MULTIPROCESSING`](Environment-Variables-Index#max_sections_count_concurrent_multiprocessing)), making process management too expensive.
 
 2. If none of the above conditions are met, the simulation type is set to ***concurrent***, meaning *either threading or multiprocessing will be used* based on the predefined system configuration ([`CONCURRENT_SIMULATION_MODE`](Environment-Variables-Index#concurrent_simulation_mode)).

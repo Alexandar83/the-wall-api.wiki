@@ -2783,17 +2783,17 @@
     - The **scheduled Celery Archive Task** moves old archived build simulation logs to this folder.
 
   - ***Dependencies***:
-    - The archive task archives logs from the [`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir) and moves them to this directory, where they are retained for [`BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS`](#build_sim_logs_archive_retention_days).  
+    - The archive task archives logs from the [`LOGS_DIR_NAME`](#logs_dir_name)/[`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir) and moves them to this directory, where they are retained for [`BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS`](#build_sim_logs_archive_retention_days).  
     <br>
 
 - **Current Setup in Different Environments**:
 
-  | Environment | BUILD_SIM_LOGS_ARCHIVE_DIR Value |                                        *Full path*                                         |
-  | ----------- | :------------------------------: | :----------------------------------------------------------------------------------------: |
-  | `demo`      |           *`archive`*            | [`LOGS_DIR_NAME`](#logs_dir_name)/[`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir)/*`archive`*/ |
-  | `dev`       |           *`archive`*            | [`LOGS_DIR_NAME`](#logs_dir_name)/[`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir)/*`archive`*/ |
-  | `prod_v1`   |           *`archive`*            | [`LOGS_DIR_NAME`](#logs_dir_name)/[`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir)/*`archive`*/ |
-  | `prod_v2`   |           *`archive`*            | [`LOGS_DIR_NAME`](#logs_dir_name)/[`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir)/*`archive`*/ |
+  | Environment | BUILD_SIM_LOGS_ARCHIVE_DIR Value |                    *Full path*                    |
+  | ----------- | :------------------------------: | :-----------------------------------------------: |
+  | `demo`      |           *`archive`*            | `LOGS_DIR_NAME`/`BUILD_SIM_LOGS_DIR`/*`archive`*/ |
+  | `dev`       |           *`archive`*            | `LOGS_DIR_NAME`/`BUILD_SIM_LOGS_DIR`/*`archive`*/ |
+  | `prod_v1`   |           *`archive`*            | `LOGS_DIR_NAME`/`BUILD_SIM_LOGS_DIR`/*`archive`*/ |
+  | `prod_v2`   |           *`archive`*            | `LOGS_DIR_NAME`/`BUILD_SIM_LOGS_DIR`/*`archive`*/ |
 
 ##  
 
@@ -2828,17 +2828,17 @@
 
 
   - ***Dependencies***:
-    - The **scheduled Celery Archive Task** scans this folder and moves logs older than [`BUILD_SIM_LOGS_RETENTION_DAYS`](#build_sim_logs_retention_days) to [`BUILD_SIM_LOGS_ARCHIVE_DIR`](#build_sim_logs_archive_dir).  
+    - The **scheduled Celery Archive Task** scans this folder and moves logs older than [`BUILD_SIM_LOGS_RETENTION_DAYS`](#build_sim_logs_retention_days) to [`LOGS_DIR_NAME`](#logs_dir_name)/[`BUILD_SIM_LOGS_ARCHIVE_DIR`](#build_sim_logs_archive_dir).  
     <br>
 
 - **Current Setup in Different Environments**:
 
-  | Environment | BUILD_SIM_LOGS_DIR Value |                      *Full path*                      |
-  | ----------- | ------------------------ | :---------------------------------------------------: |
-  | `demo`      | *`build_simulations`*    | [`LOGS_DIR_NAME`](#logs_dir_name)/`build_simulations` |
-  | `dev`       | *`build_simulations`*    | [`LOGS_DIR_NAME`](#logs_dir_name)/`build_simulations` |
-  | `prod_v1`   | *`build_simulations`*    | [`LOGS_DIR_NAME`](#logs_dir_name)/`build_simulations` |
-  | `prod_v2`   | *`build_simulations`*    | [`LOGS_DIR_NAME`](#logs_dir_name)/`build_simulations` |
+  | Environment | BUILD_SIM_LOGS_DIR Value |              *Full path*              |
+  | ----------- | ------------------------ | :-----------------------------------: |
+  | `demo`      | *`build_simulations`*    | `LOGS_DIR_NAME`/*`build_simulations`* |
+  | `dev`       | *`build_simulations`*    | `LOGS_DIR_NAME`/*`build_simulations`* |
+  | `prod_v1`   | *`build_simulations`*    | `LOGS_DIR_NAME`/*`build_simulations`* |
+  | `prod_v2`   | *`build_simulations`*    | `LOGS_DIR_NAME`/*`build_simulations`* |
 
 ##  
 
@@ -2925,12 +2925,12 @@
 
 - **Current Setup in Different Environments**:
 
-  | Environment | ERROR_LOGS_DIR Value |                *Full path*                 |
-  | ----------- | :------------------: | :----------------------------------------: |
-  | `demo`      |      *`errors`*      | [`LOGS_DIR_NAME`](#logs_dir_name)/`errors` |
-  | `dev`       |      *`errors`*      | [`LOGS_DIR_NAME`](#logs_dir_name)/`errors` |
-  | `prod_v1`   |      *`errors`*      | [`LOGS_DIR_NAME`](#logs_dir_name)/`errors` |
-  | `prod_v2`   |      *`errors`*      | [`LOGS_DIR_NAME`](#logs_dir_name)/`errors` |
+  | Environment | ERROR_LOGS_DIR Value |                 *Full path*                  |
+  | ----------- | :------------------: | :------------------------------------------: |
+  | `demo`      |      *`errors`*      | [`LOGS_DIR_NAME`](#logs_dir_name)/*`errors`* |
+  | `dev`       |      *`errors`*      | [`LOGS_DIR_NAME`](#logs_dir_name)/*`errors`* |
+  | `prod_v1`   |      *`errors`*      | [`LOGS_DIR_NAME`](#logs_dir_name)/*`errors`* |
+  | `prod_v2`   |      *`errors`*      | [`LOGS_DIR_NAME`](#logs_dir_name)/*`errors`* |
   <br>
 
 </details>
@@ -3063,12 +3063,12 @@
 
 - **Current Setup in Different Environments**:
 
-  | Environment | TEST_SUITE_LOGS_DIR Value |                  *Full path*                   |
-  | ----------- | :-----------------------: | :--------------------------------------------: |
-  | `demo`      |      *`test_suite`*       | [`LOGS_DIR_NAME`](#logs_dir_name)/`test_suite` |
-  | `dev`       |      *`test_suite`*       | [`LOGS_DIR_NAME`](#logs_dir_name)/`test_suite` |
-  | `prod_v1`   |      *`test_suite`*       | [`LOGS_DIR_NAME`](#logs_dir_name)/`test_suite` |
-  | `prod_v2`   |      *`test_suite`*       | [`LOGS_DIR_NAME`](#logs_dir_name)/`test_suite` |
+  | Environment | TEST_SUITE_LOGS_DIR Value |                   *Full path*                    |
+  | ----------- | :-----------------------: | :----------------------------------------------: |
+  | `demo`      |      *`test_suite`*       | [`LOGS_DIR_NAME`](#logs_dir_name)/*`test_suite`* |
+  | `dev`       |      *`test_suite`*       | [`LOGS_DIR_NAME`](#logs_dir_name)/*`test_suite`* |
+  | `prod_v1`   |      *`test_suite`*       | [`LOGS_DIR_NAME`](#logs_dir_name)/*`test_suite`* |
+  | `prod_v2`   |      *`test_suite`*       | [`LOGS_DIR_NAME`](#logs_dir_name)/*`test_suite`* |
   <br>
 
 </details>

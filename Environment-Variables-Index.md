@@ -170,12 +170,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `localhost,127.0.0.1`)*
-    - **Development**: `the_wall_api_dev.env`  
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `localhost,127.0.0.1`)*
+    - *Development*: `the_wall_api_dev.env`  
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - If [`DEBUG`](#debug)=*`False`*, `ALLOWED_HOSTS` **must be set**, or Django raises a **DisallowedHost error**.
     - If [`DEBUG`](#debug)=*`True`* and `ALLOWED_HOSTS` is empty (*`[]`*), Django allows requests from any host.  
     <br>
@@ -219,12 +219,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
-  - **Loaded from**:
-    - **Demo**: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery workers images)*
-    - **Development**: `the_wall_api_dev.env`  
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery workers images)*
+    - *Development*: `the_wall_api_dev.env`  
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used to dynamically construct API paths within `api_utils.exposed_endpoints`.
     - Enables API documentation generation via `drf-spectacular`, ensuring that OpenAPI schemas reflect the current API version.  
     <br>
@@ -275,16 +275,16 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `True`)*
-    - **Development**: `the_wall_api_dev.env`  
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `True`)*
+    - *Development*: `the_wall_api_dev.env`  
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - When set to *`True`*, Django provides detailed error messages and stack traces, useful for development.  
     - When set to *`False`*, Django hides error details and applies stricter security settings.  
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - If `DEBUG`=*`False`*, [`ALLOWED_HOSTS`](#allowed_hosts) **must be set**, or Django raises a **DisallowedHost error**.  
     <br>
 
@@ -324,12 +324,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(Defaults to `5`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(Defaults to `5`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in validation checks before storing new wall configurations.
     - If a user exceeds this limit, further uploads are blocked with an error response.
     - Directly impacts file validation logic in `the_wall_api/serializers.py` within `WallConfigFileUploadSerializer`.  
@@ -370,27 +370,27 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(app, Celery Beat, and workers)*
-    - **Development**: `env_utils.py` *(defaults to `dev`)*
-    - **Production v1**: [**`docker-compose-prod-v1.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
-    - **Production v2**: [**`docker-compose-prod-v2.yml`**](Docker-Production-v2#3-docker-compose-services)
+  - ***Loaded from***:
+    - *Demo*: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(app, Celery Beat, and workers)*
+    - *Development*: `env_utils.py` *(defaults to `dev`)*
+    - *Production v1*: [**`docker-compose-prod-v1.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
+    - *Production v2*: [**`docker-compose-prod-v2.yml`**](Docker-Production-v2#3-docker-compose-services)
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in `settings.py` to:  
       - Dynamically determine which `.env` file is loaded using `load_dotenv`, affecting all environment variables.
       - Configure database connections:
         - ***`dev`***, ***`prod_v1`***, and ***`demo`*** modes load credentials from `.env` files.
         - ***`prod_v2`*** reads credentials from Docker secrets.
     - Defines the deployment mode for different environments (***`dev`***, ***`demo`***, ***`prod_v1`***, ***`prod_v2`***) in Docker Compose files.  
-    - **Testing**:
+    - ***Testing***:
       - In the `test_celery_concurrent_tasks.py` embedded Celery worker configuration:
         - Uses *thread-based execution** for **`dev`*** mode.
         - Uses *multiprocessing (prefork)* in containerized environments (***`demo`***, ***`prod_v1`***, ***`prod_v2`***).  
       - In `test_celery_sequential_tasks.py` ***on Linux***:
         - Controls *file permission handling* when Celery workers create log folders.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - In `the_wall_api/utils/env_utils.py` controls:
       - [`DB_HOST`](#db_host) resolution in ***`dev`*** mode when running with Celery.
       - [`REDIS_PASSWORD`](#redis_password) injection in ***`prod_v1`*** and *Docker secret loading* in ***`prod_v2`***.
@@ -428,13 +428,13 @@
 
   - ***Defined in***: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile)
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1**: `django_secret_key_prod.env`
-    - **Production v2**: *Docker secrets file*
+  - ***Loaded from***:
+    - *Demo*: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile)
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1*: `django_secret_key_prod.env`
+    - *Production v2*: *Docker secrets file*
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in `settings.py`:
 
       ```python
@@ -459,7 +459,7 @@
           SECRET_KEY = open(os.environ['DJANGO_SECRET_KEY_FILE']).read().strip()
       ```
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - The value is managed, based on [`PROJECT_MODE`](#project_mode).
 ##
 
@@ -495,12 +495,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `10`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `10`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **database configuration** inside `settings.py` to set the `connect_timeout` option for PostgreSQL connections:
       
       ```python
@@ -515,7 +515,7 @@
 
     - Ensures **fast failure** if the database is unreachable, avoiding unnecessary delays in request processing.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - Works in combination with [`DB_STATEMENT_TIMEOUT`](#db_statement_timeout), which limits the execution time of SQL queries.  
     <br>
 
@@ -555,12 +555,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `django.db.backends.postgresql`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `django.db.backends.postgresql`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
   
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **database configuration** inside `settings.py` to specify the Django database engine:
 
       ```python
@@ -613,12 +613,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `postgres`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `postgres`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **database configuration** inside `settings.py` to configure the database connection:
 
       ```python
@@ -633,7 +633,7 @@
      - ***`prod_v1`, `prod_v2`, `demo`*** → Use `DB_HOST`=*`postgres`*, as all services communicate within a **Docker network**.
     - Used in the [`wait_for_postgres.py`](Scripts-Index#wait_for_postgrespy) script to check database availability before application startup.  
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - Set in `the_wall_api/utils/env_utils.py` based on [`PROJECT_MODE`](#project_mode) to ensure the correct DB_HOST value in containerized environments.  
     <br>
 
@@ -672,12 +672,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `5432`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `5432`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **database configuration** inside `settings.py` to set the database connection parameters:
       
       ```python
@@ -729,12 +729,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `5000`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `5000`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Applied in **database configuration** within `settings.py` using the `statement_timeout` parameter:
 
       ```python
@@ -748,7 +748,7 @@
       ```
     - Enforces a **hard limit** on SQL query execution time to prevent excessive resource usage.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - Works alongside [`DB_CONNECT_TIMEOUT`](#db_connect_timeout), which defines how long the database connection attempt can last before failing  
     <br>
 
@@ -788,13 +788,13 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(postgres service)*, [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery Beat + workers images)*
-    - **Development**: `postgres_dev.env`
-    - **Production v1**: `postgres_prod.env`
-    - **Production v2**: *Docker secrets file*
+  - ***Loaded from***:
+    - *Demo*: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(postgres service)*, [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery Beat + workers images)*
+    - *Development*: `postgres_dev.env`
+    - *Production v1*: `postgres_prod.env`
+    - *Production v2*: *Docker secrets file*
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **database configuration** inside `settings.py`:
 
       ```python
@@ -830,13 +830,13 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(postgres service)*, [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery Beat + workers images)*
-    - **Development**: `postgres_dev.env`
-    - **Production v1**: `postgres_prod.env`
-    - **Production v2**: *Docker secrets file*
+  - ***Loaded from***:
+    - *Demo*: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(postgres service)*, [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery Beat + workers images)*
+    - *Development*: `postgres_dev.env`
+    - *Production v1*: `postgres_prod.env`
+    - *Production v2*: *Docker secrets file*
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **database configuration** inside `settings.py`:
 
       ```python
@@ -872,13 +872,13 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(postgres service)*, [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery Beat + workers images)*
-    - **Development**: `postgres_dev.env`
-    - **Production v1**: `postgres_prod.env`
-    - **Production v2**: *Docker secrets file*
+  - ***Loaded from***:
+    - *Demo*: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(postgres service)*, [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery Beat + workers images)*
+    - *Development*: `postgres_dev.env`
+    - *Production v1*: `postgres_prod.env`
+    - *Production v2*: *Docker secrets file*
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **database configuration** inside `settings.py`:
 
       ```python
@@ -922,10 +922,10 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
+  - ***Loaded from***:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **Redis caching operations** inside `the_wall_api/utils/storage_utils.py`:
 
       ```python
@@ -972,16 +972,16 @@
 
   - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
-  - **Loaded from**:
-    - **Demo**: `env_utils.py` *(Defaults to `0`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `env_utils.py` *(Defaults to `0`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Ensures that **different Redis databases** are used for caching application data and Celery tasks.
     - Ensures testing is isolated from production data.  
     
-  - **Dependencies**:
+  - ***Dependencies***:
     - The **Redis database index** in the [`REDIS_URL`](#redis_url) is dynamically set in `env_utils.py` based on [`ACTIVE_TESTING`](#active_testing) evaluation:  
 
         ```python
@@ -1023,12 +1023,12 @@
 
   - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
-  - **Loaded from**:
-    - **Demo**: `env_utils.py` *(Defaults to `2`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `env_utils.py` *(Defaults to `2`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **Celery broker configuration** inside `env_utils.py`:
 
       ```python
@@ -1069,13 +1069,13 @@
 
   - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
-  - **Loaded from**:
-    - **Demo**: *(Not used)*
-    - **Development**: *(Not used)*
-    - **Production v1**: `redis_prod.env`
-    - **Production v2**: *Docker secrets file*
+  - ***Loaded from***:
+    - *Demo*: *(Not used)*
+    - *Development*: *(Not used)*
+    - *Production v1*: `redis_prod.env`
+    - *Production v2*: *Docker secrets file*
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **Redis connection configuration** inside `env_utils.py`:
 
       ```python
@@ -1090,7 +1090,7 @@
     - Ensures secure Redis access in **production** while allowing **password-less local development**.
     - In ***`prod_v2`***, the value is loaded from a **Docker secrets file** instead of an environment variable.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - There is a password placeholder in the [`REDIS_URL`](#redis_url) env. variable, which is dynamically replaced with the actual password, based on the [`PROJECT_MODE`](#project_mode) value.  
 
     - The utilization of `REDIS_PASSWORD` depends on whether the Redis service in docker-compose is started with the *`--requirepass`* flag. If this flag is set, authentication is enforced, requiring the password in [`REDIS_URL`](#redis_url).  
@@ -1123,12 +1123,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(Defaults to `2`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(Defaults to `2`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **Redis connection configuration** inside `settings.py`:
 
       ```python
@@ -1144,7 +1144,7 @@
       ```
     - Sets the **maximum duration** (in seconds) the system waits when attempting to connect to Redis.  
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - This timeout applies **only to the initial connection attempt**, while **read/write operation timeouts** are managed separately via [`REDIS_SOCKET_TIMEOUT`](#redis_socket_timeout).  
     <br>
 
@@ -1181,12 +1181,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(Defaults to `2`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(Defaults to `2`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **Redis caching configuration** inside `settings.py`:
 
       ```python
@@ -1202,7 +1202,7 @@
       ```
     - Defines the maximum time Redis waits when performing **read/write operations** before timing out.  
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - This timeout applies **only to read/write operations**, while **connection timeouts** are managed separately via [`REDIS_SOCKET_CONNECT_TIMEOUT`](#redis_socket_connect_timeout).  
     <br>
 
@@ -1241,12 +1241,12 @@
 
   - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
-  - **Loaded from**:
-    - **Demo**: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery workers images)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery workers images)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **Redis connection and caching configuration** inside `env_utils.py`:
 
       ```python
@@ -1262,7 +1262,7 @@
 
     - Ensures **secure Redis access in production** while allowing **local development without authentication**.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - **Dynamically configures database numbers** for caching and Celery tasks using [`REDIS_DB_NUMBER`](#redis_db_number) and [`REDIS_DB_NUMBER_CELERY`](#redis_db_number_celery).  
     - **Supports optional authentication** via [`REDIS_PASSWORD`](#redis_password).  
     <br>
@@ -1316,10 +1316,10 @@
 
   - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
-  - **Loaded from**:
-    - **Demo**, **Development**, and **Production v1, v2**: `env_utils.py` *(Transforms the [`REDIS_URL`](#redis_url))*
+  - ***Loaded from***:
+    - **Demo**, **Development**, and *Production v1, v2*: `env_utils.py` *(Transforms the [`REDIS_URL`](#redis_url))*
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **Celery configuration** inside `env_utils.py`:
 
       ```python
@@ -1330,7 +1330,7 @@
       ```
     - Ensures **separate Redis database instances** are used for general caching and Celery task queuing.
 
-  - **Dependencies**:  
+  - ***Dependencies***:  
     - **Celery’s message broker connection** is derived from [`REDIS_URL`](#redis_url), ensuring consistent Redis-based task queuing.
 
     - [`PROJECT_MODE`](#project_mode) & service resolution:  
@@ -1383,10 +1383,10 @@
 
   - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
-  - **Loaded from**:
-    - **Demo**, **Development**, and **Production v1, v2**: `env_utils.py` *(Takes the value of [`REDIS_URL`](#redis_url))*
+  - ***Loaded from***:
+    - **Demo**, **Development**, and *Production v1, v2*: `env_utils.py` *(Takes the value of [`REDIS_URL`](#redis_url))*
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **Celery configuration** inside `env_utils.py`:
 
       ```python
@@ -1395,16 +1395,16 @@
 
     - Enables **temporary storage of Celery task results in Redis**, using the same database as the broker (*`Redis DB2`*). It allows the application to retrieve task outcomes and supports **graceful abort signals** for wall construction tasks.  
 
-- **Dependencies**:
-  - Task results in Redis are temporary and expire based on [`CELERY_RESULT_EXPIRES`](#celery_result_expires), preventing unnecessary memory usage.  
-  - `CELERY_RESULT_BACKEND` is dynamically set in `config/celery.py` when **lightweight Celery configuration** ([`LIGHT_CELERY_CONFIG`](#light_celery_config)) is enabled:  
+  - ***Dependencies***:
+    - Task results in Redis are temporary and expire based on [`CELERY_RESULT_EXPIRES`](#celery_result_expires), preventing unnecessary memory usage.  
+    - `CELERY_RESULT_BACKEND` is dynamically set in `config/celery.py` when **lightweight Celery configuration** ([`LIGHT_CELERY_CONFIG`](#light_celery_config)) is enabled:  
 
-      ```python
-      if LIGHT_CELERY_CONFIG:
-          connections_settings = configure_connections_settings()
-          os.environ['CELERY_RESULT_BACKEND'] = connections_settings['CELERY_RESULT_BACKEND']
-      ```
-      <br>
+        ```python
+        if LIGHT_CELERY_CONFIG:
+            connections_settings = configure_connections_settings()
+            os.environ['CELERY_RESULT_BACKEND'] = connections_settings['CELERY_RESULT_BACKEND']
+        ```
+        <br>
 
 - **Current Setup in Different Environments**:
 
@@ -1441,7 +1441,7 @@
 
   - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **Celery configuration** inside `env_utils.py`:
 
       ```python
@@ -1451,7 +1451,7 @@
     - Specifies how long task results remain available before automatic expiration.
     - Ensures completed task metadata does not persist indefinitely, preventing unnecessary storage usage.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - `CELERY_RESULT_EXPIRES` is assigned dynamically in `config/celery.py` when **lightweight Celery configuration** is enabled via [`LIGHT_CELERY_CONFIG`](#light_celery_config).  
 
       ```python
@@ -1488,7 +1488,7 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in **Celery task execution** inside `settings.py`:
 
       ```python
@@ -1531,7 +1531,7 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **Celery worker configuration** inside `settings.py`:
 
       ```python
@@ -1540,7 +1540,7 @@
 
       - Determines how many tasks a worker preloads **before** executing any of them.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - Works alongside [`CELERY_TASK_PRIORITY`](#celery_task_priority), influencing actual task execution order.  
     <br>
 
@@ -1572,13 +1572,13 @@
 
   - ***Defined in***: [**`celery.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/celery.py)  
 
-  - **Loaded from**:
-    - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
-    - **Development**: [**`docker-compose-dev.yml`**](Docker-Local-Development#3-docker-compose-services)
-    - **Production v1**: [**`docker-compose-prod-v1.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
-    - **Production v2**: [**`docker-compose-prod-v2.yml`**](Docker-Production-v2#3-docker-compose-services)
+  - ***Loaded from***:
+    - *Demo*: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
+    - *Development*: [**`docker-compose-dev.yml`**](Docker-Local-Development#3-docker-compose-services)
+    - *Production v1*: [**`docker-compose-prod-v1.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
+    - *Production v2*: [**`docker-compose-prod-v2.yml`**](Docker-Production-v2#3-docker-compose-services)
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **Celery Beat startup configuration** inside `celery.py`:
 
       ```python
@@ -1615,12 +1615,12 @@
 
   - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
-  - **Loaded from**:
-    - **Demo**: *(Not used)*
-    - **Development**: [**`docker-compose-dev.yml`**](Docker-Local-Development#3-docker-compose-services)
-    - **Production v1, v2**: *(Not used)*
+  - ***Loaded from***:
+    - *Demo*: *(Not used)*
+    - *Development*: [**`docker-compose-dev.yml`**](Docker-Local-Development#3-docker-compose-services)
+    - *Production v1, v2*: *(Not used)*
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in `env_utils.py` to ensure proper service resolution for the **PostgreSQL** and **Celery** services in ***`dev`*** mode:
 
       ```python
@@ -1671,12 +1671,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `1900`)*  
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `1900`)*  
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **Profiles** API endpoints responsible for returning wall construction progress data.  
     - Cost-related values are **dynamically calculated** using the stored ice amounts and the current `ICE_COST_PER_CUBIC_YARD` value.  
     <br>
@@ -1716,12 +1716,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `195`)*  
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `195`)*  
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in **wall construction simulations** to calculate the total ice volume based on the wall’s height.
     - The total ice required for a given wall is computed as:  
       
@@ -1766,12 +1766,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `30`)*  
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `30`)*  
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Enforced during **wall configuration validation**. It takes place before any simulation begins, ensuring that invalid configurations are rejected early.  
     - During each simulation step, if a section's height is **less than** `MAX_SECTION_HEIGHT`, it is incremented.
     - If a section reaches this limit, the assigned crew is **realocated** to another section or **relieved** if no unfinished sections remain.  
@@ -1811,12 +1811,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `300`)*  
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `300`)*  
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Enforced during **wall configuration validation**, ensuring that no wall exceeds this predefined length.  
     - The check is done **before any simulation begins**, ensuring that invalid configurations are rejected early.  
     <br>
@@ -1856,12 +1856,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `2000`)*  
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `2000`)*  
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Applied during **wall configuration validation**. The check takes place before any simulation starts, ensuring that configurations exceeding the limit are discarded before computational resources are allocated.    
     <br>
 
@@ -1907,12 +1907,12 @@
 - **Usage**:  
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Evaluated in `wall_construction.py` to:
       - Determine the `simulation_type` (*`SEQUENTIAL`* or *`CONCURRENT`*), based on the provided *`num_crews`* value.
       - Determine the appropriate build simulation calculation method.
@@ -1952,15 +1952,15 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `8`)*  
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `8`)*  
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used exclusively for **multiprocessing-based** simulations.  
 
-  - **Dependencies**:
+  - ***Dependencies***:
 
     - Determines [`MAX_CONCURRENT_NUM_CREWS_MULTIPROCESSING`](#max_concurrent_num_crews_multiprocessing) using the formula:
 
@@ -1999,15 +1999,15 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `CPU_THREADS - 2`)*  
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `CPU_THREADS - 2`)*  
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Controls the **maximum processes allocation** for multiprocessing wall construction.
 
-  - **Dependencies**:
+  - ***Dependencies***:
 
     - The value is calculated based on [`CPU_THREADS`](#cpu_threads) using the formula:
 
@@ -2066,15 +2066,15 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `250`)*  
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `250`)*  
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
       - Controls the **maximum threads allocation** for threading wall construction.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - Evaluated in `wall_construction.py` alongside [`MAX_SECTIONS_COUNT_CONCURRENT_THREADING`](#max_sections_count_concurrent_threading) to determine whether *`CONCURRENT`* mode can be used in the current simulation:
 
       ```python
@@ -2121,16 +2121,16 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `2000`)*  
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `2000`)*  
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used to check whether multiprocessing is allowed for a given simulation.  
     - Ensures that simulations do not overload system resources by limiting **parallel section processing**.  
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - Applied in `wall_construction.py` alongside [`MAX_CONCURRENT_NUM_CREWS_MULTIPROCESSING`](#max_concurrent_num_crews_multiprocessing) to determine whether *`CONCURRENT`* mode can be used in the current simulation:
 
       ```python
@@ -2178,15 +2178,15 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `4000`)*  
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `4000`)*  
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
       - Controls the **maximum threads allocation** for threading wall construction.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - Evaluated in `wall_construction.py` alongside [`MAX_CONCURRENT_NUM_CREWS_THREADING`](#max_concurrent_num_crews_threading) to determine whether *`CONCURRENT`* mode can be used in the current simulation:
 
       ```python
@@ -2234,12 +2234,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `100`)*  
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `100`)*  
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - **On wall configuration upload**:
 
       - If the sections count is within this limit, the system **precomputes simulations for all** `num_crews` **values within the defined range** and **stores the results in the DB** for fast retrieval.
@@ -2284,12 +2284,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `10000`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `10000`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
 
     - If the number of sections in a wall configuration is below this threshold, the simulation is processed **synchronously**, returning the result immediately.
       - Results are **stored in the DB and cached in Redis** for **fast retrieval** in subsequent requests.  
@@ -2335,12 +2335,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `0.05`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `0.05`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in `concurrency_utils/multiprocessing_utils.py` to:
       - **Delay the section completion log entry**, ensuring correct order in the simulation logs.
       - **Introduce a controlled delay before marking a section as complete**. This prevents potential deadlocks caused by waiting processes missing the event signal before resuming work.
@@ -2383,12 +2383,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `0.04`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `0.04`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in `concurrency_utils/threading_utils.py` to:
       - **Delay the section completion log entry**, ensuring correct order in the simulation logs.
       - **Introduce a controlled delay before marking a section as complete**. This prevents potential deadlocks caused by waiting threads missing the event signal before resuming work.
@@ -2431,12 +2431,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `False`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `False`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Applied in `concurrency_utils/multiprocessing_utils.py` and `concurrency_utils/threading_utils.py`.
 
     - If **enabled** (*`True`*):
@@ -2492,7 +2492,7 @@
 
   - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py) *(Dynamically set based on application execution).*
 
-  - **Behavior**:
+  - ***Behavior***:
     - Set to *`True`* in `env_utils.py` if *`'test'`* is detected in the command-line arguments (`sys.argv`):
 
       ```python
@@ -2528,17 +2528,17 @@
       ```
       <br>
 
-- **Dependencies**:
-  - Impacts the [`REDIS_URL`](#redis_url) **database selection** for caching:
+  - ***Dependencies***:
+    - Impacts the [`REDIS_URL`](#redis_url) **database selection** for caching:
 
-    ```python
-    if not ACTIVE_TESTING:
-        REDIS_URL = REDIS_URL.replace('REDIS_DB_NUMBER', REDIS_DB_NUMBER)
-    else:
-        REDIS_URL = REDIS_URL.replace('REDIS_DB_NUMBER', '1')
-    ```
-    - A **separate Redis database** (*`db=1`*) is used for caching, isolating test data.
-    <br>
+      ```python
+      if not ACTIVE_TESTING:
+          REDIS_URL = REDIS_URL.replace('REDIS_DB_NUMBER', REDIS_DB_NUMBER)
+      else:
+          REDIS_URL = REDIS_URL.replace('REDIS_DB_NUMBER', '1')
+      ```
+      - A **separate Redis database** (*`db=1`*) is used for caching, isolating test data.
+      <br>
 
 ##
 
@@ -2567,12 +2567,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `False`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `False`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - When disabled (*`False`*), expected test suite errors:
       - **Are not sent to Celery Worker 2**.
       - **Do not appear in logs or console output**.
@@ -2613,12 +2613,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in `test_utils.py` to determine which test results get logged:
 
       ```python
@@ -2643,7 +2643,7 @@
 
     - By default if enabled, logs are always printed to the **console**.  
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - Works alongside [`TEST_SUITE_FILE_LOGGING_ENABLED`](#test_suite_file_logging_enabled), which controls whether test logs should also be written to a file.  
     <br>
 
@@ -2681,15 +2681,15 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `False`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `False`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - If `True`, logs generated during test runs are persisted to a **separate log file**.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - [`TEST_LOGGING_LEVEL`](#test_logging_level) controls the **verbosity** of test logging.
     - Test suite logs are stored in the [`TEST_SUITE_LOGS_DIR`](#test_suite_logs_dir) folder.  
     <br>
@@ -2732,15 +2732,15 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py` *(defaults to `7`)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py` *(defaults to `7`)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in the **Celery Archive Cleanup Task** to trigger automated deletion of archived logs.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - Logs exceeding this retention period are removed from the **simulations log archive folder** ([`BUILD_SIM_LOGS_ARCHIVE_DIR`](#build_sim_logs_archive_dir)) to free up storage.  
     <br>
 
@@ -2776,13 +2776,13 @@
 - **Usage**:  
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
+  - ***Loaded from***:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
 
-  - **Behavior**:
+  - ***Behavior***:
     - The **scheduled Celery Archive Task** moves old archived build simulation logs to this folder.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - The archive task archives logs from the [`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir) and moves them to this directory, where they are retained for [`BUILD_SIM_LOGS_ARCHIVE_RETENTION_DAYS`](#build_sim_logs_archive_retention_days).  
     <br>
 
@@ -2820,14 +2820,14 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
+  - ***Loaded from***:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
 
-  - **Behavior**:
+  - ***Behavior***:
     - Build simulation logs are **generated and stored** in this folder.
 
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - The **scheduled Celery Archive Task** scans this folder and moves logs older than [`BUILD_SIM_LOGS_RETENTION_DAYS`](#build_sim_logs_retention_days) to [`BUILD_SIM_LOGS_ARCHIVE_DIR`](#build_sim_logs_archive_dir).  
     <br>
 
@@ -2865,15 +2865,15 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: `settings.py`
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: `the_wall_api_prod.env`
+  - ***Loaded from***:
+    - *Demo*: `settings.py`
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: `the_wall_api_prod.env`
 
-  - **Behavior**:
+  - ***Behavior***:
     - Build simulation logs are stored for the duration of this retention period.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - Any logs that have exceeded the retention period are archived by the **scheduled Celery Archive Task** and moved from [`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir) to [`BUILD_SIM_LOGS_ARCHIVE_DIR`](#build_sim_logs_archive_dir).  
     <br>
 
@@ -2912,10 +2912,10 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
+  - ***Loaded from***:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
 
-  - **Behavior**:
+  - ***Behavior***:
     - The **logging system** dynamically writes error logs to categorized subfolders of this folder:
       - `/caching/`
       - `/celery_tasks/`
@@ -2952,12 +2952,12 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
-    - **Demo**: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile)
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: [**`Dockerfile.prod`**](Docker-Production-v1-and-Demo#4-dockerfile)
+  - ***Loaded from***:
+    - *Demo*: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile)
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: [**`Dockerfile.prod`**](Docker-Production-v1-and-Demo#4-dockerfile)
 
-  - **Behavior**:
+  - ***Behavior***:
     - Used in `settings.py`:
 
       ```python
@@ -3007,14 +3007,14 @@
           - It is passed as a **build argument** to [`Dockerfile.dev`](Docker-Local-Development#4-dockerfile) to be used for the same purpose, as described in the ***`demo`*** and ***`prod_v1,2`*** environments section.  
           <br>
 
-- **Dependencies**:
+  - ***Dependencies***:
 
-  - [`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir), [`BUILD_SIM_LOGS_ARCHIVE_DIR`](#build_sim_logs_archive_dir), [`ERROR_LOGS_DIR`](#error_logs_dir), and [`TEST_SUITE_LOGS_DIR`](#test_suite_logs_dir):
-    - Subfolders created under `LOGS_DIR_NAME` for different types of logs.  
+    - [`BUILD_SIM_LOGS_DIR`](#build_sim_logs_dir), [`BUILD_SIM_LOGS_ARCHIVE_DIR`](#build_sim_logs_archive_dir), [`ERROR_LOGS_DIR`](#error_logs_dir), and [`TEST_SUITE_LOGS_DIR`](#test_suite_logs_dir):
+      - Subfolders created under `LOGS_DIR_NAME` for different types of logs.  
 
-  - [`APP_USER_ID`](#linux_permission_vars), [`APP_GROUP_ID`](#linux_permission_vars), and[`APP_GROUP_NAME`](#linux_permission_vars) ***(Linux deployment)***:
-    - Ensure the logs folder remains accessible to both the **host application** and **Celery Worker 1 (inside the container)**.  
-  <br>
+    - [`APP_USER_ID`](#linux_permission_vars), [`APP_GROUP_ID`](#linux_permission_vars), and[`APP_GROUP_NAME`](#linux_permission_vars) ***(Linux deployment)***:
+      - Ensure the logs folder remains accessible to both the **host application** and **Celery Worker 1 (inside the container)**.  
+    <br>
 
 - **Current Setup in Different Environments**:
 
@@ -3050,13 +3050,13 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
+  - ***Loaded from***:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
 
-  - **Behavior**:
+  - ***Behavior***:
     - Stores logs generated during **Django test suite executions**.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - The [`TEST_SUITE_LOGS_FILE`](#test_suite_logs_file) is stored in this folder.
     - Works alongside [`TEST_SUITE_FILE_LOGGING_ENABLED`](#test_suite_file_logging_enabled) which controls whether logs are written to disk or only displayed in the console.  
     <br>
@@ -3089,13 +3089,13 @@
 
   - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
-  - **Loaded from**:
+  - ***Loaded from***:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
 
-  - **Behavior**:
+  - ***Behavior***:
     - Stores logs generated during **Django test suite executions**.
 
-  - **Dependencies**:
+  - ***Dependencies***:
     - The file is stored in the [`TEST_SUITE_LOGS_DIR`](#test_suite_logs_dir) folder.
     - Works alongside [`TEST_SUITE_FILE_LOGGING_ENABLED`](#test_suite_file_logging_enabled) which controls whether logs are written to disk or only displayed in the console.  
     <br>
@@ -3138,12 +3138,12 @@
 - **Usage**:  
   - ***Defined in***: [**`Dockerfile.dev`**](Docker-Local-Development#4-dockerfile)
 
-  - **Loaded from**:
-    - **Demo**: *(Not used)*
-    - **Development**: `the_wall_api_dev.env`
-    - **Production v1, v2**: *(Not used)*
+  - ***Loaded from***:
+    - *Demo*: *(Not used)*
+    - *Development*: `the_wall_api_dev.env`
+    - *Production v1, v2*: *(Not used)*
 
-  - **Behavior**:
+  - ***Behavior***:
 
     1. The [`docker-compose-dev+migrations.sh`](Scripts-Index#docker-compose-devmigrationssh) script **loads** the values of `APP_USER_ID`, `APP_GROUP_ID`, and `APP_GROUP_NAME` from `the_wall_api_dev.env` and **exports** them as environment variables.    
     <br>
@@ -3185,7 +3185,7 @@
      4. The **Celery Beat schedule** is stored in a dedicated **Docker volume**, where group ownership ensures it remains accessible to the containerized process.  
      <br>
      
-  - **Dependencies**:   
+  - ***Dependencies***:   
 
     - [`LOGS_DIR_NAME`](#logs_dir_name) → Defines the **base directory** for log storage, located within the bind-mounted application folder.  
     <br>

@@ -2,7 +2,7 @@
 
 ## Script Breakdown
 
-**1.** *Configures the **`ALLOWED_HOSTS`** environment variable by:*  
+**1.** *Configures the [`ALLOWED_HOSTS`](Environment-Variables-Index#allowed_hosts) environment variable by:*  
 - *Removing any outdated **`WSL2 IP`** addresses from the **`ALLOWED_HOSTS`**.*
 - *Adding the current **`WSL2 IP`** address to the **`ALLOWED_HOSTS`**.*
 

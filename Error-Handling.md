@@ -175,8 +175,9 @@ Error logging is configured in [`settings.py`](https://github.com/Alexandar83/th
   | -------------- | ------------------------------------------------------------------------------------------------------- |
   | *json*         | Formats logs as JSON with fields for timestamp, message, level, traceback, request info, and error ID.  |
   | *json_stdout*  | Similar to `json`, but formatted with *4-space indentation* for improved readability in console output. |
-  
-  - `utils.custom_json_formatter.CustomJsonFormatter`:  
+  <br>
+
+  - [`utils.custom_json_formatter.CustomJsonFormatter`](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/custom_json_formatter.py):  
     - Extends `JsonFormatter` to customize JSON log formatting.  
     - Renames fields:  
         - *asctime → timestamp*  

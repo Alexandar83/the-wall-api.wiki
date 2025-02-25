@@ -231,14 +231,14 @@
 
 |                                      |                                                                                               |
 | ------------------------------------ | --------------------------------------------------------------------------------------------- |
-| **Common (`common/`)**               |                                                                                               |
+| ***common/***               |                                                                                               |
 | `poetry_shell.sh`                    | Cross-platform script to activate Poetry's virtual environment.                               |
-| **Docker (`docker/`)**               |                                                                                               |
+| ***docker/***               |                                                                                               |
 | `docker-compose-dev+migrations.sh`   | Starts Docker services and applies database migrations.                                       |
 | `start_celery_computation_worker.sh` | Launches a Celery worker with dynamic concurrency settings.                                   |
 | `wait_for_celery_worker.py`          | Ensures Celery workers are ready before starting Celery Beat.                                 |
 | `wait_for_postgres.py`               | Waits for PostgreSQL to be available before dependent services.                               |
-| **Linux (`linux/`)**                 |                                                                                               |
+| ***linux/***                 |                                                                                               |
 | `common_utils.sh`                    | Utility functions for environment variables and system tasks.                                 |
 | `linux_install_prerequisites.sh`     | Installs required dependencies for development.                                               |
 | `refresh_allowed_hosts_wsl2.sh`      | Updates **`ALLOWED_HOSTS`** with the current **`WSL2 IP`**<br>and outputs it to the terminal. |

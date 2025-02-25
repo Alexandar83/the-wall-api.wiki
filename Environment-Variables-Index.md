@@ -2561,7 +2561,7 @@
 
 - **Description**:  
 
-  Controls whether expected errors from the **test suite** are sent to [`Celery Worker 2`](Celery-Asynchronous-Task-Processing#312-celery-worker-2) for background logging.
+  Controls whether expected errors from the **test suite** are sent to Celery Worker 2 for background logging.
 
 - **Usage**:  
 
@@ -2574,8 +2574,8 @@
 
   - ***Behavior***:
     - When disabled (*`False`*), expected test suite errors:
-      - **Are not sent to Celery Worker 2**.
-      - **Do not appear in logs or console output**.
+      - Are not sent to [`Celery Worker 2`](Celery-Asynchronous-Task-Processing#312-celery-worker-2).
+      - Do not appear in logs or console output.
       - Are completely suppressed, preventing unnecessary logging of expected failures during test execution.  
     <br>
 

@@ -1566,7 +1566,7 @@
 
 - **Description**:  
 
-  Enables a **lightweight configuration mode for** [`Celery Beat`](Celery-Asynchronous-Task-Processing#313-celery-beat---periodic-task-scheduler), allowing the Beat service to start without loading the full Django application.  
+  Enables a **lightweight configuration mode for Celery Beat**, allowing the Beat service to start without loading the full Django application.  
 
 - **Usage**:  
 
@@ -1579,7 +1579,7 @@
     - *Production v2*: [**`docker-compose-prod-v2.yml`**](Docker-Production-v2#3-docker-compose-services)
 
   - ***Behavior***:
-    - Used in the **Celery Beat startup configuration** inside `celery.py`:
+    - Used in the [`Celery Beat`](Celery-Asynchronous-Task-Processing#313-celery-beat---periodic-task-scheduler) startup configuration inside `celery.py`:
 
       ```python
       LIGHT_CELERY_CONFIG = os.getenv('LIGHT_CELERY_CONFIG', 'False') == 'True'

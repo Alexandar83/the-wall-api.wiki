@@ -156,13 +156,13 @@ Error logging is configured in [`settings.py`](https://github.com/Alexandar83/th
   - Multiple handlers are defined in the `LOGGING` configuration to manage log output.
   - All log files are managed using `logging.handlers.RotatingFileHandler`, ensuring that logs are automatically rotated when they reach a predefined size limit.  
 
-    | Handler Name                | Type                  | Target Destination                     | Rotation       | Formatter     |
-    | --------------------------- | --------------------- | -------------------------------------- | -------------- | ------------- |
-    | *caching_errors_file*       | `RotatingFileHandler` | `logs/errors/caching_errors.log`       | 5MB, 4 backups | `json`        |
-    | *celery_tasks_errors_file*  | `RotatingFileHandler` | `logs/errors/celery_tasks_errors.log`  | 5MB, 4 backups | `json`        |
-    | *wall_config_errors_file*   | `RotatingFileHandler` | `logs/errors/wall_config_errors.log`   | 5MB, 4 backups | `json`        |
-    | *wall_creation_errors_file* | `RotatingFileHandler` | `logs/errors/wall_creation_errors.log` | 5MB, 4 backups | `json`        |
-    | *console_logger*            | `StreamHandler`       | Console output                         | N/A            | `json_stdout` |
+    | Handler Name                | Type                  | Target Destination                         | Rotation       | Formatter     |
+    | --------------------------- | --------------------- | ------------------------------------------ | -------------- | ------------- |
+    | *caching_errors_file*       | `RotatingFileHandler` | *logs/errors/<br>caching_errors.log*       | 5MB, 4 backups | `json`        |
+    | *celery_tasks_errors_file*  | `RotatingFileHandler` | *logs/errors/<br>celery_tasks_errors.log*  | 5MB, 4 backups | `json`        |
+    | *wall_config_errors_file*   | `RotatingFileHandler` | *logs/errors/<br>wall_config_errors.log*   | 5MB, 4 backups | `json`        |
+    | *wall_creation_errors_file* | `RotatingFileHandler` | *logs/errors/<br>wall_creation_errors.log* | 5MB, 4 backups | `json`        |
+    | *console_logger*            | `StreamHandler`       | Console output                             | N/A            | `json_stdout` |
 
     ✔ *The log rotation prevents excessive log file growth while maintaining historical logs for debugging.*  
     <br>

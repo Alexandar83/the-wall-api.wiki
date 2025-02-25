@@ -383,7 +383,7 @@
         - ***`dev`***, ***`prod_v1`***, and ***`demo`*** modes load credentials from `.env` files.
         - ***`prod_v2`*** reads credentials from Docker secrets.
     - Defines the deployment mode for different environments (***`dev`***, ***`demo`***, ***`prod_v1`***, ***`prod_v2`***) in Docker Compose files.  
-    - ***Testing***:
+    - Testing:
       - In the `test_celery_concurrent_tasks.py` embedded Celery worker configuration:
         - Uses *thread-based execution** for **`dev`*** mode.
         - Uses *multiprocessing (prefork)* in containerized environments (***`demo`***, ***`prod_v1`***, ***`prod_v2`***).  

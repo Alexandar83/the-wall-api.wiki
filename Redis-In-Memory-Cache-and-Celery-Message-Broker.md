@@ -150,9 +150,9 @@ The In-Memory Caching is used for **cost and usage requests** to improve respons
 
   - Controlled by [`MAX_SECTIONS_COUNT_FULL_RANGE_CACHING`](Environment-Variables-Index#max_sections_count_full_range_caching).  
 
-  - When a wall configuration has ***fewer sections than this threshold***, all simulation results for different [`num_crews`](Wall-Construction-Overview#2-number-of-crews-query-parameter) values are precomputed and stored in the database. ***Redis caching is not used***.  
+  - When a wall configuration has ***fewer sections than this threshold***, all simulation results for different [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-query-parameter) values are precomputed and stored in the database. ***Redis caching is not used***.  
 
-  - If the section count ***exceeds this threshold***, results are computed on demand and cached in the DB and Redis only for the requested [`num_crews`](Wall-Construction-Overview#2-number-of-crews-query-parameter) value.  
+  - If the section count ***exceeds this threshold***, results are computed on demand and cached in the DB and Redis only for the requested [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-query-parameter) value.  
 
   ✔ *Redis caching is not used for full-range simulations, as the additional overhead slows down response times without significant benefits.*    
   

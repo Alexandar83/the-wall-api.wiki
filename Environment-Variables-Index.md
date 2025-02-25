@@ -168,7 +168,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `localhost,127.0.0.1`)*
@@ -217,7 +217,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
   - **Loaded from**:
     - **Demo**: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery workers images)*
@@ -273,7 +273,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `True`)*
@@ -322,7 +322,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(Defaults to `5`)*
@@ -368,7 +368,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(app, Celery Beat, and workers)*
@@ -385,15 +385,15 @@
     - Defines the deployment mode for different environments (***`dev`***, ***`demo`***, ***`prod_v1`***, ***`prod_v2`***) in Docker Compose files.  
     - **Testing**:
       - In the `test_celery_concurrent_tasks.py` embedded Celery worker configuration:
-        - Uses **thread-based execution** for ***`dev`*** mode.
-        - Uses **multiprocessing (prefork)** in containerized environments (***`demo`***, ***`prod_v1`***, ***`prod_v2`***).  
+        - Uses *thread-based execution** for **`dev`*** mode.
+        - Uses *multiprocessing (prefork)* in containerized environments (***`demo`***, ***`prod_v1`***, ***`prod_v2`***).  
       - In `test_celery_sequential_tasks.py` ***on Linux***:
-        - Controls **file permission handling** when Celery workers create log folders.
+        - Controls *file permission handling* when Celery workers create log folders.
 
   - **Dependencies**:
     - In `the_wall_api/utils/env_utils.py` controls:
       - [`DB_HOST`](#db_host) resolution in ***`dev`*** mode when running with Celery.
-      - [`REDIS_PASSWORD`](#redis_password) injection in ***`prod_v1`*** and **Docker secret loading** in ***`prod_v2`***.
+      - [`REDIS_PASSWORD`](#redis_password) injection in ***`prod_v1`*** and *Docker secret loading* in ***`prod_v2`***.
       - The correct [`CELERY_BROKER_URL`](#celery_broker_url) configuration.
     - In `batch_tests_runner.py`:
       - Determines the log folder ([`LOGS_DIR_NAME`](#logs_dir_name)).  
@@ -426,7 +426,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile)
@@ -493,7 +493,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `10`)*
@@ -553,7 +553,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `django.db.backends.postgresql`)*
@@ -611,7 +611,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `postgres`)*
@@ -670,7 +670,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `5432`)*
@@ -727,7 +727,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `5000`)*
@@ -786,7 +786,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(postgres service)*, [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery Beat + workers images)*
@@ -828,7 +828,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(postgres service)*, [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery Beat + workers images)*
@@ -870,7 +870,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services) *(postgres service)*, [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery Beat + workers images)*
@@ -920,7 +920,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
@@ -970,7 +970,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Loaded from**:
     - **Demo**: `env_utils.py` *(Defaults to `0`)*
@@ -1021,7 +1021,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Loaded from**:
     - **Demo**: `env_utils.py` *(Defaults to `2`)*
@@ -1067,7 +1067,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Loaded from**:
     - **Demo**: *(Not used)*
@@ -1121,7 +1121,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(Defaults to `2`)*
@@ -1179,7 +1179,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(Defaults to `2`)*
@@ -1239,7 +1239,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Loaded from**:
     - **Demo**: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile) *(app and Celery workers images)*
@@ -1314,7 +1314,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Loaded from**:
     - **Demo**, **Development**, and **Production v1, v2**: `env_utils.py` *(Transforms the [`REDIS_URL`](#redis_url))*
@@ -1381,7 +1381,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Loaded from**:
     - **Demo**, **Development**, and **Production v1, v2**: `env_utils.py` *(Takes the value of [`REDIS_URL`](#redis_url))*
@@ -1439,7 +1439,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Behavior**:
     - Used in the **Celery configuration** inside `env_utils.py`:
@@ -1486,7 +1486,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Behavior**:
     - Used in **Celery task execution** inside `settings.py`:
@@ -1529,7 +1529,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Behavior**:
     - Used in the **Celery worker configuration** inside `settings.py`:
@@ -1570,7 +1570,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`celery.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/celery.py)  
+  - ***Defined in***: [**`celery.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/celery.py)  
 
   - **Loaded from**:
     - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
@@ -1613,7 +1613,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
+  - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py)  
 
   - **Loaded from**:
     - **Demo**: *(Not used)*
@@ -1669,7 +1669,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `1900`)*  
@@ -1714,7 +1714,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `195`)*  
@@ -1764,7 +1764,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `30`)*  
@@ -1809,7 +1809,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `300`)*  
@@ -1854,7 +1854,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `2000`)*  
@@ -1905,7 +1905,7 @@
   Defines the **concurrency mode** used for wall construction simulations. Determines whether simulations execute in a **threaded** or **multiprocessing** strategy.
 
 - **Usage**:  
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
@@ -1950,7 +1950,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `8`)*  
@@ -1997,7 +1997,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `CPU_THREADS - 2`)*  
@@ -2064,7 +2064,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `250`)*  
@@ -2119,7 +2119,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `2000`)*  
@@ -2176,7 +2176,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `4000`)*  
@@ -2232,7 +2232,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `100`)*  
@@ -2282,7 +2282,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `10000`)*
@@ -2333,7 +2333,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `0.05`)*
@@ -2381,7 +2381,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `0.04`)*
@@ -2429,7 +2429,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `False`)*
@@ -2490,7 +2490,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py) *(Dynamically set based on application execution).*
+  - ***Defined in***: [**`env_utils.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/the_wall_api/utils/env_utils.py) *(Dynamically set based on application execution).*
 
   - **Behavior**:
     - Set to *`True`* in `env_utils.py` if *`'test'`* is detected in the command-line arguments (`sys.argv`):
@@ -2565,7 +2565,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `False`)*
@@ -2611,7 +2611,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: [**`docker-compose-demo.yml`**](Docker-Production-v1-and-Demo#3-docker-compose-services)
@@ -2679,7 +2679,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `False`)*
@@ -2730,7 +2730,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py` *(defaults to `7`)*
@@ -2774,7 +2774,7 @@
   Defines the **folder path** where **archived build simulation logs** are stored.
 
 - **Usage**:  
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
@@ -2818,7 +2818,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
@@ -2863,7 +2863,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: `settings.py`
@@ -2910,7 +2910,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
@@ -2950,7 +2950,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - **Demo**: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile)
@@ -3048,7 +3048,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
@@ -3087,7 +3087,7 @@
 
 - **Usage**:  
 
-  - **Defined in**: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - **Loaded from**:
     - Currently loaded from `settings.py`, but structured to allow inclusion in `.env` files if needed.
@@ -3136,68 +3136,68 @@
   ⚠️ *The permission policies described in this section are **Linux-specific** and do not apply to **Windows deployments**.*  
 
 - **Usage**:  
-  - **Defined in**: [**`Dockerfile.dev`**](Docker-Local-Development#4-dockerfile)
+  - ***Defined in***: [**`Dockerfile.dev`**](Docker-Local-Development#4-dockerfile)
 
-- **Loaded from**:
-  - **Demo**: *(Not used)*
-  - **Development**: `the_wall_api_dev.env`
-  - **Production v1, v2**: *(Not used)*
+  - **Loaded from**:
+    - **Demo**: *(Not used)*
+    - **Development**: `the_wall_api_dev.env`
+    - **Production v1, v2**: *(Not used)*
 
-- **Behavior**:
+  - **Behavior**:
 
-  1. The [`docker-compose-dev+migrations.sh`](Scripts-Index#docker-compose-devmigrationssh) script **loads** the values of `APP_USER_ID`, `APP_GROUP_ID`, and `APP_GROUP_NAME` from `the_wall_api_dev.env` and **exports** them as environment variables.    
-  <br>
+    1. The [`docker-compose-dev+migrations.sh`](Scripts-Index#docker-compose-devmigrationssh) script **loads** the values of `APP_USER_ID`, `APP_GROUP_ID`, and `APP_GROUP_NAME` from `the_wall_api_dev.env` and **exports** them as environment variables.    
+    <br>
 
-  2. The exported values are **passed as build arguments** in [`docker-compose-dev.yml`](Docker-Local-Development#3-docker-compose-services):  
-      - Ensuring that they are available during the container build process at runtime.  
+    2. The exported values are **passed as build arguments** in [`docker-compose-dev.yml`](Docker-Local-Development#3-docker-compose-services):  
+        - Ensuring that they are available during the container build process at runtime.  
 
-        ```yaml
-        build:
-          args:
-            APP_USER_ID: ${APP_USER_ID:-5678}
-            APP_GROUP_ID: ${APP_GROUP_ID:-5678}
-            APP_GROUP_NAME: ${APP_GROUP_NAME:-wall_app_group}
-        ```
-        - *The **default values** (`5678`, `wall_app_group`) are used if the variables are not properly exported in the script referenced above.*  
-        <br>
+          ```yaml
+          build:
+            args:
+              APP_USER_ID: ${APP_USER_ID:-5678}
+              APP_GROUP_ID: ${APP_GROUP_ID:-5678}
+              APP_GROUP_NAME: ${APP_GROUP_NAME:-wall_app_group}
+          ```
+          - *The **default values** (`5678`, `wall_app_group`) are used if the variables are not properly exported in the script referenced above.*  
+          <br>
 
-  3. The passed **build arguments** are used inside [`Dockerfile.dev`](Docker-Local-Development#4-dockerfile) to define a **system user and group** inside the container:
-      - **Passed as** *`ARG`* **values** during the build phase:
-        
-        ```dockerfile
-        ARG APP_USER_ID
-        ARG APP_GROUP_ID
-        ARG APP_GROUP_NAME
-        ```
+    3. The passed **build arguments** are used inside [`Dockerfile.dev`](Docker-Local-Development#4-dockerfile) to define a **system user and group** inside the container:
+        - **Passed as** *`ARG`* **values** during the build phase:
+          
+          ```dockerfile
+          ARG APP_USER_ID
+          ARG APP_GROUP_ID
+          ARG APP_GROUP_NAME
+          ```
 
-      - **Used to create a dedicated user and group inside the container**:
+        - **Used to create a dedicated user and group inside the container**:
 
-        ```dockerfile
-        RUN groupadd --gid ${APP_GROUP_ID} ${APP_GROUP_NAME} && \
-        adduser --uid ${APP_USER_ID} --gid ${APP_GROUP_ID} --disabled-login --gecos "" appuser
-        ```
+          ```dockerfile
+          RUN groupadd --gid ${APP_GROUP_ID} ${APP_GROUP_NAME} && \
+          adduser --uid ${APP_USER_ID} --gid ${APP_GROUP_ID} --disabled-login --gecos "" appuser
+          ```
 
-      - Ensuring that:
-        - **Celery Worker 1** runs under the correct user and retains the necessary **read/write access** to the **logs folder**, which is located inside the bind-mounted application directory.  
-        - **New log files created by Celery Worker 1 inherit the correct group ownership**, allowing both the containerized service and the host system to access them.  
-        <br>
+        - Ensuring that:
+          - **Celery Worker 1** runs under the correct user and retains the necessary **read/write access** to the **logs folder**, which is located inside the bind-mounted application directory.  
+          - **New log files created by Celery Worker 1 inherit the correct group ownership**, allowing both the containerized service and the host system to access them.  
+          <br>
 
-   4. The **Celery Beat schedule** is stored in a dedicated **Docker volume**, where group ownership ensures it remains accessible to the containerized process.  
-   <br>
-   
-- **Dependencies**:   
+     4. The **Celery Beat schedule** is stored in a dedicated **Docker volume**, where group ownership ensures it remains accessible to the containerized process.  
+     <br>
+     
+  - **Dependencies**:   
 
-  - [`LOGS_DIR_NAME`](#logs_dir_name) → Defines the **base directory** for log storage, located within the bind-mounted application folder.  
-  <br>
+    - [`LOGS_DIR_NAME`](#logs_dir_name) → Defines the **base directory** for log storage, located within the bind-mounted application folder.  
+    <br>
 
-- **Current Setup in Different Environments**:
+  - **Current Setup in Different Environments**:
 
-  | Environment | APP_USER_ID | APP_GROUP_ID |   APP_GROUP_NAME   |
-  | ----------- | :---------: | :----------: | :----------------: |
-  | `demo`      | *Not used*  |  *Not used*  |     *Not used*     |
-  | `dev`       |  *`5678`*   |   *`5678`*   | *`wall_app_group`* |
-  | `prod_v1`   | *Not used*  |  *Not used*  |     *Not used*     |
-  | `prod_v2`   | *Not used*  |  *Not used*  |     *Not used*     |
+    | Environment | APP_USER_ID | APP_GROUP_ID |   APP_GROUP_NAME   |
+    | ----------- | :---------: | :----------: | :----------------: |
+    | `demo`      | *Not used*  |  *Not used*  |     *Not used*     |
+    | `dev`       |  *`5678`*   |   *`5678`*   | *`wall_app_group`* |
+    | `prod_v1`   | *Not used*  |  *Not used*  |     *Not used*     |
+    | `prod_v2`   | *Not used*  |  *Not used*  |     *Not used*     |
 
 ##
 

@@ -108,8 +108,8 @@ The **ORM models** are implemented using Django's `models.Model` class.
     - `initialized`: Created and pending for processing; may be precomputed if it meets ***full-range*** caching criteria.
     - `celery_calculation`: The configuration is being processed asynchronously by Celery.
     - `error`: A failure occurred during processing, preventing simulation completion.
-    - `calculated`: Fully computed for the ***full-range*** of all possible [`num_crews`](Wall-Construction-Overview#2-number-of-crews-query-parameter) values and stored in the DB.
-    - `partially_calculated`: Processed and stored in the DB for specific [`num_crews`](Wall-Construction-Overview#2-number-of-crews-query-parameter), but not precomputed for all possible cases.
+    - `calculated`: Fully computed for the ***full-range*** of all possible [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-query-parameter) values and stored in the DB.
+    - `partially_calculated`: Processed and stored in the DB for specific [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-query-parameter), but not precomputed for all possible cases.
     - `ready_for_deletion`: Any existing calculations related to the `WallConfig` are aborted, and the object is marked for deletion.
     <br>
 </details>
@@ -268,8 +268,8 @@ The **ORM models** are implemented using Django's `models.Model` class.
 
 - ***Precomputed vs. On-Demand Simulation Handling***  
   - The system uses [`MAX_SECTIONS_COUNT_FULL_RANGE_CACHING`](Environment-Variables-Index#max_sections_count_full_range_caching) to determine whether a `WallConfig` should be fully precomputed on upload or calculated on demand.  
-  - If the number of sections is **within this limit**, the system **precomputes all possible simulations** for the entire range of [`num_crews`](Wall-Construction-Overview#2-number-of-crews-query-parameter) values and stores the results in the database for fast retrieval.  
-  - If the number of sections **exceeds this limit**, simulations are triggered **only when requested** for a specific [`num_crews`](Wall-Construction-Overview#2-number-of-crews-query-parameter) value, and the results are cached in both Redis and PostgreSQL.  
+  - If the number of sections is **within this limit**, the system **precomputes all possible simulations** for the entire range of [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-query-parameter) values and stores the results in the database for fast retrieval.  
+  - If the number of sections **exceeds this limit**, simulations are triggered **only when requested** for a specific [**`num_crews`**](Wall-Construction-Overview#2-number-of-crews-query-parameter) value, and the results are cached in both Redis and PostgreSQL.  
 
   ✔ *This approach ensures that small to medium wall configurations benefit from rapid retrieval while larger configurations remain efficient by avoiding unnecessary precomputations.*  
 

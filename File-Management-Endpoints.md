@@ -123,7 +123,7 @@ The following files handle file management operations:
 
 - If an identical wall configuration already exists, only a `WallConfigReference` is created instead of creating a duplicate `WallConfig`.  
 
-- Each `WallConfigReference` entry contains a [**`config_id`**](User-Management#2-config-id-query-parameter), which is **defined by the user** at the time of upload. This **`config_id`** allows users to manage their own configurations independently, even when referring to the same underlying `WallConfig`.  
+- Each `WallConfigReference` entry contains a [**`config_id`**](User-Management#2-config-id-query-parameter), which is **defined by the user** at the time of upload. This [**`config_id`**](User-Management#2-config-id-query-parameter) allows users to manage their own configurations independently, even when referring to the same underlying `WallConfig`.  
 
 - Deleting a file aborts any ongoing user-related task processing for that file.  
 

@@ -1579,7 +1579,7 @@
     - *Production v2*: [**`docker-compose-prod-v2.yml`**](Docker-Production-v2#3-docker-compose-services)
 
   - ***Behavior***:
-    - Used in the [`Celery Beat`](Celery-Asynchronous-Task-Processing#313-celery-beat---periodic-task-scheduler) startup configuration inside `celery.py`:
+    - Used in the [**Celery Beat**](Celery-Asynchronous-Task-Processing#313-celery-beat---periodic-task-scheduler) startup configuration inside `celery.py`:
 
       ```python
       LIGHT_CELERY_CONFIG = os.getenv('LIGHT_CELERY_CONFIG', 'False') == 'True'
@@ -2574,7 +2574,7 @@
 
   - ***Behavior***:
     - When disabled (*`False`*), expected test suite errors:
-      - Are not sent to [`Celery Worker 2`](Celery-Asynchronous-Task-Processing#312-celery-worker-2).
+      - Are not sent to [**Celery Worker 2**](Celery-Asynchronous-Task-Processing#312-celery-worker-2).
       - Do not appear in logs or console output.
       - Are completely suppressed, preventing unnecessary logging of expected failures during test execution.  
     <br>
@@ -3013,7 +3013,7 @@
       - Subfolders created under `LOGS_DIR_NAME` for different types of logs.  
 
     - [`APP_USER_ID`](#linux_permission_vars), [`APP_GROUP_ID`](#linux_permission_vars), and[`APP_GROUP_NAME`](#linux_permission_vars) ***(Linux deployment)***:
-      - Ensure the logs folder remains accessible to both the **host application** and [`Celery Worker 1`](Celery-Asynchronous-Task-Processing#311-celery-worker-1) /(inside the container)*.  
+      - Ensure the logs folder remains accessible to both the **host application** and [**Celery Worker 1**](Celery-Asynchronous-Task-Processing#311-celery-worker-1) /(inside the container)*.  
     <br>
 
 - **Current Setup in Different Environments**:
@@ -3131,7 +3131,7 @@
 
 - **Description**:  
 
-  The environment variables `APP_USER_ID`, `APP_GROUP_ID`, and `APP_GROUP_NAME` are used to define the **user and group settings** for the [`Celery Worker 1`](Celery-Asynchronous-Task-Processing#311-celery-worker-1) and [`Celery Beat`](Celery-Asynchronous-Task-Processing#313-celery-beat---periodic-task-scheduler) containers in **development mode**. They ensure that processes inside these containers run with the correct **non-root user permissions**, allowing proper access to logs and shared resources.  
+  The environment variables `APP_USER_ID`, `APP_GROUP_ID`, and `APP_GROUP_NAME` are used to define the **user and group settings** for the [**Celery Worker 1**](Celery-Asynchronous-Task-Processing#311-celery-worker-1) and [**Celery Beat**](Celery-Asynchronous-Task-Processing#313-celery-beat---periodic-task-scheduler) containers in **development mode**. They ensure that processes inside these containers run with the correct **non-root user permissions**, allowing proper access to logs and shared resources.  
 
   ⚠️ *The permission policies described in this section are **Linux-specific** and do not apply to **Windows deployments**.*  
 
@@ -3178,7 +3178,7 @@
           ```
 
         - Ensuring that:
-          - [`Celery Worker 1`](Celery-Asynchronous-Task-Processing#311-celery-worker-1) runs under the correct user and retains the necessary **read/write access** to the **logs folder**, which is located inside the bind-mounted application directory.  
+          - [**Celery Worker 1**](Celery-Asynchronous-Task-Processing#311-celery-worker-1) runs under the correct user and retains the necessary **read/write access** to the **logs folder**, which is located inside the bind-mounted application directory.  
           - **New log files created by Celery Worker 1 inherit the correct group ownership**, allowing both the containerized service and the host system to access them.  
           <br>
 
@@ -3203,7 +3203,7 @@
 
 - **Additional Details**:
 
-  - The **group** defined by `APP_GROUP_ID` and `APP_GROUP_NAME` ensures that both [`Celery Worker 1`](Celery-Asynchronous-Task-Processing#311-celery-worker-1) *(inside the container)* and **the application running on the host** can write logs to the **logs folder**, which is located within the bind-mounted application directory.  
+  - The **group** defined by `APP_GROUP_ID` and `APP_GROUP_NAME` ensures that both [**Celery Worker 1**](Celery-Asynchronous-Task-Processing#311-celery-worker-1) *(inside the container)* and **the application running on the host** can write logs to the **logs folder**, which is located within the bind-mounted application directory.  
 
   - This setup ensures that **files created by either process remain accessible to both**, preventing ownership mismatches when sharing data between the host and container.
 

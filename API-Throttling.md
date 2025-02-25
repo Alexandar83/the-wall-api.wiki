@@ -144,9 +144,9 @@ graph TD
 
 ### *4.2* What Should the User Do?
 
-&emsp;&ensp;✔ **Space out requests** – Avoid making too many calls in a short period.  
-&emsp;&ensp;✔ **Implement exponential backoff** – If throttled, **wait longer** before retrying.  
-&emsp;&ensp;✔ **Use authentication** – Logged-in users have higher rate limits.  
+&emsp;&ensp;✔ Space out requests – Avoid making too many calls in a short period.  
+&emsp;&ensp;✔ Implement exponential backoff – If throttled, **wait longer** before retrying.  
+&emsp;&ensp;✔ Use authentication – Logged-in users have higher rate limits.  
 
 💡 ***Best Practice:** If your application needs frequent API requests, implement **caching** or **batch requests** to reduce redundant calls.*  
 
@@ -154,9 +154,9 @@ graph TD
 
 ### *4.3* Troubleshooting Throttling Issues
 
-- **Monitor API responses** – Look for `429 Too Many Requests` errors.
-- **Check the response headers** – DRF includes the rate-limit header `retry-after` in throttled responses.
-- **Adjust client request intervals** – Reduce request frequency programmatically.
+- Monitor API responses – Look for `429 Too Many Requests` errors.
+- Check the response headers – DRF includes the rate-limit header `retry-after` in throttled responses.
+- Adjust client request intervals – Reduce request frequency programmatically.
 
 💡 ***Throttling rules** in [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py) should be modified after careful testing to avoid excessive server load.*  
 <br>

@@ -2035,10 +2035,10 @@
 
   | Environment | MAX_CONCURRENT_NUM_CREWS_MULTIPROCESSING Value |
   | ----------- | :--------------------------------------------: |
-  | `demo`      |     [`CPU_THREADS`](#cpu_threads) - *`2`*      |
-  | `dev`       |     [`CPU_THREADS`](#cpu_threads) - *`2`*      |
-  | `prod_v1`   |     [`CPU_THREADS`](#cpu_threads) - *`2`*      |
-  | `prod_v2`   |     [`CPU_THREADS`](#cpu_threads) - *`2`*      |
+  | `demo`      |             `CPU_THREADS` - *`2`*              |
+  | `dev`       |             `CPU_THREADS` - *`2`*              |
+  | `prod_v1`   |             `CPU_THREADS` - *`2`*              |
+  | `prod_v2`   |             `CPU_THREADS` - *`2`*              |
 
 ##  
 

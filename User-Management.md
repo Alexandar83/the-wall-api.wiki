@@ -22,9 +22,9 @@ Newly created tokens are valid until they are explicitly revoked.
 
 ### *2.* Config ID Query Parameter
 
-- A valid **`config_id`** for an uploaded wall configuration must be provided for each request to the ***'profiles'*** endpoints.
+- A valid [**`config_id`**](User-Management#2-config-id-query-parameter) for an uploaded wall configuration must be provided for each request to the ***'profiles'*** endpoints.
 
-- A **`config_id`** serves as a reference to a specific build simulation.  
+- A [**`config_id`**](User-Management#2-config-id-query-parameter) serves as a reference to a specific build simulation.  
 This allows for several users to have references to the same simulation, avoiding unnecessary data duplication.
 
 ##

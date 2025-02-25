@@ -3,9 +3,9 @@
 
 ### *1.* Base URL
 
-- Windows + Docker Desktop: ***`http://localhost:8000/`***
+- Windows + Docker Desktop: *http://localhost:8000/*
 
-- Linux + Docker + Docker Compose: ***`http://<WSL2 IP>:8000/`***
+- Linux + Docker + Docker Compose: *http://[**\<WSL2 IP**](https://github.com/Alexandar83/the-wall-api/wiki/Script-Refresh-Allowed-Hosts)\>:8000/*
 
 ##
 

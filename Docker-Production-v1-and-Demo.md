@@ -255,7 +255,7 @@ The ***Docker network*** for the **`prod_v1`** and ***`demo`*** environments is 
 
 ## *4.* Dockerfile  
 
-[**Dockerfile.prod**](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/Dockerfile.prod) and [**Dockerfile.demo**](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/Dockerfile.demo) define multi-stage builds, which are used in Docker Compose to create the images for the<br>[*API*](#31-the-wall-api), [*Celery&nbsp;Worker&nbsp;1*](#34-celery-worker-1),  [*Celery&nbsp;Worker&nbsp;2*](#35-celery-worker-2), and [*Celery&nbsp;Beat*](#36-celery-beat).  
+[**Dockerfile.prod**](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/Dockerfile.prod) and [**Dockerfile.demo**](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/Dockerfile.demo) define multi-stage builds, which are used in Docker Compose<br>to create the images for the [*API*](#31-the-wall-api), [*Celery&nbsp;Worker&nbsp;1*](#34-celery-worker-1),  [*Celery&nbsp;Worker&nbsp;2*](#35-celery-worker-2), and [*Celery&nbsp;Beat*](#36-celery-beat).  
 <br>
 
 ### *4.1* Base Image  

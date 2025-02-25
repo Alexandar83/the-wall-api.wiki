@@ -19,7 +19,7 @@
 - **File management** is a core functionality in **The Wall API**, allowing users to perform the following operations on wall configuration files:  
 
   ✔ **Upload** a new configuration file.  
-  ✔ **List** the **`config_id`** values of all uploaded configuration files.  
+  ✔ **List** the [**`config_id`**](User-Management#2-config-id-query-parameter) values of all uploaded configuration files.  
   ✔ **Delete** one or more configuration files. 
 
 - All operations require authentication and are subject to **rate limits**.  

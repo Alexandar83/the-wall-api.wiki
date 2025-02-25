@@ -120,7 +120,7 @@ The **ORM models** are implemented using Django's `models.Model` class.
 
 - Behavior:
   - *If a different user uploads the same configuration file, a new `WallConfigReference` instance is created, linking to the existing `WallConfig`.*
-  - *Each user maintains an independent reference (`config_id`) to a `WallConfig`. This allows controlled access while avoiding data duplication.*
+  - *Each user maintains an independent reference *([`config_id`](User-Management#2-config-id-query-parameter))* to a `WallConfig`. This allows controlled access while avoiding data duplication.*
 
 - Attributes:
   - `user (ForeignKey)`: The owner of the uploaded file. ***Cascade deletion*** is configured on `User` deletion.

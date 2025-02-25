@@ -426,7 +426,7 @@
 
 - **Usage**:  
 
-  - ***Defined in***: [`settings.py`](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
+  - ***Defined in***: [**`settings.py`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/settings.py)  
 
   - ***Loaded from***:
     - *Demo*: [**`Dockerfile.demo`**](Docker-Production-v1-and-Demo#4-dockerfile)

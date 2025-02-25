@@ -196,7 +196,7 @@ by ensuring the PostgreSQL service is fully ready before migrations are applied.
 
 ## *4.* Dockerfile  
 
-The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/Dockerfile.dev) defines a ***multi-stage*** build, used in Docker Compose<br>to create the Celery images for [*Celery&nbsp;Worker&nbsp;1*](#324-celery-worker-1),  [*Celery&nbsp;Worker&nbsp;2*](#325-celery-worker-2), and [*Celery&nbsp;Beat*](#326-celery-beat).  
+The  [**`Dockerfile.dev`**](https://github.com/Alexandar83/the-wall-api/blob/main/config/docker/Dockerfile.dev) defines a ***multi-stage*** build, used in Docker Compose<br>to create the Celery images for [*Celery&nbsp;Worker&nbsp;1*](#34-celery-worker-1),  [*Celery&nbsp;Worker&nbsp;2*](#35-celery-worker-2), and [*Celery&nbsp;Beat*](#36-celery-beat).  
 <br>
 
 ### *4.1* Base Image

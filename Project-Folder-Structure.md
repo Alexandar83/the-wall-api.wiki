@@ -38,7 +38,7 @@
 <br>
 
 <details>
-<summary><i>Expand for a more detailed file list</i></summary>  
+<summary><i>Toggle detailed file list</i></summary>  
 <br><br>
 
 ***the_wall_api/***
@@ -177,7 +177,7 @@
 
 
 <details>
-<summary><i>Expand for a more detailed file list</i></summary>  
+<summary><i>Toggle detailed file list</i></summary>  
 <br><br>
 
 ***config/***
